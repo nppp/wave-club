@@ -98,32 +98,32 @@ section{scroll-margin-top:20px}
 .sec-head p{color:var(--muted);font-size:.95rem}
 
 .week-chip{display:inline-flex;align-items:center;gap:8px;background:var(--foam);color:var(--sea);border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:600}
-/* ---------- Gioco della settimana (tutta larghezza) ---------- */
-.game{background:var(--white);border-radius:var(--r-lg);display:grid;grid-template-columns:300px 1fr;overflow:hidden;box-shadow:0 1px 0 var(--mist), 0 24px 50px -34px rgba(14,58,74,.55)}
-.game-badge{background:var(--sea-2);color:#fff;padding:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;position:relative}
-.game-badge svg{width:150px;height:auto}
-.game-badge .area{font-family:var(--display);font-size:1.35rem;font-weight:600;line-height:1.15}
-.game-badge .wk{font-size:.9rem;color:#C6DDDA}
-.game-body{padding:30px 34px;display:flex;flex-direction:column;gap:16px}
-.game-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.game-label{font-weight:600;color:var(--tide);font-size:.95rem}
-.game-stats{display:flex;gap:18px;font-size:.9rem;color:var(--muted);flex-wrap:wrap}
-.game-stats b{color:var(--ink)}
-.game h2{font-size:clamp(1.8rem,3.2vw,2.5rem);letter-spacing:-.02em;max-width:22ch}
-.game .why{color:var(--muted);max-width:62ch}
-.game .why b{color:var(--ink)}
-.moves{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;list-style:none;margin:4px 0 0;padding:0}
-.moves li{background:var(--foam);border-radius:var(--r-md);padding:14px 16px;font-size:.92rem;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
-.moves .n{width:30px;height:30px;border-radius:50%;background:var(--white);color:var(--sea);display:grid;place-items:center;font-weight:700;font-family:var(--display)}
-.game-foot{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:4px}
-.btn-big{padding:14px 28px;font-size:1.05rem}
+/* ---------- Gioco della settimana (card illustrata) ---------- */
+.game{border-radius:var(--r-lg);overflow:hidden;position:relative;min-height:380px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);color:#fff;box-shadow:0 30px 60px -36px rgba(6,34,44,.8)}
+.game-text{padding:40px 0 40px 44px;display:flex;flex-direction:column;justify-content:center;gap:14px;position:relative;z-index:2}
+.game-chip{align-self:flex-start;background:rgba(255,255,255,.16);border-radius:999px;padding:6px 14px;font-size:.88rem;font-weight:600}
+.game h2{font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-.025em;line-height:1.02;max-width:12ch}
+.game .area-name{font-size:1.05rem;color:rgba(255,255,255,.82)}
+.game-foot{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.btn-play{background:var(--sun);color:var(--ink);font-size:1.15rem;padding:16px 30px;box-shadow:0 6px 0 #C98F12}
+.btn-play:hover{background:#F7C561}
+.btn-play:active{transform:translateY(4px);box-shadow:0 2px 0 #C98F12}
+.btn-play svg{width:18px;height:18px}
+.game-note{font-size:.92rem;color:rgba(255,255,255,.8)}
+.game-done{display:inline-flex;align-items:center;gap:8px;font-weight:700;background:rgba(255,255,255,.18);padding:10px 16px;border-radius:999px}
+.game-art{position:relative}
+.game-art svg{position:absolute;inset:0;width:100%;height:100%}
+.week-chip{display:inline-flex;align-items:center;gap:8px;background:var(--foam);color:var(--sea);border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:600}
 .done-badge{display:inline-flex;align-items:center;gap:8px;color:var(--tide);font-weight:600}
-.next-unlock{font-size:.9rem;color:var(--muted)}
 
-/* ---------- Percorso a esagoni ---------- */
+/* ---------- Percorso: onda di esagoni ---------- */
 .journey{background:var(--white);border-radius:var(--r-lg);padding:28px 28px 22px}
-.journey .sec-head{margin-bottom:6px}
-.map-wrap{position:relative;border-radius:var(--r-md);overflow:hidden;background:#EAF3F1;padding:10px}
+.journey .sec-head{margin-bottom:12px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px;list-style:none;padding:0}
+.how li{display:flex;gap:12px;align-items:center;background:var(--foam);border-radius:var(--r-md);padding:12px 14px;font-size:.92rem;color:var(--muted)}
+.how li b{color:var(--ink);display:block}
+.how svg{flex:none;width:34px;height:34px}
+.map-wrap{position:relative;border-radius:var(--r-md);overflow:hidden;background:linear-gradient(180deg,#F3F9F8 0%,#E2F0ED 100%)}
 #map{display:block;width:100%;height:auto}
 .hex{cursor:pointer}
 .hex:focus{outline:none}
@@ -131,11 +131,10 @@ section{scroll-margin-top:20px}
 .hex.locked{cursor:not-allowed}
 .journey-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px;color:var(--muted);font-size:.95rem}
 .journey-foot b{color:var(--ink)}
-.map-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.85rem}
-.map-legend span{display:inline-flex;gap:6px;align-items:center}
-.map-legend i{width:14px;height:14px;display:inline-block;border-radius:50%}
-@keyframes pulse{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.18);opacity:0}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.16);opacity:0}}
 .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.bob{animation:bob 2.4s ease-in-out infinite}
 
 /* Course banner */
 .course[hidden]{display:none}
@@ -201,6 +200,8 @@ section{scroll-margin-top:20px}
 .player-prog i{flex:1;height:6px;border-radius:99px;background:var(--mist)}
 .player-prog i.on{background:var(--sun)}
 .player-step{font-family:var(--display);font-size:1.6rem;font-weight:600;line-height:1.25;min-height:4.2em}
+.player-art{height:170px;border-radius:var(--r-md);overflow:hidden;margin:14px 0 18px;position:relative}
+.player-art svg{position:absolute;inset:0;width:100%;height:100%}
 .player-foot{display:flex;justify-content:space-between;gap:12px;margin-top:22px;align-items:center}
 .win{text-align:center;padding:10px 0}
 .win h2{font-size:2rem;margin:12px 0 8px}
@@ -297,10 +298,10 @@ dialog.drawer{margin:0 0 0 auto;height:100vh;max-height:100vh;border-radius:var(
   .hero-grid,.layout,.trio{grid-template-columns:minmax(0,1fr)}
   .nav ul{display:none}
   .course{grid-template-columns:1fr}
-  .game{grid-template-columns:1fr}
-  .game-badge{flex-direction:row;justify-content:flex-start;text-align:left;padding:20px 24px}
-  .game-badge svg{width:80px}
-  .moves{grid-template-columns:1fr}
+  .game{grid-template-columns:1fr;min-height:0}
+  .game-art{height:250px;order:-1}
+  .game-text{padding:6px 24px 28px}
+  .how{grid-template-columns:1fr}
 }
 @media (max-width:760px){
   .book-ov{padding:12px;justify-content:flex-start;overflow:auto}
@@ -323,7 +324,7 @@ dialog.drawer{margin:0 0 0 auto;height:100vh;max-height:100vh;border-radius:var(
   .me-row{gap:16px}
   .avatar{width:120px;height:120px}
   .level-bar{width:160px}
-  .game-body,.journey,.course,.events,.refer,.join{padding:20px}
+  .journey,.course,.events,.refer,.join{padding:20px}
   .me-btn .nm{display:none}
   .hero{padding-bottom:100px}
 }
@@ -398,13 +399,13 @@ dialog.drawer{margin:0 0 0 auto;height:100vh;max-height:100vh;border-radius:var(
 
     <section class="journey" aria-labelledby="mapTitle">
       <div class="sec-head">
-        <h2 id="mapTitle">Il tuo percorso: i 10 blocchi della matrice Wave</h2>
-        <div class="map-legend" aria-hidden="true">
-          <span><i style="background:#1F3F7A"></i>Completato</span>
-          <span><i style="background:#F4B63F"></i>Sei qui</span>
-          <span><i style="background:#E3ECEB;box-shadow:inset 0 0 0 2px #C9DAD7"></i>Bloccato</span>
-        </div>
+        <h2 id="mapTitle">La tua onda: 10 blocchi, uno a settimana</h2>
       </div>
+      <ul class="how">
+        <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#F4B63F"/><rect x="11" y="15" width="12" height="10" rx="2" fill="#0E3A4A"/><path d="M13.5 15v-2.5a3.5 3.5 0 0 1 6.6-1.6" fill="none" stroke="#0E3A4A" stroke-width="2.2" stroke-linecap="round"/></svg><span><b>Ogni lunedì si apre un blocco</b>Ti avvisiamo con una mail.</span></li>
+        <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#1C7C7D"/><path d="M13 11 L24 17 L13 23Z" fill="#fff"/></svg><span><b>Gioca e fai crescere la tua onda</b>Ogni gioco vale 10 punti.</span></li>
+        <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#0E3A4A"/><path d="M9 11h7a2 2 0 0 1 2 2v11a2 2 0 0 0-2-2H9Z M25 11h-7a2 2 0 0 0-2 2v11a2 2 0 0 1 2-2h7Z" fill="#fff"/></svg><span><b>Scrivi una pagina del tuo book</b>Un blocco completato, una pagina.</span></li>
+      </ul>
       <div class="map-wrap"><div id="mapHost"></div></div>
       <div class="journey-foot">
         <span id="journeyHint"></span>
@@ -428,11 +429,11 @@ dialog.drawer{margin:0 0 0 auto;height:100vh;max-height:100vh;border-radius:var(
       <section class="events" id="eventi" aria-labelledby="evTitle">
         <div class="sec-head"><h2 id="evTitle">Prossimi appuntamenti</h2></div>
         <div class="tabs" role="tablist">
-          <button role="tab" aria-selected="true" data-tab="live">Sprint e Allenamenti</button>
-          <button role="tab" aria-selected="false" data-tab="corsi">Corsi live</button>
+          <button role="tab" aria-selected="true" data-tab="live">Sprint e AllenaMenti</button>
+          <button role="tab" aria-selected="false" data-tab="corsi">Corsi ed eventi live</button>
         </div>
         <div id="evList"></div>
-        <a class="all-link" href="#" data-toast="Qui si apre il calendario completo degli eventi">Vedi il calendario completo</a>
+        <a class="all-link" href="https://www.valuemakers.it/calendario" target="_blank" rel="noopener">Vedi il calendario completo</a>
       </section>
 
       <section class="refer" aria-labelledby="refTitle">
@@ -588,15 +589,14 @@ const WEEKS = [
    exp:["I propositi nobili sono gli scopi che vanno oltre l'interesse personale: contribuire, prendersi cura, lasciare qualcosa.","È l'ultimo blocco della matrice, il più profondo: la tua missione personale, che dà direzione a tutte le altre competenze.","Si coltiva con piccoli gesti concreti, ripetuti nel tempo."]},
 ];
 
+// Appuntamenti presi da valuemakers.it (calendario, pagina Sprint e pagina AllenaMenti), letti l'8 dicembre 2026
 const EVENTS_LIVE = [
-  {d:"12",m:"DIC",tag:"Sprint",t:"Sprint di Natale: emozioni in famiglia",p:"Milano · Spazio Base · 10:00–13:00"},
-  {d:"18",m:"DIC",tag:"Allenamento",t:"AllenaMente: dare un nome alle emozioni",p:"Online · 19:00–20:00"},
-  {d:"11",m:"GEN",tag:"Sprint",t:"Sprint di inizio anno",p:"Torino · Toolbox · 10:00–13:00"},
+  {d:"20",m:"MAR",tag:"Sprint",t:"Sprint alla Cervia Marathon",p:"Cervia (RA) · Lungomare Grazia Deledda 184 · ore 9:00"},
+  {d:"29",m:"MAG",tag:"AllenaMenti",t:"AllenaMenti: Emotional Intelligence vs Artificial Intelligence",p:"Bologna · Giardini Margherita"},
 ];
 const EVENTS_COURSES = [
-  {d:"16",m:"GEN",tag:"Corso live",t:"Comunicare con impatto",p:"Milano · 2 giornate"},
-  {d:"30",m:"GEN",tag:"Corso live",t:"Percorso ValueMaker – inizio edizione",p:"Online e in presenza · 6 mesi"},
-  {d:"14",m:"FEB",tag:"Coaching School",t:"Open day Coaching School",p:"Online · 18:30"},
+  {d:"10",m:"DIC",tag:"Evento live",t:"Fuori dalla gabbia",p:"Bologna · P.za XX Settembre · 15:00–18:00 · 25 € con aperitivo"},
+  {d:"22",m:"GEN",tag:"Corso",t:"Il sonno è un tuo super potere",p:"Bologna · 10:00–17:00"},
 ];
 
 const REF = [
@@ -713,39 +713,90 @@ function renderRadar(){
   $("#askFriend").onclick = () => { copy("valuemakers.it/valutami/giulia-r7k"); toast("Link per la valutazione copiato: mandalo a un amico"); };
 }
 
+/* ---------- Illustrazione: ragazza che gioca con le carte delle emozioni ---------- */
+function scene(color){
+  return `<svg viewBox="0 0 600 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="glow" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF7E2"/><stop offset="1" stop-color="#FFE6A8"/></linearGradient>
+    </defs>
+    <rect width="600" height="380" fill="${color}"/>
+    <circle cx="330" cy="170" r="210" fill="url(#glow)"/>
+    <g fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2">
+      <polygon points="${hexPts(110,80,30)}"/><polygon points="${hexPts(520,70,22)}"/><polygon points="${hexPts(540,230,34)}"/><polygon points="${hexPts(150,250,20)}"/>
+    </g>
+    <!-- carte che volano -->
+    <g class="${reduce?'':'bob'}">
+      <g transform="rotate(-14 205 120)"><rect x="180" y="86" width="52" height="70" rx="8" fill="url(#card)"/><path d="M206 130c-9-7-14-11-14-17a7 7 0 0 1 14-2a7 7 0 0 1 14 2c0 6-5 10-14 17z" fill="#E46F5B"/></g>
+      <g transform="rotate(12 455 110)"><rect x="430" y="76" width="52" height="70" rx="8" fill="url(#card)"/><path d="M456 96l5 10 11 1.5-8 7.5 2 11-10-5.5-10 5.5 2-11-8-7.5 11-1.5z" fill="#F4B63F"/></g>
+      <g transform="rotate(-6 470 210)"><rect x="448" y="180" width="46" height="62" rx="8" fill="url(#card)"/><circle cx="471" cy="207" r="12" fill="none" stroke="${color}" stroke-width="3"/><circle cx="467" cy="204" r="1.8" fill="${color}"/><circle cx="475" cy="204" r="1.8" fill="${color}"/><path d="M465 211q6 5 12 0" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round"/></g>
+    </g>
+    <!-- onda -->
+    <path d="M0 318 q75 -30 150 0 t150 0 t150 0 t150 0 V380 H0Z" fill="#fff" opacity=".14"/>
+    <path d="M0 340 q75 -24 150 0 t150 0 t150 0 t150 0 V380 H0Z" fill="#fff" opacity=".2"/>
+    <!-- blocco esagonale su cui è seduta -->
+    <polygon points="${hexPts(330,312,92)}" fill="#0E3A4A" opacity=".55"/>
+    <polygon points="${hexPts(330,304,92)}" fill="#F4B63F"/>
+    <polygon points="${hexPts(330,304,70)}" fill="none" stroke="#0E3A4A" stroke-opacity=".35" stroke-width="3" stroke-dasharray="7 8"/>
+    <!-- gambe -->
+    <path d="M300 238 q-8 34 -34 46" stroke="#21455A" stroke-width="24" stroke-linecap="round" fill="none"/>
+    <path d="M352 238 q10 34 38 44" stroke="#21455A" stroke-width="24" stroke-linecap="round" fill="none"/>
+    <ellipse cx="258" cy="288" rx="18" ry="10" fill="#fff"/><ellipse cx="398" cy="286" rx="18" ry="10" fill="#fff"/>
+    <!-- busto (felpa) -->
+    <path d="M292 172 q34 -18 72 0 l8 72 q-44 14 -88 0z" fill="#fff"/>
+    <path d="M312 168 q16 14 32 0" fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round"/>
+    <!-- braccia -->
+    <path d="M298 182 q-24 26 4 46" stroke="#fff" stroke-width="18" stroke-linecap="round" fill="none"/>
+    <path d="M358 182 q24 26 -4 46" stroke="#fff" stroke-width="18" stroke-linecap="round" fill="none"/>
+    <!-- carta in mano -->
+    <g transform="rotate(-4 328 214)">
+      <rect x="300" y="186" width="56" height="74" rx="9" fill="url(#card)" stroke="#fff" stroke-width="3"/>
+      <polygon points="${hexPts(328,222,16)}" fill="${color}"/>
+      <path d="M321 222l5 5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <circle cx="303" cy="230" r="9" fill="#E8B48C"/><circle cx="353" cy="230" r="9" fill="#E8B48C"/>
+    <!-- testa -->
+    <rect x="320" y="146" width="16" height="16" rx="6" fill="#D9A27C"/>
+    <circle cx="328" cy="122" r="30" fill="#E8B48C"/>
+    <path d="M296 120 q2 -38 36 -36 q30 2 30 34 q-10 -16 -30 -18 q-20 2 -36 20z" fill="#2B2340"/>
+    <path d="M356 112 q16 26 2 58 q-4 -26 -6 -36z" fill="#2B2340"/>
+    <circle cx="318" cy="124" r="3.2" fill="#2B2340"/><circle cx="340" cy="124" r="3.2" fill="#2B2340"/>
+    <path d="M320 136 q9 8 18 0" fill="none" stroke="#2B2340" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="312" cy="133" r="4.5" fill="#E46F5B" opacity=".35"/><circle cx="346" cy="133" r="4.5" fill="#E46F5B" opacity=".35"/>
+    <!-- scintille -->
+    <g fill="#fff"><path d="M380 180l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M270 160l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" opacity=".8"/><path d="M392 236l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" opacity=".7"/></g>
+  </svg>`;
+}
+function daysToMonday(){ const t=new Date().getDay(); return ((8 - t) % 7) || 7; }
+function fmtDay(d){ return d.toLocaleDateString("it-IT",{weekday:"long", day:"numeric", month:"short"}); }
+function unlockDate(i){ // data di apertura di un blocco ancora chiuso
+  const d = new Date(); d.setHours(0,0,0,0);
+  d.setDate(d.getDate() + daysToMonday() + (i - state.unlocked)*7);
+  return d;
+}
+
 /* ---------- Gioco della settimana ---------- */
 function currentWeek(){ return Math.min(state.unlocked, WEEKS.length) - 1; }
 function hexPts(cx,cy,r){ return [...Array(6)].map((_,k)=>{const a=Math.PI/180*(60*k);return (cx+r*Math.cos(a)).toFixed(1)+","+(cy+r*Math.sin(a)).toFixed(1);}).join(" "); }
 
 function renderGame(){
   const i = currentWeek(), w = WEEKS[i], done = state.done > i, ph = PHASES[w.col];
-  const why = i===0
-    ? "Il primo blocco è già sbloccato. I prossimi si aprono uno a settimana, con una mail che ti avvisa."
-    : `Questa settimana sei nel blocco <b>${w.n}</b> (${w.en}).` + (state.analysis && !state.compare ? " La Wave Analisi dice che hai più margine su <b>Comprendere le emozioni</b>: è il blocco 5." : "");
-  $("#game").innerHTML = `
-    <div class="game-badge" style="background:${ph.color}">
-      <svg viewBox="0 0 120 110" aria-hidden="true">
-        <circle cx="60" cy="55" r="50" fill="${done?'#ffffff':'#F4B63F'}"/>
-        <circle cx="60" cy="55" r="40" fill="none" stroke="${ph.color}" stroke-width="2" stroke-dasharray="4 5"/>
-        <text x="60" y="69" text-anchor="middle" font-family="Bricolage Grotesque, system-ui" font-weight="800" font-size="38" fill="${done?ph.color:'#0E3A4A'}">${done?'✓':String(i+1).padStart(2,"0")}</text>
-      </svg>
-      <div><div class="area">${w.n}</div><div class="wk">Blocco ${i+1} di ${WEEKS.length} · ${ph.name}${w.col==='D'?'':' · '+w.row}</div></div>
-    </div>
-    <div class="game-body">
-      <div class="game-top">
-        <span class="game-label">Il gioco della settimana</span>
-        <div class="game-stats"><span>Durata <b>${w.min} min</b></span><span>Premio <b>+10 punti</b></span><span>Sblocca <b>il blocco ${Math.min(i+2,WEEKS.length)}</b> e una pagina del book</span></div>
-      </div>
+  const next = i+1 < WEEKS.length ? `Il prossimo gioco si apre ${fmtDay(unlockDate(i+1))}` : "È l'ultimo blocco della tua onda";
+  const g = $("#game");
+  g.style.background = ph.color;
+  g.innerHTML = `
+    <div class="game-text">
+      <span class="game-chip">Il gioco della settimana · blocco ${i+1} di ${WEEKS.length}</span>
       <h2 id="gameTitle">${w.ex}</h2>
-      <p class="why">${why}</p>
-      <ol class="moves">${w.steps.map((s,k)=>`<li><span class="n">${k+1}</span><span>${s}</span></li>`).join("")}</ol>
+      <p class="area-name">${w.n}</p>
       <div class="game-foot">
         ${done
-          ? `<span class="done-badge">✓ Blocco completato</span><button class="btn btn-ghost" id="gameGo" style="color:var(--sea)">Rigioca</button>`
-          : `<button class="btn btn-sun btn-big" id="gameGo">Gioca ora</button>`}
-        <span class="next-unlock">${state.daysNext ? `Il prossimo blocco si apre tra ${state.daysNext} giorni` : "Il prossimo blocco si apre tra 7 giorni"}</span>
+          ? `<span class="game-done">✓ Completato</span><button class="btn btn-ghost" id="gameGo">Rigioca</button>`
+          : `<button class="btn btn-play" id="gameGo"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2 L16 9 L4 16Z" fill="currentColor"/></svg>Gioca ora</button>`}
       </div>
-    </div>`;
+      <p class="game-note">${w.min} minuti · +10 punti · ${next}</p>
+    </div>
+    <div class="game-art">${scene(ph.color)}</div>`;
   $("#gameGo").onclick = () => playGame(i);
 }
 
@@ -756,7 +807,8 @@ function playGame(i){
     if(k < w.steps.length){
       body.innerHTML = `<button class="dlg-close" data-close aria-label="Chiudi">×</button>
         <span class="week-chip">Blocco ${i+1} · ${w.n}</span>
-        <h2 style="margin-top:12px">${w.ex}</h2>
+        <div class="player-art">${scene(PHASES[w.col].color)}</div>
+        <h2>${w.ex}</h2>
         <div class="player-prog">${w.steps.map((_,j)=>`<i class="${j<=k?'on':''}"></i>`).join("")}</div>
         <p class="player-step">${w.steps[k]}</p>
         <div class="player-foot">
@@ -790,114 +842,91 @@ function wrap(text, max){
   text.split(" ").forEach(w=>{ if((line+" "+w).trim().length>max && line){ out.push(line); line=w; } else line=(line+" "+w).trim(); });
   if(line) out.push(line); return out;
 }
-function boardLayout(narrow){
-  // Ogni blocco ha un rettangolo {x,y,w,h}. Fasi in colonna (desktop) o in riga (mobile).
-  const colOf = {W:0,A:1,V:2,E:3}, rowOf = {"Pensiero":0,"Emozione":1};
-  if(!narrow){
-    const W=1116, x0=136, cw=232, g=10, top=70, rh=132, rg=12;
-    const rect = WEEKS.map((w,i)=> w.col!=="D"
-      ? {x:x0+colOf[w.col]*(cw+g), y:top+rowOf[w.row]*(rh+rg), w:cw, h:rh}
-      : {x:x0+(i===8?0:2)*(cw+g), y:top+2*(rh+rg), w:cw*2+g, h:rh});
-    return {W, H:top+3*(rh+rg)+6, rect, max:24, narrow};
-  }
-  const W=360, x0=52, cw=149, g=8, top=48, rh=124, rg=10;
-  const rect = WEEKS.map((w,i)=> w.col!=="D"
-    ? {x:x0+rowOf[w.row]*(cw+g), y:top+colOf[w.col]*(rh+rg), w:cw, h:rh}
-    : {x:x0+(i===8?0:1)*(cw+g), y:top+4*(rh+rg)+14, w:cw, h:rh});
-  return {W, H:top+5*(rh+rg)+20, rect, max:15, narrow};
-}
+// Esagoni a nido d'ape: ogni blocco si appoggia al precedente, salendo o scendendo di mezzo esagono. Insieme disegnano un'onda.
+const WAVE_STEPS = [0,-1,-2,-1,0,1,2,1,0,-1];
+function hexPtsPointy(cx,cy,r){ return [...Array(6)].map((_,k)=>{const a=Math.PI/180*(60*k-30);return (cx+r*Math.cos(a)).toFixed(1)+","+(cy+r*Math.sin(a)).toFixed(1);}).join(" "); }
 function renderMap(){
   const host = $("#mapHost");
   const narrow = host.clientWidth < 700;
-  const L = boardLayout(narrow), n = WEEKS.length, cur = currentWeek(), done = state.done;
-  const topNode = i => !narrow && WEEKS[i].row !== "Pensiero";
-  const node = (r,i) => [r.x + r.w/2, topNode(i) ? r.y + 38 : r.y + r.h - (narrow?30:34)];
-  let g = `<defs><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="0" flood-color="#0E3A4A" flood-opacity=".18"/></filter></defs>`;
-
-  // intestazioni: fasi W A V E e livelli Pensiero / Emozione / Deep Mind
-  const ph = ["W","A","V","E"];
+  const n = WEEKS.length, cur = currentWeek(), done = state.done, unlocked = state.unlocked;
+  let W, H, R, P, poly;
   if(!narrow){
-    ph.forEach((k,j)=>{ const x=136+j*242; g+=`<rect x="${x}" y="14" width="232" height="44" rx="10" fill="${PHASES[k].color}"/>
-      <text x="${x+16}" y="43" font-family="Bricolage Grotesque, system-ui" font-weight="800" font-size="20" fill="#fff">${k}</text>
-      <text x="${x+40}" y="42" font-family="Figtree, system-ui" font-weight="600" font-size="15" fill="#fff" opacity=".92">${PHASES[k].name}</text>`; });
-    [["Pensiero","Competenze cognitive"],["Emozione","Competenze emotive"],["Deep Mind","Il livello più intimo"]].forEach(([a,b],r)=>{
-      const y=70+r*144+58; g+=`<text x="8" y="${y}" font-family="Bricolage Grotesque, system-ui" font-weight="800" font-size="16" fill="${r===2?'#8B1A1A':'#10252E'}">${a}</text>
-      <text x="8" y="${y+19}" font-family="Figtree, system-ui" font-size="12" fill="#4F6870">${b}</text>`; });
+    R = 60; const dx = 1.5*R, dy = Math.sqrt(3)/2*R;
+    W = 1100; H = 420;
+    const x0 = (W - dx*(n-1))/2;
+    P = WEEKS.map((_,i)=>[x0 + i*dx, 215 + WAVE_STEPS[i]*dy]);
+    poly = (x,y,r)=>hexPts(x,y,r);
   } else {
-    [["Pensiero",52],["Emozione",209]].forEach(([a,x])=> g+=`<text x="${x+74}" y="32" text-anchor="middle" font-family="Bricolage Grotesque, system-ui" font-weight="800" font-size="14" fill="#10252E">${a}</text>`);
-    ph.forEach((k,j)=>{ const y=48+j*134; g+=`<rect x="4" y="${y}" width="40" height="124" rx="9" fill="${PHASES[k].color}"/>
-      <text x="24" y="${y+70}" text-anchor="middle" font-family="Bricolage Grotesque, system-ui" font-weight="800" font-size="20" fill="#fff">${k}</text>`; });
-    const y=48+4*134+14; g+=`<rect x="4" y="${y}" width="40" height="124" rx="9" fill="#8B1A1A"/>
-      <text x="24" y="${y+62}" text-anchor="middle" transform="rotate(-90 24 ${y+62})" font-family="Figtree, system-ui" font-weight="700" font-size="12" fill="#fff" dy="4">Deep Mind</text>`;
+    R = 54; const dy = 1.5*R, dx = Math.sqrt(3)/2*R;
+    W = 360; H = 120 + dy*(n-1) + 60;
+    P = WEEKS.map((_,i)=>[180 + WAVE_STEPS[i]*dx, 90 + i*dy]);
+    poly = (x,y,r)=>hexPtsPointy(x,y,r);
   }
-
-  // blocchi
-  L.rect.forEach((r,i)=>{
-    const w = WEEKS[i], c = PHASES[w.col].color, isDone = i < done, isCur = i === cur && !isDone, locked = !isDone && !isCur;
-    const lines = wrap(w.n, w.col==="D" && !narrow ? 40 : L.max);
-    const fill = isDone ? c : isCur ? "#FFFFFF" : "#F4F8F7";
-    const tc = isDone ? "#FFFFFF" : isCur ? "#10252E" : "#9AAEB0";
-    g += `<g class="hex ${locked?'locked':''}" data-i="${i}" ${locked?'':'tabindex="0" role="button"'} aria-label="Blocco ${i+1}, ${w.n}: ${isDone?'completato, apri la pagina del book':isCur?'gioco di questa settimana':'bloccato'}">
-      ${isCur && !reduce ? `<rect class="pulse" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="14" fill="#F4B63F"/>` : ""}
-      <rect class="hex-shape" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="14" fill="${fill}" filter="url(#sh)"
-        stroke="${isCur?'#F4B63F':locked?'#C9DAD7':c}" stroke-width="${isCur?4:locked?1.5:0}" ${locked?'stroke-dasharray="5 5"':''}/>
-      ${!locked ? `<rect x="${r.x}" y="${r.y+12}" width="5" height="${r.h-24}" rx="2" fill="${isDone?'#ffffff':c}" opacity="${isDone?.5:1}"/>` : ""}
-      <text x="${r.x+18}" y="${r.y+26}" font-family="Bricolage Grotesque, system-ui" font-weight="800" font-size="${narrow?13:14}" fill="${isDone?'#fff':locked?'#B5C4C5':'#C0392B'}">${String(i+1).padStart(2,"0")}</text>
-      <text x="${r.x+r.w-14}" y="${r.y+26}" text-anchor="end" font-family="Figtree, system-ui" font-style="italic" font-weight="700" font-size="${narrow?11.5:13}" fill="${isDone?'#fff':locked?'#B5C4C5':c}" opacity="${isDone?.85:1}">${w.en}</text>
-      <text x="${r.x+18}" y="${r.y+(narrow?44:(topNode(i)?82:48))}" font-family="Figtree, system-ui" font-weight="700" font-size="${narrow?12:14}" fill="${tc}">${lines.map((l,k)=>`<tspan x="${r.x+18}" dy="${k?(narrow?14:17):0}">${l}</tspan>`).join("")}</text>
-    </g>`;
-  });
-
-  // sentiero tratteggiato tra i blocchi, nell'ordine del corso
-  const N = L.rect.map((r,i)=>node(r,i));
-  for(let i=0;i<n-1;i++){
-    const [x1,y1]=N[i],[x2,y2]=N[i+1], walked = i < done, a=L.rect[i], b=L.rect[i+1];
-    let d;
-    if(Math.abs(y2-y1)<4){                       // stessa riga
-      const my = y1 + (topNode(i) ? 0 : -16);
-      d = `M${x1} ${y1} Q${(x1+x2)/2} ${my} ${x2} ${y2}`;
-    } else if(narrow){                            // mobile: passa nello spazio tra le colonne
-      const gx = 52 + 149 + 4;
-      d = `M${x1} ${y1} L${gx} ${y1} L${gx} ${y2} L${x2} ${y2}`;
-    } else if(Math.abs(x2-x1)<4){                 // stessa colonna, blocchi vicini
-      d = `M${x1} ${y1} L${x2} ${y2}`;
-    } else {                                      // dal blocco 8 al 9: gira attorno al tabellone
-      const ex = a.x + a.w + 8, gy = b.y - 6;
-      d = `M${x1} ${y1} L${ex} ${y1} L${ex} ${gy} L${x2} ${gy} L${x2} ${y2}`;
+  let g = "";
+  // il mare sotto l'onda
+  if(!narrow){
+    let d = `M0 ${P[0][1]+60}`; P.forEach(([x,y])=> d += ` L${x} ${y+64}`); d += ` L${W} ${P[n-1][1]+60} V${H} H0Z`;
+    g += `<path d="M0 ${H-70} q90 -26 180 0 t180 0 t180 0 t180 0 t180 0 t180 0 t180 0 V${H} H0Z" fill="#CFE6E1"/>
+          <path d="M0 ${H-40} q90 -22 180 0 t180 0 t180 0 t180 0 t180 0 t180 0 t180 0 V${H} H0Z" fill="#B9DCD5"/>`;
+  } else {
+    g += `<path d="M0 ${H-50} q45 -18 90 0 t90 0 t90 0 t90 0 V${H} H0Z" fill="#CFE6E1"/>`;
+  }
+  // esagoni
+  P.forEach(([x,y],i)=>{
+    const w = WEEKS[i], c = PHASES[w.col].color;
+    const isDone = i < done, isOpen = i < unlocked, isCur = i === cur && !isDone, locked = !isOpen;
+    const fill = isDone ? c : isCur ? "#F4B63F" : isOpen ? "#FFFFFF" : "#FFFFFF";
+    const tc = isDone ? "#fff" : isCur ? "#0E3A4A" : locked ? "#9AAEB0" : "#10252E";
+    const lines = wrap(w.c, narrow?12:12);
+    const lbl = lines.map((l,k)=>`<tspan x="${x}" dy="${k?14:0}">${l}</tspan>`).join("");
+    const rr = R - 4;
+    let inner;
+    if(locked){
+      const d = unlockDate(i), soon = i === unlocked;
+      inner = `<rect x="${x-8}" y="${y-30}" width="16" height="12" rx="3" fill="#B5C4C5"/><path d="M${x-5} ${y-30} v-4 a5 5 0 0 1 10 0 v4" fill="none" stroke="#B5C4C5" stroke-width="2.4"/>
+        <text x="${x}" y="${y-2}" text-anchor="middle" font-family="Figtree, system-ui" font-size="12" font-weight="700" fill="${soon?'#0E3A4A':'#9AAEB0'}">${soon?'Si apre tra':'Si apre il'}</text>
+        <text x="${x}" y="${y+15}" text-anchor="middle" font-family="Bricolage Grotesque, system-ui" font-size="15" font-weight="800" fill="${soon?'#0E3A4A':'#9AAEB0'}">${soon?daysToMonday()+(daysToMonday()===1?' giorno':' giorni'):d.toLocaleDateString('it-IT',{day:'numeric',month:'short'})}</text>
+        <text x="${x}" y="${y+34}" text-anchor="middle" font-family="Figtree, system-ui" font-size="11" fill="#A9B8BA">blocco ${i+1}</text>`;
+    } else {
+      inner = `<text x="${x}" y="${y-14}" text-anchor="middle" font-family="Bricolage Grotesque, system-ui" font-weight="800" font-size="${isDone?22:26}" fill="${tc}">${isDone?'✓':i+1}</text>
+        <text x="${x}" y="${y+8}" text-anchor="middle" font-family="Figtree, system-ui" font-size="${Math.max(...lines.map(l=>l.length))>12?(narrow?10.5:11.5):12}" font-weight="700" fill="${tc}">${lbl}</text>`;
     }
-    g += `<path d="${d}" fill="none" stroke="${walked?'#0E3A4A':'#9FBDB8'}" stroke-width="${walked?4:3}" stroke-dasharray="${walked?'1 9':'6 8'}" stroke-linecap="round" pointer-events="none"/>`;
-  }
-  // pallini (livelli)
-  N.forEach(([x,y],i)=>{
-    const c = PHASES[WEEKS[i].col].color, isDone = i < done, isCur = i === cur && !isDone, rr = narrow?17:19;
-    if(isDone) g += `<g pointer-events="none"><circle cx="${x}" cy="${y}" r="${rr}" fill="#fff" stroke="${c}" stroke-width="3"/><path d="M${x-7} ${y} l5 5 l9 -10" fill="none" stroke="${c}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g>`;
-    else if(isCur) g += `<g pointer-events="none"><circle cx="${x}" cy="${y}" r="${rr+4}" fill="#F4B63F" stroke="#0E3A4A" stroke-width="3"/><text x="${x}" y="${y+6}" text-anchor="middle" font-family="Bricolage Grotesque, system-ui" font-weight="800" font-size="17" fill="#0E3A4A">${i+1}</text></g>`;
-    else g += `<g pointer-events="none"><circle cx="${x}" cy="${y}" r="${rr}" fill="#E3ECEB" stroke="#C9DAD7" stroke-width="2"/>
-      <rect x="${x-6}" y="${y-2}" width="12" height="9" rx="2" fill="#9AAEB0"/><path d="M${x-3.5} ${y-2} v-3 a3.5 3.5 0 0 1 7 0 v3" fill="none" stroke="#9AAEB0" stroke-width="2"/></g>`;
+    g += `<g class="hex ${locked?'locked':''}" data-i="${i}" tabindex="0" role="button" aria-label="Blocco ${i+1}, ${w.n}: ${isDone?'completato, apri la pagina del book':isCur?'gioco di questa settimana':locked?'si apre '+fmtDay(unlockDate(i)):'aperto'}">
+      ${isCur && !reduce ? `<polygon class="pulse" points="${poly(x,y,rr+6)}" fill="#F4B63F"/>` : ""}
+      <polygon points="${poly(x,y+5,rr)}" fill="#0E3A4A" opacity="${locked?.06:.22}"/>
+      <polygon class="hex-shape" points="${poly(x,y,rr)}" fill="${fill}" stroke="${isCur?'#0E3A4A':locked?'#C9DAD7':isDone?'none':c}" stroke-width="${isCur?3:2}" ${locked?'stroke-dasharray="6 6"':''}/>
+      ${inner}
+    </g>`;
   });
   // segnaposto "Sei qui"
   if(cur >= done){
-    const [x,y] = N[cur], r = L.rect[cur], right = (x + 110) < (r.x + r.w + (narrow?0:30)) || !narrow;
-    const bx = right ? x + (narrow?30:34) : x - (narrow?30:34) - 70;
-    g += `<g pointer-events="none"><rect x="${bx}" y="${y-13}" width="70" height="26" rx="13" fill="#0E3A4A"/>
-      <text x="${bx+35}" y="${y+5}" text-anchor="middle" font-family="Figtree, system-ui" font-size="12.5" font-weight="700" fill="#fff">Sei qui</text></g>`;
+    const [x,y] = P[cur];
+    const px = narrow ? x + (x<180? R+34 : -(R+34)) : x, py = narrow ? y : y - R - 34;
+    g += `<g class="${reduce?'':'bob'}" pointer-events="none">
+      <path d="M${px} ${py+30} c-6-8 -22-18 -22-32 a22 22 0 0 1 44 0 c0 14 -16 24 -22 32z" fill="#0E3A4A"/>
+      <circle cx="${px}" cy="${py-2}" r="15" fill="#0A2B37"/>
+      <clipPath id="pinc"><circle cx="${px}" cy="${py-2}" r="14"/></clipPath>
+      <rect x="${px-15}" y="${py-2}" width="30" height="16" fill="#7FC1BB" clip-path="url(#pinc)"/>
+      <circle cx="${px}" cy="${py-2}" r="14" fill="none" stroke="#F4B63F" stroke-width="2.5"/>
+      <rect x="${px-30}" y="${py-50}" width="60" height="22" rx="11" fill="#F4B63F"/>
+      <text x="${px}" y="${py-35}" text-anchor="middle" font-family="Figtree, system-ui" font-size="12" font-weight="800" fill="#0E3A4A">Sei qui</text>
+    </g>`;
   }
-
-  host.innerHTML = `<svg id="map" viewBox="0 0 ${L.W} ${L.H}" role="group" aria-label="Tabellone della matrice Wave: 10 blocchi">${g}</svg>`;
+  host.innerHTML = `<svg id="map" viewBox="0 0 ${W} ${H}" role="group" aria-label="La tua onda: 10 blocchi della matrice Wave">${g}</svg>`;
   $$("#map .hex").forEach(h=>{
     const i=+h.dataset.i;
     const go = () => {
       if(i < state.done) openBook(2+i);
-      else if(i === currentWeek()) playGame(i);
-      else toast(`Il blocco ${i+1} si apre dopo il blocco ${i}`);
+      else if(i < state.unlocked) playGame(i);
+      else toast(`Il blocco ${i+1} si apre ${fmtDay(unlockDate(i))}`);
     };
     h.addEventListener("click", go);
     h.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } });
   });
   $("#journeyHint").innerHTML = done===0
-    ? `Il percorso è fatto da 10 blocchi. Ogni gioco completato apre il successivo. Si parte da <b>${WEEKS[0].n}</b>.`
-    : done>=n ? "Hai completato tutti i 10 blocchi della matrice Wave! Il prossimo passo è la Coaching School o il percorso ValueMaker."
-    : `<b>${done} blocchi su ${n}</b> completati. Ora sei al blocco ${cur+1}: <b>${WEEKS[cur].n}</b>.`;
+    ? `Il primo blocco è già aperto. Il secondo si apre ${fmtDay(unlockDate(1))}.`
+    : done>=n ? "Hai completato tutta la tua onda! Il prossimo passo è la Coaching School o il percorso ValueMaker."
+    : `<b>${done} blocchi su ${n}</b> completati. ${unlocked<n?`Il prossimo si apre ${fmtDay(unlockDate(unlocked))}.`:''}`;
 }
 let mapW = 0;
 window.addEventListener("resize", ()=>{ const w=$("#mapHost").clientWidth; if((w<700)!==(mapW<700)){ renderMap(); } mapW=w; });
@@ -1023,7 +1052,7 @@ $("#joinForm").onsubmit = e => { e.preventDefault(); e.target.reset(); toast("Ca
 
 /* ---------- Benvenuto ---------- */
 const WELCOME = {
-  sprint:{h:"Che bello rivederti, Giulia", p:"Ci siamo conosciuti allo Sprint di Milano del 23 novembre. Da oggi hai il tuo spazio nel Wave Club: un allenamento a settimana, il tuo profilo emotivo e i prossimi appuntamenti.", b:"Entra nel tuo Wave Club", s:null},
+  sprint:{h:"Che bello rivederti, Giulia", p:"Ci siamo conosciuti allo Sprint di Bologna del 3 dicembre. Da oggi hai il tuo spazio nel Wave Club: un allenamento a settimana, il tuo profilo emotivo e i prossimi appuntamenti.", b:"Entra nel tuo Wave Club", s:null},
   social:{h:"Grazie di esserti iscritta, Giulia", p:"Il Wave Club è il tuo spazio personale e gratuito: ti alleni una volta a settimana, vedi crescere il tuo profilo emotivo e trovi Sprint e corsi vicino a te.", b:"Entra nel tuo Wave Club", s:null},
   wave:{h:"Grazie di esserti iscritta, Giulia", p:"Ora facciamo la Wave Analisi: 10 minuti per scoprire come ti vedi tu e come ti vedono gli altri. Alla fine trovi i risultati nel tuo Wave Club.", b:"Inizia la Wave Analisi", s:"analysis"},
 };
@@ -1046,9 +1075,9 @@ $("#openProfile").onclick = () => { bindClose($("#dlgProfile")); $("#dlgProfile"
 
 /* ---------- Chatbot (risposte preimpostate) ---------- */
 const QA = [
-  ["Quando arriva il prossimo gioco?", ()=>`I giochi si sbloccano uno a settimana. ${state.daysNext?`Il prossimo arriva tra ${state.daysNext} giorni`:"Il prossimo arriva tra 7 giorni"} e ti mandiamo una mail.`],
+  ["Quando arriva il prossimo gioco?", ()=>`Ogni lunedì si apre un nuovo blocco. Il prossimo si apre ${state.unlocked<WEEKS.length?fmtDay(unlockDate(state.unlocked)):"—"} e ti mandiamo una mail.`],
   ["Come cresce il mio avatar?", ()=>"Guadagni punti onda con gli allenamenti (10), gli eventi a cui partecipi (20), la Wave Analisi (20) e ogni amico che ti valuta (10)."],
-  ["Che differenza c'è tra Sprint e Allenamenti?", ()=>"Gli Sprint sono mattinate dal vivo nella tua città, gli Allenamenti sono incontri brevi, spesso online, su una sola competenza."],
+  ["Quali sono i prossimi eventi?", ()=>"Il 10 dicembre c'è “Fuori dalla gabbia” a Bologna, il 20 marzo lo Sprint alla Cervia Marathon e il 29 maggio AllenaMenti ai Giardini Margherita di Bologna."],
   ["Quale corso fa per me?", ()=>"Dal tuo profilo, l'area con più margine è Riconoscere emozioni. Ti consiglio il corso on-demand “Leggere le emozioni”. Se vuoi un percorso lungo c'è il percorso ValueMaker."],
 ];
 function chatMsg(t,who){ const d=document.createElement("div"); d.className="msg "+who; d.textContent=t; $("#chatBody").appendChild(d); $("#chatBody").scrollTop=1e6; }
