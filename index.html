@@ -190,6 +190,7 @@ section{scroll-margin-top:20px}
 .toc button:disabled .no{color:#B9C7C8}
 .toc small{font-size:.8rem;color:#8AA0A4}
 .ch-left{display:flex;flex-direction:column;justify-content:center;height:100%;padding-bottom:30px}
+.ch-pic{width:150px;height:auto;aspect-ratio:auto;border-radius:12px;margin-bottom:18px;background:#fff;box-shadow:0 0 0 1px #E6E0D2}
 .ch-num{font-family:var(--body);font-weight:600;color:var(--tide);font-size:.95rem}
 .ch-area{font-size:2.3rem;font-weight:600;line-height:1.1;margin:10px 0 26px;color:var(--sea)}
 .ch-quote{font-style:italic;font-size:1.3rem;line-height:1.5;color:#3A4D53;border-left:3px solid var(--sun);padding-left:18px}
@@ -814,7 +815,7 @@ function renderGame(){
       <p class="area-name">${w.n}</p>
       <div class="game-foot">
         ${done
-          ? `<span class="game-done">✓ Completato</span><button class="btn btn-ghost" id="gameGo">Rigioca</button>`
+          ? `<span class="game-done">✓ Completato</span><button class="btn btn-ghost" id="gameGo">Rifai l'esercizio</button>`
           : `<button class="btn btn-play" id="gameGo"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2 L16 9 L4 16Z" fill="currentColor"/></svg>Gioca ora</button>`}
       </div>
       <p class="game-note">${w.min} minuti · ${w.age} · +10 punti · ${next}</p>
@@ -847,7 +848,7 @@ function playGame(i){
       <div class="win">
         <svg width="90" height="84" viewBox="0 0 120 110" aria-hidden="true"><polygon points="${hexPts(60,55,52)}" fill="${PHASES[w.col].color}"/><text x="60" y="70" text-anchor="middle" font-size="44" fill="#fff" font-family="system-ui">✓</text></svg>
         <h2>${first?'Gioco completato!':'Ben fatto, di nuovo!'}</h2>
-        <p class="lead">${first?`+10 punti onda. Il blocco <b>${w.n}</b> è completo e nel book c'è una nuova pagina.`:'Rigiocare aiuta a fissare l\'abitudine.'}</p>
+        <p class="lead">${first?`+10 punti onda. Il blocco <b>${w.n}</b> è completo e nel book c'è una nuova pagina.`:'Ripetere l\'esercizio aiuta a fissare l\'abitudine.'}</p>
         <button class="btn btn-sea" id="pBook">Leggi la pagina nel book</button>
       </div>`;
     $("#pBook").onclick = () => { $("#dlgTraining").close(); openBook(2+i); };
@@ -1002,17 +1003,18 @@ function drawBook(dir){
   } else {
     const i = bookView - 2, w = WEEKS[i];
     if(i < done){
+      const z = MAP_SPOTS[i].zone, vb = `${z[0]-z[2]} ${z[1]-z[3]} ${z[2]*2} ${z[3]*2}`;
       sp.innerHTML = `<div class="page l"><div class="ch-left">
+          <svg class="ch-pic" viewBox="${vb}" aria-hidden="true"><image href="img/mappa-colori.png" width="${MAP_W}" height="${MAP_H}"/></svg>
           <span class="ch-num" style="color:${PHASES[w.col].color}">Blocco ${String(i+1).padStart(2,"0")} · ${PHASES[w.col].name}${w.col==='D'?'':' · '+w.row}</span>
           <h2 class="ch-area">${w.n}</h2>
           <p style="font-family:var(--body);font-style:italic;font-weight:700;color:${PHASES[w.col].color};margin:-14px 0 24px">${w.en}</p>
           <p class="ch-quote">${w.q}</p>
         </div><span class="folio">${i*2+1}</span></div>
         <div class="page r ch-right">
-          <h3>${w.t}</h3>
           ${w.exp.map(x=>`<p>${x}</p>`).join("")}
-          <div class="ch-ex"><b>Il gioco collegato: ${w.ex}</b>“${w.hook}” · ${w.min} minuti</div>
-          <button class="btn btn-sea" style="margin-top:14px;font-family:var(--body)" data-replay="${i}">Rigioca</button>
+          <div class="ch-ex"><b>L'esercizio collegato: ${w.ex}</b>“${w.hook}” · ${w.min} minuti</div>
+          <button class="btn btn-sea" style="margin-top:14px;font-family:var(--body)" data-replay="${i}">Rifai l'esercizio</button>
           <span class="folio">${i*2+2}</span>
         </div>`;
       sp.querySelector("[data-replay]").onclick = () => { closeBook(); playGame(i); };
