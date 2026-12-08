@@ -320,8 +320,8 @@ dialog.drawer{margin:0 0 0 auto;height:100vh;max-height:100vh;border-radius:var(
       <section class="course" id="course" hidden aria-labelledby="courseTitle">
         <div>
           <p class="kicker">Hai completato 8 allenamenti</p>
-          <h3 id="courseTitle">Vai più a fondo sull'ascolto</h3>
-          <p>Il corso on-demand “Ascoltare davvero” riprende gli esercizi che hai già fatto e li porta nelle conversazioni difficili, al lavoro e a casa.</p>
+          <h3 id="courseTitle">Impara a leggere le tue emozioni</h3>
+          <p>Il corso on-demand “Leggere le emozioni” riprende gli esercizi che hai già fatto e ti aiuta a riconoscere quello che senti nei momenti difficili, al lavoro e a casa.</p>
         </div>
         <div class="course-actions">
           <a href="#" class="btn btn-sea" data-toast="Qui si apre la scheda del corso">Scopri il corso</a>
@@ -411,13 +411,14 @@ dialog.drawer{margin:0 0 0 auto;height:100vh;max-height:100vh;border-radius:var(
 <script>
 /* =========================================================
    DATI FINTI DEL PROTOTIPO
-   Le 10 competenze sono segnaposto: vanno sostituite con quelle del metodo Wave.
+   Le 10 aree sono quelle della Wave Analisi, nello stesso ordine (in senso orario dall'alto).
+   Punteggi su scala 0-100.
    ========================================================= */
-const COMP = ["Consapevolezza","Gestione emozioni","Motivazione","Empatia","Ascolto","Comunicazione","Gestione conflitti","Fiducia","Resilienza","Leadership"];
+const COMP = ["Pensiero strategico","Motivazione intrinseca","Identità","Consapevolezza emotiva","Pattern","Riconoscere emozioni","Empatia","Propositi nobili","Equilibrio","Apertura mentale"];
 
-const SELF_0   = [6.5,5.0,7.0,6.0,4.0,5.5,4.5,6.0,5.5,5.0];
-const OTHERS_0 = [6.0,5.5,7.5,7.0,5.0,6.5,5.0,6.5,6.0,6.0];
-const SELF_8   = [7.5,6.5,7.5,7.0,6.5,6.5,5.5,7.0,6.5,6.0];
+const SELF_0   = [70,62,72,55,45,40,60,68,58,66];
+const OTHERS_0 = [74,66,64,60,52,58,72,64,66,70];
+const SELF_8   = [74,70,76,68,60,65,70,72,66,72];
 
 const LEVELS = [
   {name:"Goccia",      min:0},
@@ -429,27 +430,29 @@ const LEVELS = [
 // Punti: allenamento = 10, evento frequentato = 20, Wave Analisi = 20, amico valutatore = 10
 
 const WEEKS = [
-  {t:"Benvenuto nel Wave Club",            c:"Consapevolezza",   ex:"Le tre domande del mattino", min:5,
+  {t:"Benvenuto nel Wave Club",            c:"Consapevolezza emotiva", ex:"Le tre domande del mattino", min:5,
    steps:["Appena sveglia, prima del telefono, fermati un minuto.","Chiediti: come mi sento? Dove lo sento nel corpo? Cosa mi serve oggi?","Scrivi una parola per ciascuna risposta. Solo una."],
-   read:"L'intelligenza emotiva non è avere sempre le emozioni giuste: è accorgersi di quelle che ci sono. Ogni settimana alleneremo una delle dieci competenze, con un gioco breve da fare nella vita di tutti i giorni."},
-  {t:"Ascoltare senza preparare la risposta", c:"Ascolto",       ex:"Il riassunto in due frasi", min:10,
+   read:"L'intelligenza emotiva non è avere sempre le emozioni giuste: è accorgersi di quelle che ci sono. Ogni settimana alleneremo una delle dieci aree della Wave Analisi, con un gioco breve da fare nella vita di tutti i giorni."},
+  {t:"Dare un nome a quello che senti",     c:"Riconoscere emozioni", ex:"La ruota delle sfumature", min:8,
+   steps:["Quando senti un'emozione forte, fermati.","Trova tre parole diverse per descriverla, dalla più generica alla più precisa.","Nota se, dandole un nome preciso, cambia intensità."],
+   read:"Nominare un'emozione con precisione ne riduce l'intensità: è uno dei modi più semplici per non esserne travolti."},
+  {t:"Ascoltare senza preparare la risposta", c:"Empatia", ex:"Il riassunto in due frasi", min:10,
    steps:["Scegli una conversazione di oggi, anche breve.","Mentre l'altra persona parla, non pensare a cosa dirai.","Prima di rispondere, riassumi in due frasi quello che hai capito e chiedi: “È così?”"],
    read:"Spesso ascoltiamo per rispondere, non per capire. Riformulare rallenta la conversazione quel tanto che basta perché l'altro si senta davvero ascoltato."},
-  {t:"Dare un nome a quello che senti",     c:"Gestione emozioni", ex:"La ruota delle sfumature", min:8, steps:["Quando senti un'emozione forte, fermati.","Trova tre parole diverse per descriverla, dalla più generica alla più precisa.","Nota se, dandole un nome preciso, cambia intensità."], read:"Nominare un'emozione con precisione ne riduce l'intensità: è uno dei modi più semplici per non esserne travolti."},
-  {t:"Mettersi nelle scarpe dell'altro",    c:"Empatia",          ex:"Tre ipotesi gentili", min:10, steps:["Pensa a un comportamento di qualcuno che oggi ti ha dato fastidio.","Scrivi tre motivi possibili e benevoli per cui potrebbe averlo fatto.","Scegli quello che ti sembra più probabile."], read:"L'empatia comincia da un'ipotesi: quella che l'altro abbia una ragione che ancora non vediamo."},
-  {t:"Dire no senza chiudere la porta",     c:"Comunicazione",    ex:"Il no in tre tempi", min:10, steps:["Riconosci la richiesta.","Di' no con chiarezza, senza giustificarti troppo.","Proponi un'alternativa possibile."], read:"Un no chiaro rispetta entrambi. È l'ambiguità a logorare le relazioni."},
-  {t:"Ripartire dopo un inciampo",          c:"Resilienza",       ex:"Il diario dei rimbalzi", min:7, steps:["Ripensa a una piccola difficoltà della settimana.","Scrivi cosa hai fatto per superarla.","Scrivi cosa rifaresti e cosa cambieresti."], read:"La resilienza si costruisce ricordando le volte in cui ce l'abbiamo già fatta."},
-  {t:"Trovare il tuo perché",               c:"Motivazione",      ex:"Cinque volte perché", min:8, steps:["Scegli un obiettivo di questo mese.","Chiediti perché è importante, e poi ancora perché, cinque volte.","Rileggi l'ultima risposta: è il tuo motore."], read:"Quando la fatica arriva, a tenerci in movimento non è l'obiettivo ma il motivo per cui lo vogliamo."},
-  {t:"Il conflitto come informazione",      c:"Gestione conflitti", ex:"Bisogno dietro la posizione", min:12, steps:["Ripensa a un disaccordo recente.","Scrivi la tua posizione e quella dell'altro.","Sotto ciascuna, scrivi il bisogno che la muove."], read:"Dietro ogni posizione rigida c'è un bisogno. È lì che si trova lo spazio per un accordo."},
-  {t:"Fidarsi un passo alla volta",         c:"Fiducia",          ex:"Il piccolo affidamento", min:10, steps:["Scegli un compito che fai sempre tu.","Affidalo a qualcuno, spiegando cosa ti aspetti.","Nota cosa senti mentre lasci andare."], read:"La fiducia cresce con piccoli atti concreti, non con le grandi dichiarazioni."},
-  {t:"Guidare con l'esempio",               c:"Leadership",       ex:"Il gesto visibile", min:10, steps:["Scegli un comportamento che vorresti vedere nel tuo gruppo.","Fallo tu per primo, per tre giorni.","Osserva chi lo riprende."], read:"La leadership emotiva si vede prima nei gesti che nelle parole."},
-  {t:"Riconoscere i tuoi segnali",          c:"Consapevolezza",   ex:"La mappa del corpo", min:6, steps:["Tre volte oggi, fermati e fai una scansione dalla testa ai piedi.","Nota dove senti tensione.","Collega la tensione a ciò che stava succedendo."], read:"Il corpo segnala le emozioni prima che la mente le riconosca."},
-  {t:"Celebrare il percorso",               c:"Motivazione",      ex:"La lettera a te stessa", min:15, steps:["Rileggi gli esercizi fatti.","Scrivi una lettera a te di tre mesi fa.","Raccontale cosa hai imparato."], read:"Chiudere un percorso dando valore a ciò che è cambiato è il modo migliore per iniziarne un altro."},
+  {t:"Riconoscere i tuoi automatismi",      c:"Pattern", ex:"Il diario delle reazioni", min:10, steps:["Per tre giorni, annota ogni volta che reagisci d'impulso.","Scrivi cosa è successo subito prima.","Alla fine cerca cosa si ripete: persone, momenti, parole."], read:"Molte delle nostre reazioni seguono schemi che si ripetono. Vederli è il primo passo per sceglierne di nuovi."},
+  {t:"Dire no senza chiudere la porta",     c:"Identità", ex:"Il no in tre tempi", min:10, steps:["Riconosci la richiesta.","Di' no con chiarezza, senza giustificarti troppo.","Proponi un'alternativa possibile."], read:"Sapere chi sei e cosa ti importa rende più semplice dire di no. Un no chiaro rispetta entrambi."},
+  {t:"Ripartire dopo un inciampo",          c:"Equilibrio", ex:"Il diario dei rimbalzi", min:7, steps:["Ripensa a una piccola difficoltà della settimana.","Scrivi cosa hai fatto per superarla.","Scrivi cosa rifaresti e cosa cambieresti."], read:"L'equilibrio non è non cadere mai: è ritrovare il centro più in fretta, ricordando le volte in cui ce l'abbiamo già fatta."},
+  {t:"Trovare il tuo perché",               c:"Motivazione intrinseca", ex:"Cinque volte perché", min:8, steps:["Scegli un obiettivo di questo mese.","Chiediti perché è importante, e poi ancora perché, cinque volte.","Rileggi l'ultima risposta: è il tuo motore."], read:"Quando la fatica arriva, a tenerci in movimento non è l'obiettivo ma il motivo per cui lo vogliamo."},
+  {t:"Il disaccordo come occasione",        c:"Apertura mentale", ex:"Il punto di vista opposto", min:12, steps:["Ripensa a un disaccordo recente.","Scrivi la posizione dell'altro nel modo più convincente possibile.","Segna una cosa in cui ha ragione."], read:"Aprirsi a un'idea diversa non vuol dire cambiare idea: vuol dire avere più informazioni per scegliere."},
+  {t:"Guardare più lontano",                c:"Pensiero strategico", ex:"La lettera dal futuro", min:10, steps:["Immagina di essere tra un anno.","Scrivi tre cose che sono andate bene.","Per ciascuna, scegli il primo passo da fare questa settimana."], read:"Il pensiero strategico unisce emozioni e obiettivi: sapere dove vuoi arrivare aiuta a gestire quello che senti oggi."},
+  {t:"Qualcosa di più grande di te",        c:"Propositi nobili", ex:"Il gesto per gli altri", min:10, steps:["Pensa a una persona o a un gruppo a cui tieni.","Fai per loro un piccolo gesto concreto, senza dirlo.","Nota come ti senti nei giorni seguenti."], read:"Avere uno scopo che va oltre noi stessi dà senso alla fatica e rende più stabili nelle difficoltà."},
+  {t:"Riconoscere i tuoi segnali",          c:"Consapevolezza emotiva", ex:"La mappa del corpo", min:6, steps:["Tre volte oggi, fermati e fai una scansione dalla testa ai piedi.","Nota dove senti tensione.","Collega la tensione a ciò che stava succedendo."], read:"Il corpo segnala le emozioni prima che la mente le riconosca."},
+  {t:"Celebrare il percorso",               c:"Identità", ex:"La lettera a te stessa", min:15, steps:["Rileggi gli esercizi fatti.","Scrivi una lettera a te di tre mesi fa.","Raccontale cosa hai imparato."], read:"Chiudere un percorso dando valore a ciò che è cambiato è il modo migliore per iniziarne un altro."},
 ];
 
 const EVENTS_LIVE = [
   {d:"12",m:"DIC",tag:"Sprint",t:"Sprint di Natale: emozioni in famiglia",p:"Milano · Spazio Base · 10:00–13:00"},
-  {d:"18",m:"DIC",tag:"Allenamento",t:"AllenaMente: l'arte di ascoltare",p:"Online · 19:00–20:00"},
+  {d:"18",m:"DIC",tag:"Allenamento",t:"AllenaMente: dare un nome alle emozioni",p:"Online · 19:00–20:00"},
   {d:"11",m:"GEN",tag:"Sprint",t:"Sprint di inizio anno",p:"Torino · Toolbox · 10:00–13:00"},
 ];
 const EVENTS_COURSES = [
@@ -521,19 +524,22 @@ function renderAvatar(){
 
 /* ---------- Radar ---------- */
 function radarSVG(series){
-  const W=490,H=330,cx=W/2,cy=H/2+4,R=112,n=COMP.length;
-  const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [cx+Math.cos(a)*R*v/10, cy+Math.sin(a)*R*v/10];};
+  const W=470,H=340,cx=W/2,cy=H/2,R=118,n=COMP.length;
+  const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [cx+Math.cos(a)*R*v/100, cy+Math.sin(a)*R*v/100];};
   let g="";
-  [2,4,6,8,10].forEach(r=>{ g+=`<polygon points="${COMP.map((_,i)=>pt(i,r).join(",")).join(" ")}" fill="none" stroke="#2A6178" stroke-width="1"/>`; });
-  COMP.forEach((c,i)=>{ const [x,y]=pt(i,10); g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#2A6178"/>`;
-    const [lx,ly]=pt(i,12.4); const anchor = Math.abs(lx-cx)<8?"middle":(lx>cx?"start":"end");
-    g+=`<text x="${lx}" y="${ly+4}" text-anchor="${anchor}" font-size="11.5" fill="#C6DDDA" font-family="Figtree, system-ui, sans-serif">${c}</text>`; });
+  [20,40,60,80,100].forEach(r=>{ g+=`<polygon points="${COMP.map((_,i)=>pt(i,r).join(",")).join(" ")}" fill="none" stroke="#2A6178" stroke-width="1"/>`; });
+  COMP.forEach((c,i)=>{ const [x,y]=pt(i,100); g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#2A6178"/>`;
+    const [lx,ly]=pt(i,113); const anchor = Math.abs(lx-cx)<8?"middle":(lx>cx?"start":"end");
+    const words=c.split(" "); const lines = words.length>1 && c.length>12 ? [words[0], words.slice(1).join(" ")] : [c];
+    const y0 = ly + 4 - (lines.length-1)*6.5 + (Math.abs(lx-cx)<8 ? (ly<cy?-6:6) : 0);
+    g+=`<text x="${lx}" y="${y0}" text-anchor="${anchor}" font-size="11.5" fill="#C6DDDA" font-family="Figtree, system-ui, sans-serif">${lines.map((l,k)=>`<tspan x="${lx}" dy="${k?13:0}">${l}</tspan>`).join("")}</text>`; });
+  [50,100].forEach(r=>{ const [x,y]=pt(0,r); g+=`<text x="${x+4}" y="${y+12}" font-size="9.5" fill="#7FA9AD" font-family="Figtree, system-ui, sans-serif">${r}</text>`; });
   series.forEach(s=>{
     const pts = s.v.map((v,i)=>pt(i,v).join(",")).join(" ");
     g+=`<polygon points="${pts}" fill="${s.c}" fill-opacity="${s.o}" stroke="${s.c}" stroke-width="2.2" stroke-linejoin="round" ${s.dash?'stroke-dasharray="5 4"':""}/>`;
     s.v.forEach((v,i)=>{ const [x,y]=pt(i,v); g+=`<circle cx="${x}" cy="${y}" r="2.8" fill="${s.c}"/>`; });
   });
-  return `<svg id="radar" viewBox="0 0 ${W} ${H}" role="img" aria-label="Radar delle 10 competenze">${g}</svg>`;
+  return `<svg id="radar" viewBox="0 0 ${W} ${H}" role="img" aria-label="Radar delle 10 aree della Wave Analisi">${g}</svg>`;
 }
 
 function renderRadar(){
@@ -544,7 +550,7 @@ function renderRadar(){
         ${[20,38,56].map(r=>`<polygon points="${[...Array(10)].map((_,i)=>{const a=-Math.PI/2+i*Math.PI/5;return (75+Math.cos(a)*r)+","+(65+Math.sin(a)*r)}).join(" ")}" fill="none" stroke="#7FC1BB" stroke-dasharray="3 4"/>`).join("")}
       </svg>
       <h3>Qui comparirà il tuo profilo emotivo</h3>
-      <p>Fai la Wave Analisi: in 10 minuti scopri come ti vedi tu e come ti vedono gli altri, sulle 10 competenze del metodo Wave. È gratis.</p>
+      <p>Fai la Wave Analisi: in 10 minuti scopri come ti vedi tu e come ti vedono gli altri, sulle 10 aree del metodo Wave. È gratis.</p>
       <button class="btn btn-sun" id="startAnalysis">Fai la Wave Analisi</button>
     </div>`;
     $("#startAnalysis").onclick = openAnalysis;
@@ -554,11 +560,11 @@ function renderRadar(){
   if(state.compare){
     series=[{v:SELF_0,c:"#7FC1BB",o:.08,dash:true},{v:SELF_8,c:"#F4B63F",o:.25}];
     legend=`<span><i style="background:#7FC1BB"></i>8 settimane fa</span><span><i style="background:#F4B63F"></i>Oggi</span>`;
-    note=`Più cresciuta: <b>Ascolto</b> (+2,5). Tra 4 settimane puoi rifare la Wave Analisi.`;
+    note=`Più cresciuta: <b>Riconoscere emozioni</b> (+25). Tra 4 settimane puoi rifare la Wave Analisi.`;
   } else {
     series=[{v:OTHERS_0,c:"#7FC1BB",o:.12,dash:true},{v:SELF_0,c:"#F4B63F",o:.25}];
     legend=`<span><i style="background:#F4B63F"></i>Come ti vedi tu</span><span><i style="background:#7FC1BB"></i>Come ti vedono gli altri</span>`;
-    note=`Gli altri ti vedono più empatica di quanto pensi. Hai più margine su <b>Ascolto</b>.`;
+    note=`Gli altri ti vedono più empatica di quanto pensi. Hai più margine su <b>Riconoscere emozioni</b>.`;
   }
   box.innerHTML = `<div class="radar-head"><h2>Il tuo profilo emotivo</h2><div class="legend">${legend}</div></div>
     ${radarSVG(series)}
@@ -729,7 +735,7 @@ const QA = [
   ["Quando arriva il prossimo allenamento?", ()=>`Gli allenamenti si sbloccano uno a settimana. ${state.daysNext?`Il prossimo arriva tra ${state.daysNext} giorni`:"Il prossimo arriva tra 7 giorni"} e ti mandiamo una mail.`],
   ["Come cresce il mio avatar?", ()=>"Guadagni punti onda con gli allenamenti (10), gli eventi a cui partecipi (20), la Wave Analisi (20) e ogni amico che ti valuta (10)."],
   ["Che differenza c'è tra Sprint e Allenamenti?", ()=>"Gli Sprint sono mattinate dal vivo nella tua città, gli Allenamenti sono incontri brevi, spesso online, su una sola competenza."],
-  ["Quale corso fa per me?", ()=>"Dal tuo profilo, l'area con più margine è l'Ascolto. Ti consiglio il corso on-demand “Ascoltare davvero”. Se vuoi un percorso lungo c'è il percorso ValueMaker."],
+  ["Quale corso fa per me?", ()=>"Dal tuo profilo, l'area con più margine è Riconoscere emozioni. Ti consiglio il corso on-demand “Leggere le emozioni”. Se vuoi un percorso lungo c'è il percorso ValueMaker."],
 ];
 function chatMsg(t,who){ const d=document.createElement("div"); d.className="msg "+who; d.textContent=t; $("#chatBody").appendChild(d); $("#chatBody").scrollTop=1e6; }
 function initChat(){
