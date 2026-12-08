@@ -121,14 +121,13 @@ section{scroll-margin-top:20px}
 /* ---------- Percorso: onda di esagoni ---------- */
 .journey{background:var(--white);border-radius:var(--r-lg);padding:28px 28px 22px}
 .journey .sec-head{margin-bottom:12px}
-.map-wrap{position:relative;border-radius:var(--r-md);overflow:hidden;background:#9DD3D6}
+.map-wrap{position:relative;border-radius:var(--r-md);overflow-x:auto;overflow-y:hidden;background:#fff;-webkit-overflow-scrolling:touch}
+#mapHost{min-width:720px}
 #map{display:block;width:100%;height:auto}
 .stop{cursor:pointer}
 .stop:focus{outline:none}
 .stop:focus-visible .medal{stroke:#fff;stroke-width:5}
 .stop.locked{cursor:not-allowed}
-.stop:not(.locked):hover .lm{transform:translateY(-4px)}
-.lm{transition:transform .2s ease}
 @keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
 .drift{animation:drift 6s ease-in-out infinite}
 @keyframes twinkle{0%,100%{opacity:.2}50%{opacity:1}}
@@ -867,168 +866,80 @@ function wrap(text, max){
 }
 function hexPtsPointy(cx,cy,r){ return [...Array(6)].map((_,k)=>{const a=Math.PI/180*(60*k-30);return (cx+r*Math.cos(a)).toFixed(1)+","+(cy+r*Math.sin(a)).toFixed(1);}).join(" "); }
 
-/* ---------- Mappa illustrata: i 10 luoghi dei giochi AllenaMenti ----------
-   Ogni luogo è disegnato attorno a (0,0) = base del disegno. */
-const LANDMARKS = [
-  // 1 L'Isola del Futuro
-  `<ellipse cx="0" cy="2" rx="46" ry="12" fill="#7CC4C6"/><ellipse cx="0" cy="0" rx="38" ry="10" fill="#F2DDA4"/>
-   <path d="M2 0 q-4 -30 6 -52" stroke="#8A5A36" stroke-width="5" fill="none" stroke-linecap="round"/>
-   <path d="M8 -52 q-22 -6 -30 6 q14 -4 30 -6z M8 -52 q20 -10 32 0 q-16 -2 -32 0z M8 -52 q-6 -18 -24 -18 q14 6 24 18z M8 -52 q10 -18 26 -16 q-16 4 -26 16z" fill="#3E9B5B"/>
-   <circle cx="-16" cy="-6" r="5" fill="#F4B63F"/>`,
-  // 2 Il Vulcano del Fuoco Interiore
-  `<path d="M-46 0 L-14 -58 L14 -58 L46 0z" fill="#8C5A44"/><path d="M-14 -58 L14 -58 L22 -44 L8 -48 L0 -40 L-10 -48 L-22 -44z" fill="#F07A3A"/>
-   <path d="M-46 0 L-14 -58 L-6 -58 L-28 0z" fill="#A9705A"/>
-   <circle cx="-4" cy="-70" r="8" fill="#E9E4DF"/><circle cx="8" cy="-80" r="10" fill="#F1EEEA"/><circle cx="-6" cy="-90" r="7" fill="#F7F5F2"/>`,
-  // 3 La Casa dell'Autenticità
-  `<rect x="-26" y="-36" width="52" height="36" rx="3" fill="#FBEFD9"/><path d="M-32 -34 L0 -62 L32 -34z" fill="#D9573F"/>
-   <rect x="-7" y="-20" width="14" height="20" rx="2" fill="#8A5A36"/><rect x="-21" y="-28" width="10" height="10" rx="2" fill="#7CC4C6"/><rect x="11" y="-28" width="10" height="10" rx="2" fill="#7CC4C6"/>
-   <circle cx="40" cy="-14" r="12" fill="#3E9B5B"/><rect x="38" y="-4" width="4" height="6" fill="#8A5A36"/>`,
-  // 4 Il Faro della Comprensione
-  `<path d="M-30 2 q30 -18 60 0z" fill="#8D8D86"/>
-   <path d="M-12 -2 L-8 -62 L8 -62 L12 -2z" fill="#fff"/><path d="M-11 -20 L11 -20 L10.4 -32 L-10.4 -32z M-9.6 -44 L9.6 -44 L9 -54 L-9 -54z" fill="#D9573F"/>
-   <rect x="-11" y="-72" width="22" height="10" rx="2" fill="#F4B63F"/><path d="M-12 -72 L0 -82 L12 -72z" fill="#0E3A4A"/>
-   <path d="M11 -68 L56 -84 L56 -56z" fill="#FFF3B0" opacity=".55"/><path d="M-11 -68 L-56 -84 L-56 -56z" fill="#FFF3B0" opacity=".35"/>`,
-  // 5 Il Sentiero delle Possibilità
-  `<path d="M-30 4 q20 -10 10 -22 q-8 -10 14 -22" stroke="#E8D3A2" stroke-width="7" fill="none" stroke-linecap="round"/>
-   <path d="M-30 -8 L-18 -46 L-6 -8z" fill="#2F7D4B"/><path d="M4 -12 L20 -64 L36 -12z" fill="#3E9B5B"/><path d="M-6 -30 L6 -66 L18 -30z" fill="#2F7D4B"/>
-   <rect x="-20" y="-8" width="4" height="8" fill="#8A5A36"/><rect x="18" y="-12" width="4" height="10" fill="#8A5A36"/>`,
-  // 6 La Torre dell'Interpretazione
-  `<path d="M-46 2 q46 -34 92 0z" fill="#7FB86A"/>
-   <rect x="-12" y="-74" width="24" height="64" fill="#C9BBA7"/><rect x="-16" y="-84" width="32" height="12" fill="#B3A48E"/>
-   <rect x="-16" y="-90" width="7" height="7" fill="#B3A48E"/><rect x="-3.5" y="-90" width="7" height="7" fill="#B3A48E"/><rect x="9" y="-90" width="7" height="7" fill="#B3A48E"/>
-   <rect x="-4" y="-60" width="8" height="12" rx="4" fill="#0E3A4A"/><rect x="-4" y="-34" width="8" height="12" rx="4" fill="#0E3A4A"/>
-   <path d="M0 -90 v-18" stroke="#0E3A4A" stroke-width="2"/><path d="M0 -108 l16 5 l-16 5z" fill="#F4B63F"/>`,
-  // 7 La Città delle Relazioni
-  `<rect x="-42" y="-36" width="20" height="36" fill="#7AA6C2"/><rect x="-20" y="-62" width="22" height="62" fill="#4F7FA3"/><rect x="4" y="-46" width="18" height="46" fill="#E39B6B"/><rect x="24" y="-30" width="20" height="30" fill="#F2C76B"/>
-   <g fill="#FFF7DA"><rect x="-16" y="-54" width="5" height="6"/><rect x="-8" y="-54" width="5" height="6"/><rect x="-16" y="-40" width="5" height="6"/><rect x="-8" y="-40" width="5" height="6"/><rect x="-16" y="-26" width="5" height="6"/><rect x="-8" y="-26" width="5" height="6"/><rect x="-38" y="-28" width="5" height="6"/><rect x="-30" y="-28" width="5" height="6"/><rect x="8" y="-38" width="4" height="6"/><rect x="14" y="-38" width="4" height="6"/><rect x="8" y="-24" width="4" height="6"/><rect x="14" y="-24" width="4" height="6"/><rect x="29" y="-22" width="4" height="5"/><rect x="36" y="-22" width="4" height="5"/></g>`,
-  // 8 La Valle della Solidarietà
-  `<path d="M-52 2 q22 -50 44 -8 q14 -26 30 -10 q14 -30 30 16z" fill="#5FA868"/>
-   <path d="M-52 2 q22 -50 44 -8 l-10 6z" fill="#4C9257"/>
-   <rect x="-12" y="-14" width="14" height="12" fill="#FBEFD9"/><path d="M-14 -14 L-5 -22 L4 -14z" fill="#D9573F"/>
-   <rect x="8" y="-10" width="12" height="10" fill="#FBEFD9"/><path d="M6 -10 L14 -17 L22 -10z" fill="#D9573F"/>
-   <rect x="-28" y="-8" width="11" height="9" fill="#FBEFD9"/><path d="M-30 -8 L-22.5 -14 L-15 -8z" fill="#D9573F"/>`,
-  // 9 La Baia della Calma
-  `<path d="M-48 0 q8 -34 48 -30 q40 -4 48 30 q-14 -16 -48 -14 q-34 -2 -48 14z" fill="#E9D7A6"/>
-   <ellipse cx="0" cy="-8" rx="34" ry="10" fill="#7CC4C6"/>
-   <path d="M-4 -12 h18 l-4 6 h-12z" fill="#8A5A36"/><path d="M5 -12 v-24 l13 20z" fill="#fff"/>
-   <path d="M-40 -18 q4 -26 12 -30" stroke="#8A5A36" stroke-width="3" fill="none"/><path d="M-28 -48 q-10 0 -16 8 q8 -4 16 -8z M-28 -48 q10 -4 16 2 q-8 -2 -16 -2z" fill="#3E9B5B"/>`,
-  // 10 La Vetta del Coraggio
-  `<path d="M-60 2 L-18 -70 L4 -40 L22 -64 L62 2z" fill="#6E7F8C"/><path d="M-60 2 L-18 -70 L-10 -56 L-36 2z" fill="#81929F"/>
-   <path d="M-18 -70 L-6 -50 L-14 -54 L-22 -48 L-28 -54z" fill="#fff"/><path d="M22 -64 L32 -48 L24 -50 L18 -46 L13 -52z" fill="#fff"/>
-   <path d="M-18 -70 v-26" stroke="#0E3A4A" stroke-width="2.4"/><path d="M-18 -96 l22 7 l-22 7z" fill="#F4B63F"/>`
+/* ---------- Mappa illustrata (disegno di Value Makers) ----------
+   Sotto c'è la versione grigia, sopra quella a colori: ogni luogo si colora quando lo raggiungi.
+   Coordinate nel disegno originale (882 x 614). zone = area che si colora, m = medaglione del livello. */
+const MAP_W = 882, MAP_H = 614;
+const MAP_SPOTS = [
+  {zone:[170,180,115,85], m:[160,252]},   // 1 cannocchiale e mappa
+  {zone:[ 92,300, 78,78], m:[ 95,378]},   // 2 cuore di fuoco
+  {zone:[225,458, 92,80], m:[226,528]},   // 3 barca
+  {zone:[305,318,100,70], m:[330,366]},   // 4 manopola low / medium / high
+  {zone:[400,150, 88,70], m:[402,212]},   // 5 ruota delle emozioni
+  {zone:[572,155, 92,70], m:[562,212]},   // 6 cuore diviso
+  {zone:[565,305,125,80], m:[566,378]},   // 7 gruppo con la chiave
+  {zone:[520,465,130,90], m:[478,538]},   // 8 faro e bilancia
+  {zone:[770,428, 95,60], m:[770,470]},   // 9 kayak
+  {zone:[760,225,105,115], m:[724,318]},  // 10 paracadute e frecce
 ];
-
-function smoothPath(P){
-  let d = `M${P[0][0]} ${P[0][1]}`;
-  for(let i=0;i<P.length-1;i++){
-    const p0=P[i-1]||P[i], p1=P[i], p2=P[i+1], p3=P[i+2]||p2, t=.5/3*2;
-    const c1=[p1[0]+(p2[0]-p0[0])*t, p1[1]+(p2[1]-p0[1])*t], c2=[p2[0]-(p3[0]-p1[0])*t, p2[1]-(p3[1]-p1[1])*t];
-    d += ` C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0]} ${p2[1]}`;
-  }
-  return d;
-}
-function cloud(x,y,sc){
-  return `<g transform="translate(${x} ${y}) scale(${sc})"><g class="${reduce?'':'drift'}">
-    <ellipse cx="0" cy="6" rx="62" ry="22" fill="#fff" opacity=".96"/><circle cx="-26" cy="-6" r="24" fill="#fff"/><circle cx="6" cy="-16" r="30" fill="#fff"/><circle cx="34" cy="-2" r="20" fill="#fff"/>
-    <ellipse cx="0" cy="18" rx="54" ry="8" fill="#DCEDEE"/></g></g>`;
-}
 
 function renderMap(){
   const host = $("#mapHost");
-  const narrow = host.clientWidth < 700;
   const n = WEEKS.length, cur = currentWeek(), done = state.done, unlocked = state.unlocked, complete = done >= n;
-  let W, H, P, sc;
-  if(!narrow){ W = 1200; H = 640; sc = 1;
-    P = WEEKS.map(w=>[110 + w.x*98, 175 + w.lvl*175]);
-  } else { W = 360; H = 1240; sc = .78;
-    P = WEEKS.map(w=>[70 + w.lvl*112, 110 + w.x*104]);
-  }
-  const trail = smoothPath(P);
+  // si colorano i luoghi completati e quello in cui ti trovi adesso
+  const lit = MAP_SPOTS.map((_,i)=> complete || i < done || (i === cur && i < unlocked));
+  let mask = complete ? `<rect width="${MAP_W}" height="${MAP_H}" fill="#fff"/>`
+    : MAP_SPOTS.map((p,i)=> lit[i] ? `<ellipse cx="${p.zone[0]}" cy="${p.zone[1]}" rx="${p.zone[2]}" ry="${p.zone[3]}" fill="#fff"/>` : "").join("");
   let g = `<defs>
-    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9DCDD"/><stop offset="1" stop-color="#7EC3C9"/></linearGradient>
-    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#0E3A4A" flood-opacity=".25"/></filter>
-  </defs>
-  <rect width="${W}" height="${H}" fill="url(#sea)"/>`;
-  // onde del mare
-  for(let k=0;k<(narrow?22:26);k++){
-    const x = (k*173)%W, y = 30 + (k*97)%(H-40);
-    g += `<path d="M${x} ${y} q8 -6 16 0 t16 0" stroke="#fff" stroke-width="2" fill="none" opacity=".45" stroke-linecap="round"/>`;
-  }
-  // la terra: si allarga attorno al sentiero
-  const land = narrow ? 150 : 210;
-  g += `<path d="${trail}" stroke="#E6D3A0" stroke-width="${land+26}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="${trail}" stroke="#F1E3B8" stroke-width="${land+10}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="${trail}" stroke="#BFE0A0" stroke-width="${land-14}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="${trail}" stroke="#AED596" stroke-width="${land-60}" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>`;
-  // ciuffi d'erba e fiori sparsi lungo la terra
-  P.forEach(([x,y],i)=>{ if(i===n-1) return; const [x2,y2]=P[i+1]; const mx=(x+x2)/2, my=(y+y2)/2;
-    g += `<g opacity=".8"><circle cx="${mx-30*sc}" cy="${my+34*sc}" r="${4*sc}" fill="#F4B63F"/><circle cx="${mx+34*sc}" cy="${my-30*sc}" r="${3.5*sc}" fill="#E46F5B"/>
-      <path d="M${mx+20*sc} ${my+40*sc} l3 -8 l3 8 M${mx-40*sc} ${my-26*sc} l3 -8 l3 8" stroke="#5FA868" stroke-width="2" fill="none"/></g>`; });
-  // il sentiero: tratto già percorso e tratto da percorrere
-  g += `<path d="${trail}" stroke="#fff" stroke-width="${narrow?9:11}" fill="none" stroke-linecap="round" opacity=".9"/>
-        <path d="${trail}" stroke="#C9B27A" stroke-width="${narrow?4:5}" fill="none" stroke-dasharray="2 12" stroke-linecap="round"/>`;
-  if(done>0){
-    const walkedPts = P.slice(0, Math.min(Math.max(done, cur)+ (complete?0:1), n));
-    if(walkedPts.length>1) g += `<path d="${smoothPath(walkedPts)}" stroke="#F4B63F" stroke-width="${narrow?6:7}" fill="none" stroke-dasharray="3 11" stroke-linecap="round"/>`;
-  }
-  // i luoghi
-  P.forEach(([x,y],i)=>{
-    const w = WEEKS[i], isDone = i < done, isOpen = i < unlocked, isCur = isOpen && !isDone && i === cur, locked = !isOpen;
-    const lmY = y - 30*sc, mY = y + 6*sc;
-    const label = wrap(w.ex, narrow?16:22);
+      <filter id="feather" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16"/></filter>
+      <mask id="litMask" maskUnits="userSpaceOnUse" x="0" y="0" width="${MAP_W}" height="${MAP_H}"><g filter="url(#feather)">${mask}</g></mask>
+      <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#0E3A4A" flood-opacity=".3"/></filter>
+    </defs>
+    <image href="img/mappa-grigia.png" width="${MAP_W}" height="${MAP_H}"/>
+    <image href="img/mappa-colori.png" width="${MAP_W}" height="${MAP_H}" mask="url(#litMask)"/>`;
+
+  MAP_SPOTS.forEach((p,i)=>{
+    const w = WEEKS[i], [x,y] = p.m, isDone = i < done, isOpen = i < unlocked, isCur = isOpen && !isDone && i === cur, locked = !isOpen;
     g += `<g class="stop ${locked?'locked':''}" data-i="${i}" tabindex="0" role="button" aria-label="${w.ex}, ${w.n}: ${isDone?'completato, apri la pagina del book':isCur?'gioco di questa settimana':locked?'si scopre '+fmtDay(unlockDate(i)):'aperto'}">
-      <ellipse cx="${x}" cy="${lmY+4*sc}" rx="${50*sc}" ry="${10*sc}" fill="#0E3A4A" opacity=".12"/>
-      <g class="lm" transform="translate(${x} ${lmY}) scale(${sc})" ${locked?'opacity=".35"':''}>${LANDMARKS[i]}</g>`;
-    if(isCur && !reduce) g += `<circle class="pulse" cx="${x}" cy="${mY+18*sc}" r="${30*sc}" fill="#F4B63F"/>`;
-    // medaglione del livello
-    const mr = (isCur?26:21)*sc, my = mY + 18*sc;
+      <ellipse cx="${p.zone[0]}" cy="${p.zone[1]}" rx="${p.zone[2]*.8}" ry="${p.zone[3]*.8}" fill="transparent"/>`;
+    if(isCur && !reduce) g += `<circle class="pulse" cx="${x}" cy="${y}" r="22" fill="#F4B63F"/>`;
     if(isDone){
-      g += `<circle class="medal" cx="${x}" cy="${my}" r="${mr}" fill="#F4B63F" stroke="#fff" stroke-width="3" filter="url(#soft)"/>
-        <path d="M${x} ${my-11*sc} l${3.4*sc} ${7*sc} l${7.6*sc} ${1*sc} l${-5.6*sc} ${5.2*sc} l${1.4*sc} ${7.6*sc} l${-6.8*sc} ${-3.6*sc} l${-6.8*sc} ${3.6*sc} l${1.4*sc} ${-7.6*sc} l${-5.6*sc} ${-5.2*sc} l${7.6*sc} ${-1*sc}z" fill="#fff"/>`;
-    } else if(isCur || isOpen){
-      g += `<circle class="medal" cx="${x}" cy="${my}" r="${mr}" fill="#0E3A4A" stroke="#F4B63F" stroke-width="4" filter="url(#soft)"/>
-        <text x="${x}" y="${my+7*sc}" text-anchor="middle" font-family="Bricolage Grotesque, system-ui" font-weight="800" font-size="${20*sc}" fill="#fff">${i+1}</text>`;
+      g += `<circle class="medal" cx="${x}" cy="${y}" r="15" fill="#F4B63F" stroke="#fff" stroke-width="2.5" filter="url(#soft)"/>
+        <path d="M${x} ${y-8} l2.5 5.2 5.6 .8 -4.1 3.9 1 5.6 -5 -2.7 -5 2.7 1 -5.6 -4.1 -3.9 5.6 -.8z" fill="#fff"/>`;
+    } else if(isOpen){
+      g += `<circle class="medal" cx="${x}" cy="${y}" r="${isCur?18:15}" fill="#0E3A4A" stroke="#F4B63F" stroke-width="3" filter="url(#soft)"/>
+        <text x="${x}" y="${y+5.5}" text-anchor="middle" font-family="Bricolage Grotesque, system-ui" font-weight="800" font-size="16" fill="#fff">${i+1}</text>`;
     } else {
-      g += `<circle class="medal" cx="${x}" cy="${my}" r="${mr}" fill="#E3ECEB" stroke="#fff" stroke-width="3"/>
-        <rect x="${x-6*sc}" y="${my-2*sc}" width="${12*sc}" height="${10*sc}" rx="2" fill="#9AAEB0"/><path d="M${x-3.6*sc} ${my-2*sc} v-4 a3.6 3.6 0 0 1 ${7.2*sc} 0 v4" fill="none" stroke="#9AAEB0" stroke-width="2"/>`;
+      g += `<circle class="medal" cx="${x}" cy="${y}" r="13" fill="#EEF2F2" stroke="#fff" stroke-width="2.5" filter="url(#soft)"/>
+        <rect x="${x-4.5}" y="${y-1.5}" width="9" height="7.5" rx="1.5" fill="#9AAEB0"/><path d="M${x-2.7} ${y-1.5} v-2.6 a2.7 2.7 0 0 1 5.4 0 v2.6" fill="none" stroke="#9AAEB0" stroke-width="1.6"/>`;
     }
-    // nome del luogo
-    const ty = my + mr + 16*sc;
-    g += `<text x="${x}" y="${ty}" text-anchor="middle" font-family="Bricolage Grotesque, system-ui" font-weight="700" font-size="${(narrow?12.5:14)}" fill="${locked?'#6F8A8C':'#0E3A4A'}" stroke="#F1E3B8" stroke-width="4" paint-order="stroke">${label.map((l,k)=>`<tspan x="${x}" dy="${k?15:0}">${l}</tspan>`).join("")}</text>`;
-    g += `</g>`;
-    // nuvola sui luoghi non ancora scoperti
-    if(locked){
-      const d = unlockDate(i), soon = i === unlocked;
-      g += `<g pointer-events="none">${cloud(x, lmY-26*sc, sc*.95)}
-        <text x="${x}" y="${lmY-26*sc}" text-anchor="middle" font-family="Figtree, system-ui" font-size="${12*sc+1}" font-weight="700" fill="#4F6870">${soon?'si scopre':'dal'}</text>
-        <text x="${x}" y="${lmY-9*sc}" text-anchor="middle" font-family="Bricolage Grotesque, system-ui" font-size="${16*sc+1}" font-weight="800" fill="#0E3A4A">${soon?fmtDay(d).split(" ")[0]:d.toLocaleDateString('it-IT',{day:'numeric',month:'short'})}</text></g>`;
-    }
+    // etichetta: nome del gioco per i luoghi raggiunti, data per quelli da scoprire
+    const txt = locked ? (i===unlocked ? "si scopre "+fmtDay(unlockDate(i)).split(" ")[0] : "dal "+unlockDate(i).toLocaleDateString('it-IT',{day:'numeric',month:'short'})) : w.ex;
+    const tw = txt.length*5.9 + 16, ty = y + (isCur?24:20);
+    g += `<rect x="${x-tw/2}" y="${ty}" width="${tw}" height="18" rx="9" fill="${locked?'rgba(255,255,255,.85)':'#fff'}" filter="url(#soft)"/>
+      <text x="${x}" y="${ty+12.5}" text-anchor="middle" font-family="Figtree, system-ui" font-size="10.5" font-weight="700" fill="${locked?'#6F8A8C':'#0E3A4A'}">${txt}</text>
+    </g>`;
   });
-  // il segnaposto del giocatore (il tuo avatar)
+
   if(!complete){
-    const [x,y] = P[cur], my = y + 24*sc;
-    const tx = x + (narrow ? (x>250? -46 : 46) : 52), ty = my - 8;
+    const [x,y] = MAP_SPOTS[cur].m, tx = x + 30, ty = y - 18;
     g += `<g class="${reduce?'':'bob'}" pointer-events="none">
-      <path d="M${tx} ${ty+30} c-5 -7 -19 -15 -19 -28 a19 19 0 0 1 38 0 c0 13 -14 21 -19 28z" fill="#0E3A4A" filter="url(#soft)"/>
-      <clipPath id="pinc"><circle cx="${tx}" cy="${ty}" r="13"/></clipPath>
-      <circle cx="${tx}" cy="${ty}" r="13" fill="#0A2B37"/><rect x="${tx-14}" y="${ty+1}" width="28" height="14" fill="#7FC1BB" clip-path="url(#pinc)"/>
-      <circle cx="${tx}" cy="${ty}" r="13" fill="none" stroke="#F4B63F" stroke-width="2.5"/>
-      <rect x="${tx-24}" y="${ty-44}" width="48" height="20" rx="10" fill="#fff"/><text x="${tx}" y="${ty-30}" text-anchor="middle" font-family="Figtree, system-ui" font-size="11.5" font-weight="800" fill="#0E3A4A">Tu</text>
+      <path d="M${tx} ${ty+24} c-4 -6 -15 -12 -15 -22 a15 15 0 0 1 30 0 c0 10 -11 16 -15 22z" fill="#0E3A4A" filter="url(#soft)"/>
+      <clipPath id="pinc"><circle cx="${tx}" cy="${ty}" r="10"/></clipPath>
+      <circle cx="${tx}" cy="${ty}" r="10" fill="#0A2B37"/><rect x="${tx-11}" y="${ty+1}" width="22" height="11" fill="#7FC1BB" clip-path="url(#pinc)"/>
+      <circle cx="${tx}" cy="${ty}" r="10" fill="none" stroke="#F4B63F" stroke-width="2"/>
+      <rect x="${tx-15}" y="${ty-34}" width="30" height="16" rx="8" fill="#F4B63F"/><text x="${tx}" y="${ty-22.5}" text-anchor="middle" font-family="Figtree, system-ui" font-size="10" font-weight="800" fill="#0E3A4A">Tu</text>
     </g>`;
   } else {
-    // traguardo: festa sulla Vetta
-    const [x,y] = P[n-1];
-    const bx = narrow ? W/2 : (P[3][0]+P[6][0])/2, by = narrow ? (P[4][1]+P[5][1])/2 : H - 110;
-    let conf = "";
-    const cols = ["#F4B63F","#E46F5B","#fff","#1C7C7D","#7FC1BB"];
-    for(let k=0;k<60;k++){ const cx = (k*137)%W, cy = (k*71)%H; conf += `<rect x="${cx}" y="${cy}" width="${6+(k%3)*2}" height="${3+(k%2)*2}" rx="1" fill="${cols[k%5]}" transform="rotate(${(k*47)%180} ${cx} ${cy})" ${reduce?'':`class="tw" style="animation-delay:${(k%9)*.2}s"`}/>`; }
+    let conf = ""; const cols = ["#F4B63F","#E8447A","#5B5FC7","#1C7C7D","#fff"];
+    for(let k=0;k<70;k++){ const cx=(k*137)%MAP_W, cy=(k*71)%MAP_H; conf += `<rect x="${cx}" y="${cy}" width="${5+(k%3)*2}" height="${3+(k%2)*2}" rx="1" fill="${cols[k%5]}" transform="rotate(${(k*47)%180} ${cx} ${cy})" ${reduce?'':`class="tw" style="animation-delay:${(k%9)*.2}s"`}/>`; }
     g += `<g pointer-events="none">${conf}
-      <g filter="url(#soft)"><rect x="${bx-150}" y="${by-34}" width="300" height="68" rx="34" fill="#0E3A4A"/>
-      <text x="${bx}" y="${by-6}" text-anchor="middle" font-family="Bricolage Grotesque, system-ui" font-size="22" font-weight="800" fill="#F4B63F">Mappa completata!</text>
-      <text x="${bx}" y="${by+17}" text-anchor="middle" font-family="Figtree, system-ui" font-size="13.5" font-weight="600" fill="#fff">Hai allenato tutti e 10 i superpoteri</text></g>
-    </g>`;
+      <g filter="url(#soft)"><rect x="${MAP_W/2-150}" y="18" width="300" height="60" rx="30" fill="#0E3A4A"/>
+      <text x="${MAP_W/2}" y="44" text-anchor="middle" font-family="Bricolage Grotesque, system-ui" font-size="20" font-weight="800" fill="#F4B63F">Mappa completata!</text>
+      <text x="${MAP_W/2}" y="64" text-anchor="middle" font-family="Figtree, system-ui" font-size="12.5" font-weight="600" fill="#fff">Hai allenato tutti e 10 i superpoteri</text></g></g>`;
   }
-  host.innerHTML = `<svg id="map" viewBox="0 0 ${W} ${H}" role="group" aria-label="Mappa con i 10 luoghi dei giochi">${g}</svg>`;
+
+  host.innerHTML = `<svg id="map" viewBox="0 0 ${MAP_W} ${MAP_H}" role="group" aria-label="Mappa dei 10 giochi">${g}</svg>`;
   $$("#map .stop").forEach(h=>{
     const i=+h.dataset.i;
     const go = () => {
@@ -1039,13 +950,19 @@ function renderMap(){
     h.addEventListener("click", go);
     h.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } });
   });
+  // su telefono la mappa scorre di lato: la porto sul luogo attuale
+  const wrapEl = host.parentElement;
+  if(wrapEl.scrollWidth > wrapEl.clientWidth){
+    const px = MAP_SPOTS[complete?0:cur].m[0] / MAP_W * wrapEl.scrollWidth;
+    wrapEl.scrollLeft = Math.max(0, px - wrapEl.clientWidth/2);
+  }
   $("#journeyHint").innerHTML = complete
-    ? "Hai conquistato la Vetta del Coraggio. Il prossimo passo può essere la Coaching School o il percorso ValueMaker."
+    ? "Hai completato tutta la mappa. Il prossimo passo può essere la Coaching School o il percorso ValueMaker."
     : done===0 ? `Il primo luogo è già aperto. Il prossimo si scopre ${fmtDay(unlockDate(1))}.`
     : `<b>${done} luoghi su ${n}</b> completati. ${unlocked<n?`Il prossimo si scopre ${fmtDay(unlockDate(unlocked))}.`:''}`;
 }
 let mapW = 0;
-window.addEventListener("resize", ()=>{ const w=$("#mapHost").clientWidth; if((w<700)!==(mapW<700)){ renderMap(); } mapW=w; });
+window.addEventListener("resize", ()=>{ mapW=$("#mapHost").clientWidth; });
 
 /* ---------- Book sfogliabile ----------
    Viste: 0 = copertina, 1 = indice, 2..11 = capitoli (uno per area) */
