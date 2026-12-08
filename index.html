@@ -112,7 +112,9 @@ section{scroll-margin-top:20px}
 .game-note{font-size:.92rem;color:rgba(255,255,255,.8)}
 .game-done{display:inline-flex;align-items:center;gap:8px;font-weight:700;background:rgba(255,255,255,.18);padding:10px 16px;border-radius:999px}
 .game-art{position:relative}
-.game-art svg{position:absolute;inset:0;width:100%;height:100%}
+.game-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.game-art::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--ph) 0%,transparent 35%)}
+.game-hook{font-size:1.1rem;font-style:italic;color:rgba(255,255,255,.9);max-width:34ch}
 .week-chip{display:inline-flex;align-items:center;gap:8px;background:var(--foam);color:var(--sea);border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:600}
 .done-badge{display:inline-flex;align-items:center;gap:8px;color:var(--tide);font-weight:600}
 
@@ -201,7 +203,7 @@ section{scroll-margin-top:20px}
 .player-prog i.on{background:var(--sun)}
 .player-step{font-family:var(--display);font-size:1.6rem;font-weight:600;line-height:1.25;min-height:4.2em}
 .player-art{height:170px;border-radius:var(--r-md);overflow:hidden;margin:14px 0 18px;position:relative}
-.player-art svg{position:absolute;inset:0;width:100%;height:100%}
+.player-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .player-foot{display:flex;justify-content:space-between;gap:12px;margin-top:22px;align-items:center}
 .win{text-align:center;padding:10px 0}
 .win h2{font-size:2rem;margin:12px 0 8px}
@@ -295,6 +297,7 @@ dialog.drawer{margin:0 0 0 auto;height:100vh;max-height:100vh;border-radius:var(
 
 /* ---------- Responsive ---------- */
 @media (max-width:960px){
+  .game-art::before{background:linear-gradient(0deg,var(--ph) 0%,transparent 40%)}
   .hero-grid,.layout,.trio{grid-template-columns:minmax(0,1fr)}
   .nav ul{display:none}
   .course{grid-template-columns:1fr}
@@ -415,7 +418,7 @@ dialog.drawer{margin:0 0 0 auto;height:100vh;max-height:100vh;border-radius:var(
 
     <section class="course" id="course" hidden aria-labelledby="courseTitle">
       <div>
-        <p class="kicker">Hai completato 8 allenamenti</p>
+        <p class="kicker">Hai completato 7 giochi</p>
         <h3 id="courseTitle">Impara a leggere le tue emozioni</h3>
         <p>Il corso on-demand “Leggere le emozioni” riprende gli esercizi che hai già fatto e ti aiuta a riconoscere quello che senti nei momenti difficili, al lavoro e a casa.</p>
       </div>
@@ -536,57 +539,62 @@ const LEVELS = [0,20,60,120,200]; // soglie di punti per i livelli 1-5
 /* I 10 blocchi della matrice Wave, nell'ordine del corso.
    c = nome dell'area nel radar della Wave Analisi; n = nome nella matrice; col = fase (W, A, V, E) o D = Deep Mind */
 const PHASES = {W:{name:"Will",color:"#1F3F7A"}, A:{name:"Action",color:"#2E6B2E"}, V:{name:"Verification",color:"#8A4A1C"}, E:{name:"Empowerment",color:"#9A831C"}, D:{name:"Deep Mind",color:"#8B1A1A"}};
+/* Ordine dei blocchi (l'onda): 1 in alto a sinistra, 2 sotto, 3 in fondo (Deep Mind tra Will e Action),
+   4-5 risalgono in Action, 6-7 scendono in Verification, 8 in fondo (Deep Mind tra Verification ed Empowerment),
+   9-10 risalgono in Empowerment. lvl: 0 = Pensiero (in alto), 1 = Emozione, 2 = Deep Mind (in fondo).
+   I giochi sono gli esercizi AllenaMenti di valuemakers.it (titolo, durata, età, frase d'apertura e immagine dal sito). */
+const VM = "https://www.valuemakers.it";
 const WEEKS = [
-  {c:"Pensiero strategico", n:"Pensare in modo strategico positivo", en:"How", col:"W", row:"Pensiero",
-   t:"Guardare più lontano", ex:"La lettera dal futuro", min:10,
+  {c:"Pensiero strategico", n:"Pensare in modo strategico positivo", en:"How", col:"W", row:"Pensiero", lvl:0, x:0,
+   ex:"L'Isola del Futuro", hook:"Dentro di te c'è una macchina del tempo.", min:15, age:"dai 6 anni in su",
+   slug:"isola-del-futuro", img:VM+"/assets/competenza-pensiero-critico-new-BRbQeK9b.jpg",
    q:"Sapere dove vuoi arrivare aiuta a gestire quello che senti oggi.",
-   steps:["Immagina di essere tra un anno.","Scrivi tre cose che sono andate bene.","Per ciascuna, scegli il primo passo da fare questa settimana."],
-   exp:["Pensare in modo strategico positivo vuol dire usare quello che senti come informazione per decidere dove andare, invece di lasciarti guidare solo dall'urgenza del momento.","È il primo blocco della matrice perché dà la direzione: il come arrivare a un obiettivo, con uno sguardo orientato alle possibilità.","Immaginare il futuro con concretezza rende più facile scegliere il primo passo."]},
-  {c:"Motivazione intrinseca", n:"Attivare la motivazione intrinseca", en:"Why", col:"W", row:"Emozione",
-   t:"Trovare il tuo perché", ex:"Cinque volte perché", min:8,
+   exp:["Pensare in modo strategico positivo vuol dire usare quello che senti come informazione per decidere dove andare, invece di lasciarti guidare solo dall'urgenza del momento.","È il primo blocco dell'onda perché dà la direzione: il come arrivare a un obiettivo, con uno sguardo orientato alle possibilità.","Immaginare il futuro con concretezza rende più facile scegliere il primo passo."]},
+  {c:"Motivazione intrinseca", n:"Attivare la motivazione intrinseca", en:"Why", col:"W", row:"Emozione", lvl:1, x:1,
+   ex:"Il Vulcano del Fuoco Interiore", hook:"Dentro ciascuno di noi c'è un vulcano.", min:20, age:"dai 7 anni in su",
+   slug:"vulcano-fuoco-interiore", img:VM+"/assets/competenza-motivazione-DEgpY2ZL.jpg",
    q:"Quando la fatica arriva, ti muove il perché, non il traguardo.",
-   steps:["Scegli un obiettivo di questo mese.","Chiediti perché è importante, e poi ancora perché, cinque volte.","Rileggi l'ultima risposta: è il tuo motore."],
    exp:["La motivazione intrinseca nasce da dentro: fai qualcosa perché per te ha senso, non per un premio o per evitare una punizione.","È la motivazione che dura di più, perché non dipende da quello che succede fuori.","Scavare nel perché di un obiettivo aiuta a ritrovarla nei giorni in cui manca."]},
-  {c:"Consapevolezza emotiva", n:"Usare consapevolezza emotiva", en:"Awareness", col:"A", row:"Emozione",
-   t:"Accorgersi di quello che senti", ex:"Le tre domande del mattino", min:5,
+  {c:"Identità", n:"Avere chiarezza di ruolo", en:"Identity", col:"D", row:"Deep Mind", lvl:2, x:2,
+   ex:"La Casa dell'Autenticità", hook:"Ognuno di noi vive in una casa invisibile.", min:20, age:"dai 7 anni in su",
+   slug:"casa-dell-autenticita", img:VM+"/assets/competenza-autoconsapevolezza-BSKSNF6b.jpg",
+   q:"Sapere chi sei rende più facile scegliere.",
+   exp:["Avere chiarezza di ruolo vuol dire riconoscere chi sei davvero, oltre ai ruoli che ricopri nella vita: i tuoi valori, i tuoi confini, quello che ti spetta e quello che no.","Un'identità chiara dà stabilità. Le pressioni esterne pesano meno quando sai cosa vuoi difendere.","È il primo dei due blocchi Deep Mind: il livello più intimo, che sostiene tutte le altre competenze."]},
+  {c:"Consapevolezza emotiva", n:"Usare consapevolezza emotiva", en:"Awareness", col:"A", row:"Emozione", lvl:1, x:3,
+   ex:"Il Faro della Comprensione", hook:"In mezzo al mare c'è un faro.", min:20, age:"dai 7 anni in su",
+   slug:"faro-della-comprensione", img:VM+"/assets/competenza-autocontrollo-fbeXkaLJ.jpg",
    q:"Non puoi cambiare quello che senti finché non ti accorgi di sentirlo.",
-   steps:["Appena sveglia, prima del telefono, fermati un minuto.","Chiediti: come mi sento? Dove lo sento nel corpo? Cosa mi serve oggi?","Scrivi una parola per ciascuna risposta. Solo una."],
-   exp:["La consapevolezza emotiva è la capacità di accorgerti di quello che provi mentre lo provi. Sembra semplice, ma molte emozioni passano sotto la soglia dell'attenzione: le agiamo prima di notarle.","Chi sa riconoscere il proprio stato può scegliere come rispondere, invece di reagire in automatico.","Allenarla richiede pochi minuti, ma ogni giorno: brevi pause in cui ti chiedi come stai, e ascolti la risposta."]},
-  {c:"Pattern", n:"Scegliere i pattern", en:"Options", col:"A", row:"Pensiero",
-   t:"Riconoscere i tuoi automatismi", ex:"Il diario delle reazioni", min:10,
+   exp:["La consapevolezza emotiva è la capacità di accorgerti di quello che provi mentre lo provi, e di gestirlo in modo utile ed equilibrato.","Molte emozioni passano sotto la soglia dell'attenzione: le agiamo prima di notarle. Chi sa riconoscere il proprio stato può scegliere come rispondere.","Allenarla richiede pochi minuti, ma spesso: brevi pause in cui ti chiedi come stai, e ascolti la risposta."]},
+  {c:"Pattern", n:"Scegliere i pattern", en:"Options", col:"A", row:"Pensiero", lvl:0, x:4,
+   ex:"Il Sentiero delle Possibilità", hook:"Immagina di camminare su un sentiero nel bosco.", min:20, age:"dai 7 anni in su",
+   slug:"sentiero-delle-possibilita", img:VM+"/assets/competenza-resilienza-JvWbbCYt.jpg",
    q:"Quello che si ripete, prima o poi, si può scegliere.",
-   steps:["Per tre giorni, annota ogni volta che reagisci d'impulso.","Scrivi cosa è successo subito prima.","Alla fine cerca cosa si ripete: persone, momenti, parole."],
-   exp:["I pattern sono gli schemi con cui reagiamo, sempre uguali, a situazioni simili. Si formano presto e lavorano in silenzio.","Riconoscerli apre delle opzioni: se sai che una certa frase ti fa scattare, puoi scegliere di rispondere in modo diverso.","Il primo passo non è cambiarli, ma osservarli con curiosità e senza giudizio."]},
-  {c:"Riconoscere emozioni", n:"Comprendere le emozioni", en:"Impact", col:"V", row:"Pensiero",
-   t:"Dare un nome a quello che senti", ex:"La ruota delle sfumature", min:8,
-   q:"Dare un nome preciso a un'emozione la rende più piccola.",
-   steps:["Quando senti un'emozione forte, fermati.","Trova tre parole diverse per descriverla, dalla più generica alla più precisa.","Nota se, dandole un nome preciso, cambia intensità."],
-   exp:["Comprendere le emozioni vuol dire distinguere tra stati simili, come delusione e tristezza o irritazione e rabbia, e capire che impatto hanno su di te e sugli altri.","Più il vocabolario emotivo è ricco, più è facile capire di cosa hai bisogno. “Sto male” non indica una strada; “mi sento escluso” sì.","Diversi studi indicano che nominare un'emozione con precisione ne riduce l'intensità."]},
-  {c:"Empatia", n:"Connettersi con empatia", en:"Empathy", col:"V", row:"Emozione",
-   t:"Ascoltare senza preparare la risposta", ex:"Il riassunto in due frasi", min:10,
+   exp:["Scegliere i pattern vuol dire riuscire a scegliere i comportamenti migliori sulla base delle emozioni che proviamo, invece di ripetere sempre la stessa reazione.","I pattern si formano presto e lavorano in silenzio. Riconoscerli apre delle opzioni.","Il primo passo non è cambiarli, ma osservarli con curiosità e senza giudizio."]},
+  {c:"Riconoscere emozioni", n:"Comprendere le emozioni", en:"Impact", col:"V", row:"Pensiero", lvl:0, x:6,
+   ex:"La Torre dell'Interpretazione", hook:"In cima a una collina c'è una torre altissima.", min:20, age:"dai 8 anni in su",
+   slug:"torre-dell-interpretazione", img:VM+"/assets/competenza-empatia-CjU1Kr_d.jpg",
+   q:"Ogni gesto lascia un segno nelle emozioni di chi ci sta vicino.",
+   exp:["Comprendere le emozioni vuol dire capire l'effetto che i nostri comportamenti hanno sulle emozioni altrui, e viceversa.","Più il vocabolario emotivo è ricco, più è facile leggere cosa succede tra noi e gli altri.","È la competenza dell'impatto: guardare le conseguenze emotive di quello che facciamo."]},
+  {c:"Empatia", n:"Connettersi con empatia", en:"Empathy", col:"V", row:"Emozione", lvl:1, x:7,
+   ex:"La Città delle Relazioni", hook:"Immagina una città dove ogni persona cammina con uno zaino invisibile.", min:25, age:"dai 8 anni in su",
+   slug:"citta-delle-relazioni", img:VM+"/assets/competenza-sociale-new-Dnr8Puoc.jpg",
    q:"Si ascolta per capire, non per rispondere.",
-   steps:["Scegli una conversazione di oggi, anche breve.","Mentre l'altra persona parla, non pensare a cosa dirai.","Prima di rispondere, riassumi in due frasi quello che hai capito e chiedi: “È così?”"],
-   exp:["L'empatia è la capacità di cogliere e rispettare ciò che prova un'altra persona, anche quando è diverso da quello che proveresti tu.","Non vuol dire essere d'accordo, né farsi carico delle emozioni degli altri. Vuol dire far sentire l'altro compreso.","Riformulare quello che hai sentito rallenta la conversazione quel tanto che basta perché l'altro si senta davvero ascoltato."]},
-  {c:"Equilibrio", n:"Usare equilibrato distacco", en:"Balance", col:"E", row:"Emozione",
-   t:"Fare un passo indietro", ex:"Lo sguardo dal balcone", min:7,
-   q:"A volte, per vedere meglio, bisogna allontanarsi di un passo.",
-   steps:["Ripensa a una situazione che ti ha agitata questa settimana.","Raccontala per iscritto in terza persona, come se la guardassi da un balcone.","Scrivi un consiglio che daresti a quella persona."],
-   exp:["L'equilibrato distacco è la capacità di restare dentro una situazione senza farsi portare via: non spegnere le emozioni, ma tenerle a una distanza utile.","Guardare le cose da un po' più lontano riduce la reattività e fa vedere soluzioni che da vicino non si notano.","Più alleni il passo indietro, più diventa rapido."]},
-  {c:"Apertura mentale", n:"Utilizzare apertura mentale", en:"Flexibility", col:"E", row:"Pensiero",
-   t:"Il disaccordo come occasione", ex:"Il punto di vista opposto", min:12,
-   q:"Capire un'idea diversa non vuol dire cambiare idea.",
-   steps:["Ripensa a un disaccordo recente.","Scrivi la posizione dell'altro nel modo più convincente possibile.","Segna una cosa in cui ha ragione."],
-   exp:["L'apertura mentale è la disponibilità a considerare punti di vista, idee ed esperienze diverse dalle proprie.","Rende più flessibili: più prospettive hai, più soluzioni vedi, e meno conflitti inutili nascono.","Si allena cercando attivamente il valore nelle idee che non condividiamo."]},
-  {c:"Identità", n:"Avere chiarezza di ruolo", en:"Identity", col:"D", row:"Deep Mind",
-   t:"Sapere chi sei, e dirlo", ex:"Il no in tre tempi", min:10,
-   q:"Sapere chi sei rende più facile dire di no.",
-   steps:["Riconosci la richiesta.","Di' no con chiarezza, senza giustificarti troppo.","Proponi un'alternativa possibile."],
-   exp:["Avere chiarezza di ruolo vuol dire conoscere il tuo posto nelle situazioni che vivi: i tuoi valori, i tuoi confini, quello che ti spetta e quello che no.","Un'identità chiara dà stabilità. Le pressioni esterne pesano meno quando sai cosa vuoi difendere.","Esercitarsi a dire no in modo gentile e chiaro è uno dei modi più concreti per renderla visibile, a sé e agli altri."]},
-  {c:"Propositi nobili", n:"Perseguire propositi nobili", en:"Personal Mission", col:"D", row:"Deep Mind",
-   t:"Qualcosa di più grande di te", ex:"Il gesto per gli altri", min:10,
+   exp:["L'empatia è la capacità di sentire le emozioni degli altri senza giudizio e di parlarne apertamente.","Non vuol dire essere d'accordo, né farsi carico delle emozioni altrui. Vuol dire far sentire l'altro compreso.","Ascoltare senza preparare la risposta è il primo allenamento."]},
+  {c:"Propositi nobili", n:"Perseguire propositi nobili", en:"Personal Mission", col:"D", row:"Deep Mind", lvl:2, x:8,
+   ex:"La Valle della Solidarietà", hook:"In fondo a una valle verde e silenziosa c'è un villaggio.", min:25, age:"dai 8 anni in su",
+   slug:"valle-della-solidarieta", img:VM+"/assets/comunita-impatto-BDebQ3Jc.jpg",
    q:"Uno scopo che va oltre noi dà senso alla fatica.",
-   steps:["Pensa a una persona o a un gruppo a cui tieni.","Fai per loro un piccolo gesto concreto, senza dirlo.","Nota come ti senti nei giorni seguenti."],
-   exp:["I propositi nobili sono gli scopi che vanno oltre l'interesse personale: contribuire, prendersi cura, lasciare qualcosa.","È l'ultimo blocco della matrice, il più profondo: la tua missione personale, che dà direzione a tutte le altre competenze.","Si coltiva con piccoli gesti concreti, ripetuti nel tempo."]},
+   exp:["Perseguire propositi nobili vuol dire scoprire il contributo che vogliamo lasciare e il significato delle nostre azioni.","È la missione personale: dà direzione e rende più stabili nelle difficoltà, perché la fatica ha un senso.","È il secondo blocco Deep Mind, e unisce Verification ed Empowerment."]},
+  {c:"Equilibrio", n:"Usare equilibrato distacco", en:"Balance", col:"E", row:"Emozione", lvl:1, x:9,
+   ex:"La Baia della Calma", hook:"Oltre le montagne e oltre la valle c'è una baia nascosta.", min:20, age:"dai 7 anni in su",
+   slug:"baia-della-calma", img:VM+"/assets/competenza-comunicazione-BJSBRF8C.jpg",
+   q:"A volte, per vedere meglio, bisogna allontanarsi di un passo.",
+   exp:["L'equilibrato distacco è la capacità di distinguere ciò che possiamo controllare da ciò che dobbiamo imparare ad accettare.","Non spegne le emozioni: le tiene a una distanza utile, così da non farsi portare via.","Più alleni il passo indietro, più diventa rapido."]},
+  {c:"Apertura mentale", n:"Utilizzare apertura mentale", en:"Flexibility", col:"E", row:"Pensiero", lvl:0, x:10,
+   ex:"La Vetta del Coraggio", hook:"In cima alla montagna più alta c'è una vetta che si vede solo a tratti.", min:25, age:"dai 8 anni in su",
+   slug:"vetta-del-coraggio", img:VM+"/assets/competenza-leadership-CLAii03V.jpg",
+   q:"Capire un'idea diversa non vuol dire cambiare idea.",
+   exp:["L'apertura mentale è la capacità di restare aperti al nuovo, cogliendo opportunità e possibilità di crescita.","Rende più flessibili: più prospettive hai, più soluzioni vedi.","È l'ultimo blocco dell'onda: si chiude risalendo, con lo sguardo aperto."]},
 ];
 
 // Appuntamenti presi da valuemakers.it (calendario, pagina Sprint e pagina AllenaMenti), letti l'8 dicembre 2026
@@ -612,7 +620,7 @@ const STATES = [
    sub:"Benvenuta nel Wave Club. Qui ti alleni una volta a settimana e vedi crescere il tuo profilo emotivo.", daysNext:null},
   {analysis:true,  done:1, unlocked:2, events:0, friends:0, raters:1,
    sub:"Il tuo profilo emotivo è pronto. Ora prosegui il percorso con il blocco 2.", daysNext:4},
-  {analysis:true,  done:8, unlocked:9, events:2, friends:3, raters:3, compare:true,
+  {analysis:true,  done:7, unlocked:8, events:2, friends:3, raters:3, compare:true,
    sub:"Otto settimane di allenamento. Il tuo radar si è allargato: guarda dove sei cresciuta.", daysNext:3},
 ];
 
@@ -788,51 +796,51 @@ function renderGame(){
     <div class="game-text">
       <span class="game-chip">Il gioco della settimana · blocco ${i+1} di ${WEEKS.length}</span>
       <h2 id="gameTitle">${w.ex}</h2>
+      <p class="game-hook">“${w.hook}”</p>
       <p class="area-name">${w.n}</p>
       <div class="game-foot">
         ${done
           ? `<span class="game-done">✓ Completato</span><button class="btn btn-ghost" id="gameGo">Rigioca</button>`
           : `<button class="btn btn-play" id="gameGo"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2 L16 9 L4 16Z" fill="currentColor"/></svg>Gioca ora</button>`}
       </div>
-      <p class="game-note">${w.min} minuti · +10 punti · ${next}</p>
+      <p class="game-note">${w.min} minuti · ${w.age} · +10 punti · ${next}</p>
     </div>
-    <div class="game-art">${scene(ph.color)}</div>`;
+    <div class="game-art" style="--ph:${ph.color}"><img src="${w.img}" alt="Immagine del gioco ${w.ex}"></div>`;
   $("#gameGo").onclick = () => playGame(i);
 }
 
 function playGame(i){
-  const w = WEEKS[i]; let k = 0;
-  const body = $("#dlgTrainingBody");
-  const draw = () => {
-    if(k < w.steps.length){
-      body.innerHTML = `<button class="dlg-close" data-close aria-label="Chiudi">×</button>
-        <span class="week-chip">Blocco ${i+1} · ${w.n}</span>
-        <div class="player-art">${scene(PHASES[w.col].color)}</div>
-        <h2>${w.ex}</h2>
-        <div class="player-prog">${w.steps.map((_,j)=>`<i class="${j<=k?'on':''}"></i>`).join("")}</div>
-        <p class="player-step">${w.steps[k]}</p>
-        <div class="player-foot">
-          <button class="btn btn-ghost" id="pBack" style="color:var(--sea)" ${k===0?'disabled':''}>Indietro</button>
-          <button class="btn btn-sun" id="pNext">${k===w.steps.length-1?'Ho finito':'Avanti'}</button>
-        </div>`;
-      $("#pNext").onclick = () => { k++; draw(); };
-      $("#pBack").onclick = () => { if(k>0){k--; draw();} };
-    } else {
-      const first = state.done <= i;
-      if(first){ state.done = i+1; }
-      body.innerHTML = `<button class="dlg-close" data-close aria-label="Chiudi">×</button>
-        <div class="win">
-          <svg width="90" height="84" viewBox="0 0 120 110" aria-hidden="true"><polygon points="${hexPts(60,55,52)}" fill="#1C7C7D"/><text x="60" y="70" text-anchor="middle" font-size="44" fill="#fff" font-family="system-ui">✓</text></svg>
-          <h2>${first?'Gioco completato!':'Ben fatto, di nuovo!'}</h2>
-          <p class="lead">${first?`+10 punti onda. Il blocco <b>${w.n}</b> è completo: ${i+1<WEEKS.length?`il blocco ${i+2} si aprirà la prossima settimana. `:''}Nel book c'è una nuova pagina.`:'Rigiocare aiuta a fissare l\'abitudine.'}</p>
-          <button class="btn btn-sea" id="pBook">Leggi la pagina nel book</button>
-        </div>`;
-      $("#pBook").onclick = () => { $("#dlgTraining").close(); openBook(2+i); };
-      renderAll();
-    }
+  const w = WEEKS[i], body = $("#dlgTrainingBody"), url = `${VM}/allenamenti/esercizi/${w.slug}`;
+  const drawIntro = () => {
+    body.innerHTML = `<button class="dlg-close" data-close aria-label="Chiudi">×</button>
+      <span class="week-chip">Blocco ${i+1} · ${w.n}</span>
+      <div class="player-art"><img src="${w.img}" alt=""></div>
+      <h2>${w.ex}</h2>
+      <p class="lead" style="font-style:italic;margin:6px 0 10px">“${w.hook}”</p>
+      <p class="lead">${w.min} minuti · ${w.age} · da fare da sola o in famiglia. Il gioco ha una storia, tre fasi e un superpotere nascosto.</p>
+      <div class="player-foot">
+        <a class="btn btn-play" href="${url}" target="_blank" rel="noopener" id="pOpen"><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M4 2 L16 9 L4 16Z" fill="currentColor"/></svg>Inizia il gioco</a>
+        <button class="btn btn-ghost" id="pDone" style="color:var(--sea)">Ho finito il gioco</button>
+      </div>
+      <p style="font-size:.85rem;color:var(--muted);margin-top:12px">Nel prototipo il gioco si apre sul sito Value Makers, nella pagina dell'esercizio.</p>`;
+    $("#pDone").onclick = drawWin;
     bindClose($("#dlgTraining"));
   };
-  draw();
+  const drawWin = () => {
+    const first = state.done <= i;
+    if(first){ state.done = i+1; }
+    body.innerHTML = `<button class="dlg-close" data-close aria-label="Chiudi">×</button>
+      <div class="win">
+        <svg width="90" height="84" viewBox="0 0 120 110" aria-hidden="true"><polygon points="${hexPts(60,55,52)}" fill="${PHASES[w.col].color}"/><text x="60" y="70" text-anchor="middle" font-size="44" fill="#fff" font-family="system-ui">✓</text></svg>
+        <h2>${first?'Gioco completato!':'Ben fatto, di nuovo!'}</h2>
+        <p class="lead">${first?`+10 punti onda. Il blocco <b>${w.n}</b> è completo e nel book c'è una nuova pagina.`:'Rigiocare aiuta a fissare l\'abitudine.'}</p>
+        <button class="btn btn-sea" id="pBook">Leggi la pagina nel book</button>
+      </div>`;
+    $("#pBook").onclick = () => { $("#dlgTraining").close(); openBook(2+i); };
+    bindClose($("#dlgTraining"));
+    renderAll();
+  };
+  drawIntro();
   $("#dlgTraining").showModal();
 }
 
@@ -843,7 +851,6 @@ function wrap(text, max){
   if(line) out.push(line); return out;
 }
 // Esagoni a nido d'ape: ogni blocco si appoggia al precedente, salendo o scendendo di mezzo esagono. Insieme disegnano un'onda.
-const WAVE_STEPS = [0,-1,-2,-1,0,1,2,1,0,-1];
 function hexPtsPointy(cx,cy,r){ return [...Array(6)].map((_,k)=>{const a=Math.PI/180*(60*k-30);return (cx+r*Math.cos(a)).toFixed(1)+","+(cy+r*Math.sin(a)).toFixed(1);}).join(" "); }
 function renderMap(){
   const host = $("#mapHost");
@@ -851,16 +858,19 @@ function renderMap(){
   const n = WEEKS.length, cur = currentWeek(), done = state.done, unlocked = state.unlocked;
   let W, H, R, P, poly;
   if(!narrow){
-    R = 60; const dx = 1.5*R, dy = Math.sqrt(3)/2*R;
-    W = 1100; H = 420;
-    const x0 = (W - dx*(n-1))/2;
-    P = WEEKS.map((_,i)=>[x0 + i*dx, 215 + WAVE_STEPS[i]*dy]);
-    poly = (x,y,r)=>hexPts(x,y,r);
-  } else {
-    R = 54; const dy = 1.5*R, dx = Math.sqrt(3)/2*R;
-    W = 360; H = 120 + dy*(n-1) + 60;
-    P = WEEKS.map((_,i)=>[180 + WAVE_STEPS[i]*dx, 90 + i*dy]);
+    // esagoni con la punta in alto: stessa riga = un passo intero, cambio di riga = mezzo passo
+    R = 74; const hx = Math.sqrt(3)/2*R, dy = 1.5*R;
+    W = 1100; const x0 = (W - hx*10)/2 + 40, y0 = 120;
+    H = y0 + 2*dy + R + 70;
+    P = WEEKS.map(w=>[x0 + w.x*hx, y0 + w.lvl*dy]);
     poly = (x,y,r)=>hexPtsPointy(x,y,r);
+  } else {
+    // su telefono l'onda scorre dall'alto in basso: esagoni con il lato piatto in alto
+    R = 52; const hy = Math.sqrt(3)/2*R, dx = 1.5*R;
+    W = 360; const x0 = 98, y0 = 96;
+    H = y0 + hy*10 + R + 40;
+    P = WEEKS.map(w=>[x0 + w.lvl*dx, y0 + w.x*hy]);
+    poly = (x,y,r)=>hexPts(x,y,r);
   }
   let g = "";
   // il mare sotto l'onda
@@ -870,6 +880,16 @@ function renderMap(){
           <path d="M0 ${H-40} q90 -22 180 0 t180 0 t180 0 t180 0 t180 0 t180 0 t180 0 V${H} H0Z" fill="#B9DCD5"/>`;
   } else {
     g += `<path d="M0 ${H-50} q45 -18 90 0 t90 0 t90 0 t90 0 V${H} H0Z" fill="#CFE6E1"/>`;
+  }
+  // riferimenti leggeri alla matrice: fasi sopra, livelli a lato
+  const mid = (a,b)=>[(P[a][0]+P[b][0])/2,(P[a][1]+P[b][1])/2];
+  const phaseAt = [["W",0,1],["A",3,4],["V",5,6],["E",8,9]];
+  if(!narrow){
+    phaseAt.forEach(([k,a,b])=>{ const x=(P[a][0]+P[b][0])/2; g+=`<text x="${x}" y="34" text-anchor="middle" font-family="Figtree, system-ui" font-size="13" font-weight="700" fill="${PHASES[k].color}" opacity=".85">${k} · ${PHASES[k].name}</text>`; });
+    [["Pensiero",0],["Emozione",1],["Deep Mind",2]].forEach(([t,l])=> g+=`<text x="22" y="${120 + l*1.5*R + 5}" font-family="Figtree, system-ui" font-size="13" font-weight="700" fill="${l===2?'#8B1A1A':'#4F6870'}" opacity=".8">${t}</text>`);
+  } else {
+    [["Pensiero",0],["Emozione",1],["Deep Mind",2]].forEach(([t,l])=> g+=`<text x="${98 + l*1.5*R}" y="30" text-anchor="middle" font-family="Figtree, system-ui" font-size="11.5" font-weight="700" fill="${l===2?'#8B1A1A':'#4F6870'}">${t}</text>`);
+    phaseAt.forEach(([k,a,b])=>{ const y=(P[a][1]+P[b][1])/2; g+=`<text x="16" y="${y+5}" font-family="Bricolage Grotesque, system-ui" font-size="16" font-weight="800" fill="${PHASES[k].color}">${k}</text>`; });
   }
   // esagoni
   P.forEach(([x,y],i)=>{
@@ -888,8 +908,9 @@ function renderMap(){
         <text x="${x}" y="${y+15}" text-anchor="middle" font-family="Bricolage Grotesque, system-ui" font-size="15" font-weight="800" fill="${soon?'#0E3A4A':'#9AAEB0'}">${soon?daysToMonday()+(daysToMonday()===1?' giorno':' giorni'):d.toLocaleDateString('it-IT',{day:'numeric',month:'short'})}</text>
         <text x="${x}" y="${y+34}" text-anchor="middle" font-family="Figtree, system-ui" font-size="11" fill="#A9B8BA">blocco ${i+1}</text>`;
     } else {
-      inner = `<text x="${x}" y="${y-14}" text-anchor="middle" font-family="Bricolage Grotesque, system-ui" font-weight="800" font-size="${isDone?22:26}" fill="${tc}">${isDone?'✓':i+1}</text>
-        <text x="${x}" y="${y+8}" text-anchor="middle" font-family="Figtree, system-ui" font-size="${Math.max(...lines.map(l=>l.length))>12?(narrow?10.5:11.5):12}" font-weight="700" fill="${tc}">${lbl}</text>`;
+      const up = isCur ? 10 : 0;
+      inner = `<text x="${x}" y="${y-14-up}" text-anchor="middle" font-family="Bricolage Grotesque, system-ui" font-weight="800" font-size="${isDone?22:26}" fill="${tc}">${isDone?'✓':i+1}</text>
+        <text x="${x}" y="${y+8-up}" text-anchor="middle" font-family="Figtree, system-ui" font-size="${Math.max(...lines.map(l=>l.length))>12?(narrow?10.5:12.5):(narrow?12:13)}" font-weight="700" fill="${tc}">${lbl}</text>`;
     }
     g += `<g class="hex ${locked?'locked':''}" data-i="${i}" tabindex="0" role="button" aria-label="Blocco ${i+1}, ${w.n}: ${isDone?'completato, apri la pagina del book':isCur?'gioco di questa settimana':locked?'si apre '+fmtDay(unlockDate(i)):'aperto'}">
       ${isCur && !reduce ? `<polygon class="pulse" points="${poly(x,y,rr+6)}" fill="#F4B63F"/>` : ""}
@@ -898,19 +919,11 @@ function renderMap(){
       ${inner}
     </g>`;
   });
-  // segnaposto "Sei qui"
+  // "Sei qui" dentro il blocco attuale
   if(cur >= done){
-    const [x,y] = P[cur];
-    const px = narrow ? x + (x<180? R+34 : -(R+34)) : x, py = narrow ? y : y - R - 34;
-    g += `<g class="${reduce?'':'bob'}" pointer-events="none">
-      <path d="M${px} ${py+30} c-6-8 -22-18 -22-32 a22 22 0 0 1 44 0 c0 14 -16 24 -22 32z" fill="#0E3A4A"/>
-      <circle cx="${px}" cy="${py-2}" r="15" fill="#0A2B37"/>
-      <clipPath id="pinc"><circle cx="${px}" cy="${py-2}" r="14"/></clipPath>
-      <rect x="${px-15}" y="${py-2}" width="30" height="16" fill="#7FC1BB" clip-path="url(#pinc)"/>
-      <circle cx="${px}" cy="${py-2}" r="14" fill="none" stroke="#F4B63F" stroke-width="2.5"/>
-      <rect x="${px-30}" y="${py-50}" width="60" height="22" rx="11" fill="#F4B63F"/>
-      <text x="${px}" y="${py-35}" text-anchor="middle" font-family="Figtree, system-ui" font-size="12" font-weight="800" fill="#0E3A4A">Sei qui</text>
-    </g>`;
+    const [x,y] = P[cur], by = y + R*0.5;
+    g += `<g pointer-events="none"><rect x="${x-32}" y="${by-11}" width="64" height="22" rx="11" fill="#0E3A4A"/>
+      <text x="${x}" y="${by+4}" text-anchor="middle" font-family="Figtree, system-ui" font-size="11.5" font-weight="800" fill="#fff">Sei qui</text></g>`;
   }
   host.innerHTML = `<svg id="map" viewBox="0 0 ${W} ${H}" role="group" aria-label="La tua onda: 10 blocchi della matrice Wave">${g}</svg>`;
   $$("#map .hex").forEach(h=>{
@@ -978,7 +991,7 @@ function drawBook(dir){
         <div class="page r ch-right">
           <h3>${w.t}</h3>
           ${w.exp.map(x=>`<p>${x}</p>`).join("")}
-          <div class="ch-ex"><b>Il gioco collegato: ${w.ex}</b>${w.steps.join(" ")}</div>
+          <div class="ch-ex"><b>Il gioco collegato: ${w.ex}</b>“${w.hook}” · ${w.min} minuti</div>
           <button class="btn btn-sea" style="margin-top:14px;font-family:var(--body)" data-replay="${i}">Rigioca</button>
           <span class="folio">${i*2+2}</span>
         </div>`;
@@ -1107,8 +1120,8 @@ $$(".demo-seg button").forEach(b=>b.onclick=()=>setState(+b.dataset.state));
 function renderAll(){
   $("#helloSub").textContent = state.sub;
   renderAvatar(); renderRadar(); renderGame(); renderMap(); renderRef();
-  $("#course").hidden = state.done < 8;
-  $("#profCourses").textContent = state.done>=8 ? "1 corso" : "0 corsi";
+  $("#course").hidden = state.done < 7;
+  $("#profCourses").textContent = state.done>=7 ? "1 corso" : "0 corsi";
   initChat();
 }
 renderEvents("live");
