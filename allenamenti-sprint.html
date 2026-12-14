@@ -7,7 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=3">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="css/site.css?v=4">
 </head>
 <body data-page="allenamenti">
 
@@ -72,7 +73,7 @@
 <!-- Le 10 competenze -->
 <section class="sec sec-white">
   <div class="wrap">
-    <div class="sec-head"><div><p class="kicker">Gli esercizi</p><h2>Le 10 competenze del metodo Wave</h2><p>A ogni Sprint e a ogni stand di AllenaMenti si allena una competenza, con un esercizio da fare insieme. Gli stessi esercizi li trovi, uno a settimana, nel tuo Wave Club.</p></div></div>
+    <div class="sec-head"><div><p class="kicker">Gli esercizi</p><h2>Le 10 competenze del metodo Wave</h2><p>A ogni Sprint e a ogni stand di AllenaMenti si allena una competenza, con un esercizio da fare insieme.</p></div></div>
     <div class="skills" id="skills"></div>
   </div>
 </section>
@@ -80,8 +81,9 @@
 <!-- Calendario passato -->
 <section class="sec" id="calendario">
   <div class="wrap">
-    <div class="sec-head"><div><p class="kicker">Il calendario</p><h2>Dove siamo già stati</h2></div></div>
-    <div class="past" id="past"></div>
+    <div class="sec-head"><div><p class="kicker">Il calendario</p><h2>Dove siamo stati e dove andiamo</h2><p>Passa sopra un punto per vedere l'evento.</p></div>
+      <div class="map-legend"><span><i style="background:#EF4444"></i>In arrivo</span><span><i style="background:#0F172A"></i>Già fatti</span></div></div>
+    <div id="italyMap" class="italy-map" role="region" aria-label="Mappa degli eventi in Italia"></div>
   </div>
 </section>
 
@@ -103,7 +105,8 @@
   </div>
 </section>
 
-<script src="js/site.js?v=3"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="js/site.js?v=4"></script>
 <script>
 const IC = "https://mbpmarcgvxvtpptryndn.supabase.co/storage/v1/object/public/og-images/allenamenti-competenze/";
 const SKILLS = [
@@ -119,22 +122,33 @@ const SKILLS = [
   ["Mentalità","La Vetta del Coraggio","vetta-del-coraggio","1781545055662-bve62d.jpg"],
 ];
 document.getElementById("skills").innerHTML = SKILLS.map(([c,t,slug,img])=>
-  `<a class="skill" href="${VM}/allenamenti/esercizi/${slug}" target="_blank" rel="noopener"><img src="${IC+img}" alt="" loading="lazy"><b>${c}</b><span>${t}</span></a>`).join("");
+  `<a class="skill" href="#" data-register="esercizio"><img src="${IC+img}" alt="" loading="lazy"><b>${c}</b><span>${t}</span></a>`).join("");
 
-const PAST = [
-  ["3 dic 2026","Sprint Bologna","P.za XX Settembre 1, Bologna","Sprint"],
-  ["21 nov 2026","Avigliana, lo specchio delle tue emozioni","Corso Laghi 100, Avigliana (TO)","Sprint"],
-  ["14 nov 2026","Sprint Biella","Via Giuseppe Rivetti 50/A, Vigliano Biellese (BI)","Sprint"],
-  ["1 nov 2026","Sprint Montebruno","Via S. Benedetto da Norcia 1, Montebruno (GE)","Sprint"],
-  ["17 ott 2026","Sprint Gressoney","Str. Castel Savoia, Gressoney-Saint-Jean (AO)","Sprint"],
-  ["13 ott 2026","Sprint Genova a Villa Croce","Parco di Villa Croce, Genova","Sprint"],
-  ["10 ott 2026","Sprint Genova alla “Notte bianca dei bambini”","Piazza della Meridiana, Genova","Sprint"],
-  ["2 ott 2026","Sprint Genova","Nervi, Genova","Sprint"],
-  ["27 set 2026","Sprint al Bologna Sport Day","Viale Giovanni Gozzadini, Bologna","Sprint"],
-  ["22 ago 2026","Sprint Genova (entroterra)","Località Tercesi 43, Scoffera (GE)","Sprint"],
-  ["27 giu 2026","AllenaMenti · Bologna 2026","Giardini Margherita, Bologna","AllenaMenti"],
+// Eventi dal sito valuemakers.it (pagina Sprint e AllenaMenti); coordinate dei luoghi indicati
+const EVENTS = [
+  ["20 mar 2027","Sprint alla Cervia Marathon","Lungomare Grazia Deledda 184, Cervia (RA)","Sprint",44.2535,12.3560,true],
+  ["29 mag 2027","AllenaMenti · Emotional Intelligence vs Artificial Intelligence","Giardini Margherita, Bologna","AllenaMenti",44.4830,11.3540,true],
+  ["3 dic 2026","Sprint Bologna","P.za XX Settembre 1, Bologna","Sprint",44.5051,11.3455,false],
+  ["21 nov 2026","Avigliana, lo specchio delle tue emozioni","Corso Laghi 100, Avigliana (TO)","Sprint",45.0740,7.3840,false],
+  ["14 nov 2026","Sprint Biella","Via Giuseppe Rivetti 50/A, Vigliano Biellese (BI)","Sprint",45.5620,8.1100,false],
+  ["1 nov 2026","Sprint Montebruno","Via S. Benedetto da Norcia 1, Montebruno (GE)","Sprint",44.5270,9.2500,false],
+  ["17 ott 2026","Sprint Gressoney","Castel Savoia, Gressoney-Saint-Jean (AO)","Sprint",45.7850,7.8260,false],
+  ["13 ott 2026","Sprint Genova a Villa Croce","Parco di Villa Croce, Genova","Sprint",44.4020,8.9270,false],
+  ["10 ott 2026","Sprint Genova alla “Notte bianca dei bambini”","Piazza della Meridiana, Genova","Sprint",44.4113,8.9311,false],
+  ["2 ott 2026","Sprint Genova","Nervi, Genova","Sprint",44.3810,9.0350,false],
+  ["27 set 2026","Sprint al Bologna Sport Day","Viale Giovanni Gozzadini, Bologna","Sprint",44.4885,11.3560,false],
+  ["22 ago 2026","Sprint Genova (entroterra)","Località Tercesi 43, Scoffera (GE)","Sprint",44.4880,9.1050,false],
+  ["27 giu 2026","AllenaMenti · Bologna 2026","Giardini Margherita, Bologna","AllenaMenti",44.4822,11.3505,false],
 ];
-document.getElementById("past").innerHTML = PAST.map(([d,t,p,k])=>`<div class="past-row"><span class="d">${d}</span><span class="t"><b>${t}</b><span>${p}</span></span><span class="k">${k}</span></div>`).join("");
+const map = L.map("italyMap", {scrollWheelZoom:false, zoomControl:true}).setView([44.6, 9.9], 7);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:18, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+const pts = [];
+EVENTS.slice().reverse().forEach(([d,t,p,k,lat,lng,next])=>{
+  const m = L.circleMarker([lat,lng], {radius: next?11:8, color:"#fff", weight:2.5, fillColor: next?"#EF4444":"#0F172A", fillOpacity:1}).addTo(map);
+  m.bindTooltip(`<div class="tip"><span class="tip-k ${next?'next':''}">${next?'In arrivo · ':''}${k}</span><b>${t}</b><span>${d}</span><span>${p}</span></div>`, {direction:"top", offset:[0,-8], opacity:1});
+  pts.push([lat,lng]);
+});
+map.fitBounds(pts, {padding:[40,40]});
 </script>
 </body>
 </html>

@@ -95,10 +95,12 @@ document.addEventListener("click", e=>{
   if(!b) return;
   e.preventDefault();
   entry = b.dataset.register;
-  const wave = entry === "wave";
-  $("#regTitle").textContent = wave ? "Scopri come ti vedi tu e come ti vedono gli altri" : "Entra nel Wave Club";
+  const wave = entry === "wave", ex = entry === "esercizio";
+  if(ex) entry = "social";
+  $("#regTitle").textContent = wave ? "Scopri come ti vedi tu e come ti vedono gli altri" : ex ? "Registrati per fare l'esercizio" : "Entra nel Wave Club";
   $("#regSub").textContent = wave
     ? "Crea il tuo account gratuito: subito dopo parte la Wave Analisi, e i risultati li trovi nel tuo Wave Club."
+    : ex ? "Gli esercizi sono riservati agli iscritti. L'account è gratuito e ti dà accesso a tutti e 10."
     : "Un account gratuito per allenarti ogni settimana, vedere il tuo profilo emotivo e trovare gli eventi vicino a te.";
   $("#regBtn").textContent = wave ? "Crea l'account e inizia la Wave Analisi" : "Crea il mio account";
   $(".mobile-nav").classList.remove("open");
