@@ -17,17 +17,11 @@
     <span class="pill"><span class="dot"></span>Corsi, approfondimenti, Coaching School</span>
     <h1>Corsi e formazione</h1>
     <p class="lead">Dal primo corso on-demand fino alla professione di coach: scegli il passo giusto per te, dal vivo o quando vuoi.</p>
-  </div>
-</section>
-
-<!-- Guida rapida: cosa offriamo -->
-<section class="guide-wrap">
-  <div class="wrap">
-    <div class="guide">
-      <a href="#live"><b>Corsi dal vivo</b><span>Giornate in aula con un formatore, a Bologna.</span></a>
-      <a href="#on-demand"><b>Corsi on-demand</b><span>Video corsi da guardare quando vuoi, da 20 minuti a 4 ore.</span></a>
-      <a href="#coaching-school"><b>Coaching School</b><span>Il percorso in 4 livelli per diventare coach con il metodo Wave.</span></a>
-      <a href="#percorso-valuemaker"><b>Percorso ValueMaker</b><span>Il percorso lungo di Value Makers, in preparazione.</span></a>
+    <div class="hero-ctas">
+      <a class="btn btn-light btn-big" href="#live">Corsi dal vivo</a>
+      <a class="btn btn-ghost-w btn-big" href="#on-demand">Corsi on-demand</a>
+      <a class="btn btn-ghost-w btn-big" href="#coaching-school">Coaching School</a>
+      <a class="btn btn-ghost-w btn-big" href="#percorso-valuemaker">Percorso ValueMaker</a>
     </div>
   </div>
 </section>
@@ -36,7 +30,28 @@
 <section class="sec sec-white" id="live">
   <div class="wrap">
     <div class="sec-head"><div><p class="kicker">In presenza</p><h2>Corsi dal vivo</h2><p>Giornate intense con i nostri formatori, a Bologna e dintorni.</p></div></div>
-    <div class="live-list" id="liveList"></div>
+    <div class="cards" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <article class="card">
+        <div class="card-img"><img src="https://mbpmarcgvxvtpptryndn.supabase.co/storage/v1/render/image/public/course-images/1787927761774-srf0vurvpli.png?width=640&quality=70" alt="" loading="lazy"></div>
+        <div class="card-body">
+          <div class="chips"><span class="chip red">22 gennaio 2027</span><span class="chip">In presenza</span></div>
+          <h3>Il sonno è un tuo super potere</h3>
+          <p>La scienza del sonno, quel magico mondo sconosciuto.</p>
+          <div class="meta"><span>Con <b>Francesca Milano</b></span><span>Bologna · 10:00–17:00</span></div>
+          <div class="card-foot"><span class="price">90 €</span><a class="btn btn-red" href="https://www.valuemakers.it/impara-partecipa" target="_blank" rel="noopener">Partecipa</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-img"><img src="https://mbpmarcgvxvtpptryndn.supabase.co/storage/v1/render/image/public/course-images/1772095828931-nuv4ndxbp2.png?width=640&quality=70" alt="" loading="lazy"></div>
+        <div class="card-body">
+          <div class="chips"><span class="chip red">Data da definire</span><span class="chip">Percorso ibrido</span><span class="chip">Leadership</span></div>
+          <h3>La PNL secondo me</h3>
+          <p>La Programmazione Neuro-Linguistica fuori dai manuali e dentro la vita vera: conversazioni difficili, decisioni importanti, i momenti in cui reagiamo senza sapere perché.</p>
+          <div class="meta"><span>Con <b>Simone Sistici</b></span><span>3 giorni · 50 posti</span></div>
+          <div class="card-foot"><span class="price">540 €</span><a class="btn btn-red" href="https://www.valuemakers.it/impara-partecipa" target="_blank" rel="noopener">Partecipa</a></div>
+        </div>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -51,41 +66,37 @@
       <button aria-selected="false" data-k="cl">Comunicazione e leadership</button>
       <button aria-selected="false" data-k="wc">Wave coaching</button>
     </div>
-    <div class="od-grid" id="odGrid"></div>
+    <div class="cards" id="odGrid"></div>
   </div>
 </section>
 
 <!-- Coaching School -->
-<section class="sec school" id="coaching-school">
+<section class="sec sec-white" id="coaching-school">
   <div class="wrap">
     <div class="sec-head"><div><p class="kicker">Coaching School</p><h2>Dal lavoro su di te alla professione di coach</h2><p>Quattro livelli, uno dopo l'altro. Ognuno ha valore anche da solo, e prepara al successivo.</p></div>
-      <a class="btn btn-ghost-w" href="contatti.html?motivo=coaching">Chiedi una consulenza gratuita</a></div>
-    <ol class="stairs">
-      <li class="stair" style="--h:0">
-        <span class="st-num">01</span><span class="st-lvl">1° livello</span>
-        <h3>Expert Coach</h3>
-        <p>L'ingresso nelle competenze dell'intelligenza emotiva con il metodo Wave: leggere pensieri, emozioni e meccanismi decisionali.</p>
-        <span class="st-dur">2 giorni</span>
-      </li>
-      <li class="stair" style="--h:1">
-        <span class="st-num">02</span><span class="st-lvl">2° livello</span>
-        <h3>Apprendista Coach</h3>
-        <p>Le basi del coaching: l'arte della domanda, l'ascolto attivo, la postura del coach Wave. Molto pratico, con roleplay e feedback.</p>
-        <span class="st-dur">6 giorni</span>
-      </li>
-      <li class="stair" style="--h:2">
-        <span class="st-num">03</span><span class="st-lvl">3° livello</span>
-        <h3>Professionista Coach</h3>
-        <p>Sessioni complete e strutturate, tecniche di esplorazione emotiva e tanta pratica supervisionata.</p>
-        <span class="st-dur">4 giorni</span>
-      </li>
-      <li class="stair" style="--h:3">
-        <span class="st-num">04</span><span class="st-lvl">4° livello</span>
-        <h3>Master Coach</h3>
-        <p>Il livello più avanzato: casi reali, dinamiche sistemiche e il metodo Wave integrato nel modo stesso di osservare.</p>
-        <span class="st-dur">6 sessioni</span>
-      </li>
-    </ol>
+      <a class="link-arrow" href="contatti.html?motivo=coaching">Chiedi una consulenza gratuita</a></div>
+    <div class="ladder">
+      <article class="step">
+        <span class="lvl">1° livello</span><span class="arrow">›</span>
+        <div class="step-img"><img src="https://mbpmarcgvxvtpptryndn.supabase.co/storage/v1/render/image/public/event-images/1768210869064-36.jpg?width=640&quality=70" alt="" loading="lazy"></div>
+        <div class="step-body"><h3>Expert Coach</h3><p>L'ingresso nelle competenze dell'intelligenza emotiva con il metodo Wave: leggere pensieri, emozioni e meccanismi decisionali.</p><div class="meta"><span>2 giorni</span></div></div>
+      </article>
+      <article class="step">
+        <span class="lvl">2° livello</span><span class="arrow">›</span>
+        <div class="step-img"><img src="https://mbpmarcgvxvtpptryndn.supabase.co/storage/v1/render/image/public/event-images/1768210869363-37.jpg?width=640&quality=70" alt="" loading="lazy"></div>
+        <div class="step-body"><h3>Apprendista Coach</h3><p>Le basi del coaching: l'arte della domanda, l'ascolto attivo, la postura del coach Wave. Molto pratico, con roleplay e feedback.</p><div class="meta"><span>6 giorni</span></div></div>
+      </article>
+      <article class="step">
+        <span class="lvl">3° livello</span><span class="arrow">›</span>
+        <div class="step-img"><img src="https://mbpmarcgvxvtpptryndn.supabase.co/storage/v1/render/image/public/event-images/1768210870237-38.jpg?width=640&quality=70" alt="" loading="lazy"></div>
+        <div class="step-body"><h3>Professionista Coach</h3><p>Sessioni complete e strutturate, tecniche di esplorazione emotiva e tanta pratica supervisionata.</p><div class="meta"><span>4 giorni</span></div></div>
+      </article>
+      <article class="step">
+        <span class="lvl">4° livello</span>
+        <div class="step-img"><img src="https://mbpmarcgvxvtpptryndn.supabase.co/storage/v1/render/image/public/course-images/1793406672748-598mfr2xvm4.jpg?width=640&quality=70" alt="" loading="lazy"></div>
+        <div class="step-body"><h3>Master Coach</h3><p>Il livello più avanzato: casi reali, dinamiche sistemiche e il metodo Wave integrato nel modo stesso di osservare.</p><div class="meta"><span>6 sessioni</span></div></div>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -126,53 +137,27 @@
 
 <script src="js/site.js?v=5"></script>
 <script>
-const AV = "https://mbpmarcgvxvtpptryndn.supabase.co/storage/v1/render/image/public/avatars/external-instructors/";
-const TEACH = {
-  "Francesca Milano":"temp-1783447015733.jpg", "Matteo Barbieri":"temp-1761211958162.png", "Emanuela Mastrocinque":"temp-1761211995166.png",
-  "Ludovica Storer":"temp-1761211829607.png", "Daniele Silani":"temp-1770279020140.jfif", "Fabio Fanti":"temp-1770278905988.jpeg", "Simone Sistici":null
-};
-const teacher = n => `<span class="teacher">${TEACH[n] ? `<img src="${AV+TEACH[n]}?width=96&height=96&resize=cover" alt="" loading="lazy">` : `<span class="ini">${n.split(" ").map(w=>w[0]).join("")}</span>`}<span><small>Con</small>${n}</span></span>`;
-
-const LIVE = [
-  {d:"22", m:"gen 2027", wd:"venerdì", t:"Il sonno è un tuo super potere", p:"La scienza del sonno, quel magico mondo sconosciuto: una giornata per capire come dormire meglio e perché conta.", who:"Francesca Milano", where:"Bologna", time:"10:00–17:00", price:"90 €", tags:["Una giornata"]},
-  {d:null, m:"Data da definire", wd:"3 giorni", t:"La PNL secondo me", p:"La Programmazione Neuro-Linguistica fuori dai manuali e dentro la vita vera: conversazioni difficili, decisioni importanti, i momenti in cui reagiamo senza sapere perché.", who:"Simone Sistici", where:"Percorso ibrido", time:"50 posti", price:"540 €", tags:["3 giornate","Dal vivo e online"]},
-];
-document.getElementById("liveList").innerHTML = LIVE.map(c=>`<article class="live">
-  <div class="live-date ${c.d?'':'tbd'}">${c.d?`<b>${c.d}</b><span>${c.m}</span><small>${c.wd}</small>`:`<span>${c.m}</span><small>${c.wd}</small>`}</div>
-  <div class="live-main"><div class="chips"><span class="chip red">Corso dal vivo</span>${c.tags.map(t=>`<span class="chip">${t}</span>`).join("")}</div><h3>${c.t}</h3><p>${c.p}</p>${teacher(c.who)}</div>
-  <div class="live-side"><span class="price">${c.price}</span><small>${c.where} · ${c.time}</small><a class="btn btn-red" href="${VM}/impara-partecipa" target="_blank" rel="noopener">Partecipa</a></div>
-</article>`).join("");
-
-const CAT = {
-  ie:{name:"Intelligenza emotiva", c:"#EF4444", t:"#FEE2E2", icon:'<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/>'},
-  cp:{name:"Crescita personale", c:"#D97706", t:"#FEF3C7", icon:'<path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>'},
-  cl:{name:"Comunicazione e leadership", c:"#2563EB", t:"#DBEAFE", icon:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>'},
-  wc:{name:"Wave coaching", c:"#0D9488", t:"#CCFBF1", icon:'<path d="M2 12c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.5 5-1"/><path d="M2 17c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.5 5-1"/><path d="M2 7c2.5-3 5-3 7.5 0s5 3 7.5 0 3.5-2.5 5-1"/>'},
-};
+const CI = "https://mbpmarcgvxvtpptryndn.supabase.co/storage/v1/render/image/public/course-images/";
 const OD = [
-  ["Allena i tuoi superpoteri","I 10 superpoteri da allenare ogni giorno.","132 min","Simone Sistici","ie"],
-  ["Neuroscienze e emozioni","Come funziona il cervello quando comunichiamo, decidiamo e ci relazioniamo.","30 min","Fabio Fanti","ie"],
-  ["Biologia dell'intelligenza emotiva","Come nascono le emozioni nel corpo e nel cervello, e perché l'intelligenza emotiva si può allenare.","22 min","Fabio Fanti","ie"],
-  ["Connettersi con empatia","Una live experience registrata: Simone Sistici esplora il mondo dell'empatia.","4 ore","Simone Sistici","cp"],
-  ["Gestione del tempo e produttività","Un'esperienza autentica di un corso dal vivo, da vivere quando vuoi.","3 ore","Matteo Barbieri","cp"],
-  ["Gli archetipi","I modelli ricorrenti con cui comunichiamo e influenziamo gli altri, a partire da Jung.","1 h 30","Emanuela Mastrocinque","cp"],
-  ["Effective communication","Come comunichiamo davvero, prima ancora di cosa diciamo: strumenti per relazioni più efficaci.","40 min","Daniele Silani","cl"],
-  ["Gestione delle performance","Conversazioni chiare su obiettivi, feedback e valutazione, senza perdere di vista la relazione.","1 ora","Simone Sistici","cl"],
-  ["Il circuito dell'empatia","Quali parti del cervello si attivano quando usiamo l'empatia, e come allenarla.","36 min","Fabio Fanti","wc"],
-  ["5 assiomi della comunicazione","I 5 principi della comunicazione che spiegano fraintendimenti e conflitti, anche con buone intenzioni.","33 min","Ludovica Storer","wc"],
-  ["Expert Coach Online","Il primo livello della Coaching School, in versione online.","3 ore","Ludovica Storer","wc"],
-  ["Apprendista Coach Online","Il secondo livello della Coaching School, in versione online.","","Ludovica Storer","wc"],
+  ["Allena i tuoi superpoteri","I 10 superpoteri da allenare ogni giorno.","132 minuti","Simone Sistici","ie","Intelligenza emotiva","1791552561441-qctg4szcvr.jpg"],
+  ["Neuroscienze e emozioni","","30 minuti","Fabio Fanti","ie","Intelligenza emotiva","1773045766994-hkl1mgqo9c.png"],
+  ["Biologia dell'intelligenza emotiva","","22 minuti","Fabio Fanti","ie","Intelligenza emotiva","1773045859996-46wn2m32phz.png"],
+  ["Connettersi con empatia","Una live experience registrata: Simone Sistici esplora il mondo dell'empatia.","4 ore","Simone Sistici","cp","Crescita personale","1793651841853-ka3gdea1ew9.png"],
+  ["Gestione del tempo e produttività","Un'esperienza autentica di un corso dal vivo, da vivere quando vuoi.","3 ore","Matteo Barbieri","cp","Crescita personale","1794256749724-kjhmaq6qdie.png"],
+  ["Gli archetipi","I modelli ricorrenti con cui comunichiamo e influenziamo gli altri, a partire da Jung.","1 ora e 30","Emanuela Mastrocinque","cp","Crescita personale","1790954938389-fc7g8zxedl.png"],
+  ["Effective communication","","40 minuti","Daniele Silani","cl","Public speaking","1791566559932-didq4t0cmv.png"],
+  ["Gestione delle performance","","1 ora","Simone Sistici","cl","Leadership","1794359298718-r4e33plsrn.png"],
+  ["Il circuito dell'empatia","","36 minuti","Fabio Fanti","wc","Wave coaching","1773045910494-1yvlka3tu8t.png"],
+  ["5 assiomi della comunicazione","","33 minuti","Ludovica Storer","wc","Wave coaching","1794360634609-6puproxsiod.png"],
+  ["Expert Coach Online","Il primo livello della Coaching School, in versione online.","3 ore","Ludovica Storer","wc","Wave coaching","1791677934467-2chzczoz18t.png"],
+  ["Apprendista Coach Online","Il secondo livello della Coaching School, in versione online.","","Ludovica Storer","wc","Wave coaching","1791568397237-u4hgy06v11b.png"],
 ];
-document.getElementById("odGrid").innerHTML = OD.map(([t,d,dur,who,k])=>{ const c=CAT[k]; return `<article class="od" data-k="${k}" style="--c:${c.c};--t:${c.t}">
-  <div class="od-cover">
-    <svg class="od-big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${c.icon}</svg>
-    <span class="od-cat"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${c.icon}</svg>${c.name}</span>
-    <h3>${t}</h3>
-    <span class="od-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></span>
-    <span class="od-dur">Video corso${dur?` · ${dur}`:""}</span>
-  </div>
-  <div class="od-body">${d?`<p>${d}</p>`:""}${teacher(who)}<a class="od-link" href="${VM}/impara-partecipa" target="_blank" rel="noopener">Guarda il corso</a></div>
-</article>`; }).join("");
+document.getElementById("odGrid").innerHTML = OD.map(([t,d,dur,who,k,cat,img])=>`<article class="card" data-k="${k}">
+  <div class="card-img"><img src="${CI+img}?width=640&quality=70" alt="" loading="lazy"></div>
+  <div class="card-body"><div class="chips"><span class="chip">${cat}</span><span class="chip">On-demand</span></div>
+  <h3>${t}</h3>${d?`<p>${d}</p>`:""}
+  <div class="meta"><span>Con <b>${who}</b></span>${dur?`<span>${dur}</span>`:""}</div>
+  <div class="card-foot"><a class="btn btn-light" href="${VM}/impara-partecipa" target="_blank" rel="noopener">Vai al corso</a></div></div></article>`).join("");
 
 const PASTC = [
   ["10 dic 2026","Fuori dalla gabbia","Simone Sistici · Bologna"],
