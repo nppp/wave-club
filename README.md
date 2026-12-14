@@ -1,10 +1,13 @@
-# Wave Club – prototipo
+# Value Makers – sito snello + Wave Club (prototipo)
 
-Mock-up cliccabile della pagina personale del Wave Club di Value Makers. È una bozza per valutare la direzione: i dati sono finti e non c'è nessun backend.
+Bozza navigabile del nuovo sito Value Makers e della pagina personale Wave Club. Dati presi da valuemakers.it, nessun backend.
 
-Si apre direttamente da `index.html`. La barra in alto ("Prototipo") simula tre momenti dell'utente e le pagine di benvenuto per punto d'ingresso.
+- `index.html` – home: chi siamo, call to action "Unisciti alla community" (Wave Analisi), carosello, prossimi eventi, partner.
+- `allenamenti-sprint.html` – Sprint e AllenaMenti: formati, prossimi appuntamenti, le 10 competenze, calendario.
+- `corsi-formazione.html` – corsi dal vivo, on-demand, Coaching School (4 livelli), percorso ValueMaker, archivio.
+- `contatti.html` – recapiti, mappa, modulo.
+- `club.html` – Wave Club (si apre da "Accedi" o dopo la registrazione, con la pagina di benvenuto giusta).
+- `css/site.css`, `js/site.js` – stile e parti comuni del sito (menu, footer, registrazione).
+- `img/` – mappa del percorso a colori e grigia.
 
-- Radar: le 10 aree della Wave Analisi, scala 0–100, punteggi di esempio.
-- Percorso: un'onda di 10 esagoni sulle competenze della matrice Wave (1 in alto a sinistra, 2 sotto, 3 Deep Mind in fondo, poi su e giù fino al 10). Un blocco si apre ogni lunedì.
-- Giochi: gli esercizi AllenaMenti di valuemakers.it (titolo, immagine, durata, età). "Inizia il gioco" apre la pagina dell'esercizio sul sito.
-- Book: copertina, indice e una doppia pagina per blocco (frase a sinistra, spiegazione a destra), sfogliabile con le frecce.
+Le immagini di eventi e corsi sono collegate da valuemakers.it e dal suo archivio: se cambiano lì, qui spariscono.

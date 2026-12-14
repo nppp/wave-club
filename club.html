@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wave Club – Value Makers (prototipo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sea:#0E3A4A; --sea-2:#14506A; --tide:#1C7C7D; --tide-soft:#7FC1BB;
+  --foam:#EEF6F4; --mist:#D6E8E4; --sun:#F4B63F; --sun-deep:#D9951C;
+  --ink:#10252E; --muted:#4F6870; --white:#FFFFFF; --coral:#E46F5B;
+  --r-lg:22px; --r-md:14px; --r-sm:8px;
+  --display:"Bricolage Grotesque", system-ui, sans-serif;
+  --body:"Figtree", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);font-size:16px;line-height:1.55;color:var(--ink);background:var(--foam)}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
+h2{font-size:1.65rem;font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.15rem;font-weight:600}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* ---------- Demo bar ---------- */
+.demo{background:#06222C;color:#CFE3E0;font-size:.85rem}
+.demo .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-top:8px;padding-bottom:8px}
+.demo strong{color:var(--sun);font-weight:600}
+.demo-seg{display:inline-flex;background:#0E3340;border-radius:999px;padding:3px}
+.demo-seg button{border:0;background:transparent;color:#CFE3E0;padding:5px 12px;border-radius:999px;font-size:.82rem}
+.demo-seg button[aria-pressed="true"]{background:var(--sun);color:var(--ink);font-weight:600}
+.demo-link{background:none;border:0;color:#CFE3E0;text-decoration:underline;text-underline-offset:3px;font-size:.82rem;padding:4px}
+
+/* ---------- Top nav ---------- */
+header.top{background:var(--sea);color:var(--white)}
+.nav{display:flex;align-items:center;gap:28px;height:68px}
+.logo{font-family:var(--display);font-weight:800;font-size:1.25rem;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo svg{flex:none}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-weight:500;font-size:.95rem}
+.nav ul a{text-decoration:none;opacity:.8}
+.nav ul a[aria-current]{opacity:1;box-shadow:inset 0 -2px 0 var(--sun);padding-bottom:4px}
+.nav-right{margin-left:auto;display:flex;gap:14px;align-items:center}
+.me-btn{display:flex;align-items:center;gap:10px;background:var(--sea-2);border:0;color:#fff;border-radius:999px;padding:4px 14px 4px 4px;font-weight:500}
+.me-btn .mini{width:32px;height:32px;border-radius:50%;background:var(--tide-soft);display:grid;place-items:center;font-weight:700;color:var(--sea)}
+
+/* ---------- Hero ---------- */
+.hero{background:var(--sea);color:var(--white);position:relative;padding:36px 0 120px}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.hello{font-size:clamp(2.3rem,4.6vw,3.6rem);font-weight:800;letter-spacing:-.025em}
+.hello-sub{font-size:1.1rem;color:#C6DDDA;margin-top:12px;max-width:34ch}
+.me-row{display:flex;gap:26px;align-items:center;margin-top:30px}
+.avatar{width:168px;height:168px;flex:none;position:relative}
+.avatar svg{width:100%;height:100%;display:block}
+.level-name{font-family:var(--display);font-size:1.5rem;font-weight:600}
+.level-meta{color:#C6DDDA;font-size:.95rem;margin-top:2px}
+.level-bar{height:8px;background:#0A2B37;border-radius:99px;margin-top:12px;width:220px;overflow:hidden}
+.level-bar i{display:block;height:100%;background:var(--sun);border-radius:99px;transition:width .8s ease}
+.level-hint{font-size:.85rem;color:#9EC3BF;margin-top:8px;max-width:30ch}
+
+.radar-box{background:var(--sea-2);border-radius:var(--r-lg);padding:22px 22px 18px;position:relative}
+.radar-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.radar-head h2{font-size:1.25rem;font-weight:600}
+.legend{display:flex;gap:14px;font-size:.85rem;color:#C6DDDA}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+#radar{width:100%;height:auto;display:block;margin:6px 0 4px}
+.radar-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.radar-note{font-size:.88rem;color:#C6DDDA}
+.empty-radar{text-align:center;padding:26px 10px 10px}
+.empty-radar svg{opacity:.55}
+.empty-radar h3{font-size:1.4rem;margin:14px 0 6px}
+.empty-radar p{color:#C6DDDA;max-width:36ch;margin:0 auto 18px}
+
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:11px 20px;font-weight:600;font-size:.95rem;text-decoration:none;transition:transform .15s ease, background .15s ease}
+.btn:active{transform:scale(.97)}
+.btn-sun{background:var(--sun);color:var(--ink)}
+.btn-sun:hover{background:#F7C561}
+.btn-ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.btn-sea{background:var(--sea);color:#fff}
+.btn-sea:hover{background:var(--sea-2)}
+
+.hero-wave{position:absolute;left:0;right:0;bottom:-1px;height:110px;display:block;width:100%}
+
+/* ---------- Main layout ---------- */
+main{margin-top:-40px;position:relative;z-index:2}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+.col{display:flex;flex-direction:column;gap:28px}
+section{scroll-margin-top:20px}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.sec-head p{color:var(--muted);font-size:.95rem}
+
+.week-chip{display:inline-flex;align-items:center;gap:8px;background:var(--foam);color:var(--sea);border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:600}
+/* ---------- Gioco della settimana (card illustrata) ---------- */
+.game{border-radius:var(--r-lg);overflow:hidden;position:relative;min-height:380px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);color:#fff;box-shadow:0 30px 60px -36px rgba(6,34,44,.8)}
+.game-text{padding:40px 0 40px 44px;display:flex;flex-direction:column;justify-content:center;gap:14px;position:relative;z-index:2}
+.game-chip{align-self:flex-start;background:rgba(255,255,255,.16);border-radius:999px;padding:6px 14px;font-size:.88rem;font-weight:600}
+.game h2{font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-.025em;line-height:1.02;max-width:12ch}
+.game .area-name{font-size:1.05rem;color:rgba(255,255,255,.82)}
+.game-foot{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.btn-play{background:var(--sun);color:var(--ink);font-size:1.15rem;padding:16px 30px;box-shadow:0 6px 0 #C98F12}
+.btn-play:hover{background:#F7C561}
+.btn-play:active{transform:translateY(4px);box-shadow:0 2px 0 #C98F12}
+.btn-play svg{width:18px;height:18px}
+.game-note{font-size:.92rem;color:rgba(255,255,255,.8)}
+.game-done{display:inline-flex;align-items:center;gap:8px;font-weight:700;background:rgba(255,255,255,.18);padding:10px 16px;border-radius:999px}
+.game-art{position:relative}
+.game-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.game-art::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--ph) 0%,transparent 35%)}
+.game-hook{font-size:1.1rem;font-style:italic;color:rgba(255,255,255,.9);max-width:34ch}
+.week-chip{display:inline-flex;align-items:center;gap:8px;background:var(--foam);color:var(--sea);border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:600}
+.done-badge{display:inline-flex;align-items:center;gap:8px;color:var(--tide);font-weight:600}
+
+/* ---------- Percorso: onda di esagoni ---------- */
+.journey{background:var(--white);border-radius:var(--r-lg);padding:28px 28px 22px}
+.journey .sec-head{margin-bottom:12px}
+.map-wrap{position:relative;border-radius:var(--r-md);overflow-x:auto;overflow-y:hidden;background:#fff;-webkit-overflow-scrolling:touch}
+#mapHost{min-width:720px}
+#map{display:block;width:100%;height:auto}
+.stop{cursor:pointer}
+.stop:focus{outline:none}
+.stop:focus-visible .medal{stroke:#fff;stroke-width:5}
+.stop.locked{cursor:not-allowed}
+@keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+.drift{animation:drift 6s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.2}50%{opacity:1}}
+.tw{animation:twinkle 1.8s ease-in-out infinite}
+.hex{cursor:pointer}
+.hex:focus{outline:none}
+.hex:focus-visible .hex-shape{stroke:var(--sun);stroke-width:5}
+.hex.locked{cursor:not-allowed}
+.journey-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px;color:var(--muted);font-size:.95rem}
+.journey-foot b{color:var(--ink)}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.16);opacity:0}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.bob{animation:bob 2.4s ease-in-out infinite}
+
+/* Course banner */
+.course[hidden]{display:none}
+.course{background:var(--sun);border-radius:var(--r-lg);padding:26px 28px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+.course .kicker{font-weight:600;font-size:.9rem;color:#5A3D00}
+.course h3{font-size:1.5rem;font-weight:800;margin:4px 0 6px;letter-spacing:-.01em}
+.course p{color:#3B2A05;max-width:60ch}
+.course-actions{display:flex;gap:8px;flex-wrap:wrap}
+.course .btn-ghost{color:var(--ink)}
+.course .btn-ghost:hover{background:rgba(0,0,0,.06)}
+
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:start}
+
+/* ---------- Book ---------- */
+.book-ov{position:fixed;inset:0;z-index:40;background:radial-gradient(ellipse at center,#14506A 0%,#06222C 75%);display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+.book-ov.open{display:flex}
+.book-close{position:absolute;top:18px;right:18px;border:0;background:rgba(255,255,255,.12);color:#fff;width:42px;height:42px;border-radius:50%;font-size:1.4rem}
+.book-stage{display:flex;align-items:center;gap:18px;width:100%;max-width:1060px;justify-content:center}
+.book-arrow{border:0;background:rgba(255,255,255,.12);color:#fff;width:52px;height:52px;border-radius:50%;font-size:1.5rem;flex:none}
+.book-arrow:disabled{opacity:.25;cursor:default}
+.book-arrow:not(:disabled):hover{background:var(--sun);color:var(--ink)}
+.spread{display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:920px;aspect-ratio:1.45/1;max-height:76vh;background:#FBF8F1;border-radius:6px 12px 12px 6px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7), inset 0 0 0 1px rgba(0,0,0,.04);position:relative;perspective:1600px}
+.spread::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:44px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(16,37,46,.10) 45%,rgba(16,37,46,.16) 50%,rgba(16,37,46,.10) 55%,transparent);pointer-events:none}
+.page{padding:44px 46px;font-family:"Literata",Georgia,serif;color:#25363C;overflow:auto;position:relative}
+.page .folio{position:absolute;bottom:18px;font-family:var(--body);font-size:.8rem;color:#8AA0A4}
+.page.l .folio{left:46px}.page.r .folio{right:46px}
+.spread.flip-next .page.r, .spread.flip-prev .page.l{animation:turn .45s ease}
+@keyframes turn{from{opacity:.2;transform:rotateY(-14deg)}to{opacity:1;transform:none}}
+.cover{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;border-radius:6px 12px 12px 6px;overflow:hidden}
+.spread.closed{background:transparent;box-shadow:none}
+.spread.closed::after{display:none}
+.cover-back{background:transparent}
+.cover-front{background:var(--sea);color:#fff;padding:54px 48px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;border-left:6px solid #082530;border-radius:4px 12px 12px 4px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.cover-front h2{font-family:"Literata",Georgia,serif;font-weight:600;font-size:2.3rem;line-height:1.15;margin-top:18px}
+.cover-front p{color:#C6DDDA;font-family:var(--body);margin-top:10px}
+.cover-front .owner{font-family:var(--body);font-size:.95rem;color:#C6DDDA;margin-bottom:84px;position:relative;z-index:1}
+.cover-front svg.cw{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto}
+.idx-title{font-size:1.9rem;font-weight:600;margin:0 0 10px;font-family:"Literata",Georgia,serif}
+.idx-intro{font-size:1rem;line-height:1.7;color:#4A5D63}
+.toc{list-style:none;margin:0;padding:0;font-family:var(--body)}
+.toc li{border-bottom:1px dotted #CBD8D6}
+.toc button{width:100%;display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:baseline;background:none;border:0;padding:9px 2px;text-align:left;font-size:.98rem;color:#25363C}
+.toc button:hover:not(:disabled) .tt{color:var(--tide);text-decoration:underline;text-underline-offset:3px}
+.toc button:disabled{color:#A9B8BA;cursor:default}
+.toc .no{font-family:var(--display);font-weight:600;color:var(--tide)}
+.toc button:disabled .no{color:#B9C7C8}
+.toc small{font-size:.8rem;color:#8AA0A4}
+.ch-left{display:flex;flex-direction:column;justify-content:center;height:100%;padding-bottom:30px}
+.ch-pic{width:150px;height:auto;aspect-ratio:auto;border-radius:12px;margin-bottom:18px;background:#fff;box-shadow:0 0 0 1px #E6E0D2}
+.ch-num{font-family:var(--body);font-weight:600;color:var(--tide);font-size:.95rem}
+.ch-area{font-size:2.3rem;font-weight:600;line-height:1.1;margin:10px 0 26px;color:var(--sea)}
+.ch-quote{font-style:italic;font-size:1.3rem;line-height:1.5;color:#3A4D53;border-left:3px solid var(--sun);padding-left:18px}
+.ch-right h3{font-family:"Literata",Georgia,serif;font-size:1.25rem;font-weight:600;margin:0 0 14px}
+.ch-right p{font-size:1rem;line-height:1.75;margin:0 0 14px}
+.ch-ex{font-family:var(--body);background:#F0EBDD;border-radius:10px;padding:14px 16px;font-size:.92rem;margin-top:8px}
+.ch-ex b{display:block;margin-bottom:4px}
+.ch-locked{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#9AAEB0;gap:10px;font-family:var(--body)}
+.book-bar{display:flex;gap:12px;margin-top:20px;align-items:center;color:#C6DDDA;font-size:.9rem}
+.book-bar .btn{color:#fff}
+.book-bar .mob-nav{display:none}
+
+/* Game player */
+.player-prog{display:flex;gap:6px;margin:4px 0 22px}
+.player-prog i{flex:1;height:6px;border-radius:99px;background:var(--mist)}
+.player-prog i.on{background:var(--sun)}
+.player-step{font-family:var(--display);font-size:1.6rem;font-weight:600;line-height:1.25;min-height:4.2em}
+.player-art{height:170px;border-radius:var(--r-md);overflow:hidden;margin:14px 0 18px;position:relative}
+.player-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.player-foot{display:flex;justify-content:space-between;gap:12px;margin-top:22px;align-items:center}
+.win{text-align:center;padding:10px 0}
+.win h2{font-size:2rem;margin:12px 0 8px}
+
+/* Events */
+.events{background:var(--white);border-radius:var(--r-lg);padding:24px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{border:0;background:var(--foam);color:var(--sea);border-radius:999px;padding:6px 14px;font-size:.88rem;font-weight:600}
+.tabs button[aria-selected="true"]{background:var(--sea);color:#fff}
+.ev{display:grid;grid-template-columns:56px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--mist);align-items:center}
+.ev:first-of-type{border-top:0}
+.date{background:var(--foam);border-radius:var(--r-sm);text-align:center;padding:6px 0;line-height:1.05}
+.date b{display:block;font-family:var(--display);font-size:1.35rem;font-weight:800;color:var(--sea)}
+.date small{font-size:.75rem;color:var(--muted);font-weight:600}
+.ev h4{margin:0;font-size:1rem;font-weight:600}
+.ev p{font-size:.88rem;color:var(--muted)}
+.ev .tag{display:inline-block;font-size:.75rem;font-weight:600;color:var(--tide);margin-right:6px}
+.all-link{display:inline-block;margin-top:10px;font-weight:600;color:var(--tide);text-underline-offset:3px}
+
+/* Referral */
+.refer{background:var(--sea);color:#fff;border-radius:var(--r-lg);padding:24px}
+.refer p.lead{color:#C6DDDA;margin:6px 0 14px}
+.copy-row{display:flex;background:#0A2B37;border-radius:999px;padding:4px;gap:6px}
+.copy-row input{flex:1;min-width:0;background:transparent;border:0;color:#E7F2F0;padding:0 12px;font:inherit;font-size:.88rem}
+.path{list-style:none;margin:20px 0 0;padding:0;position:relative}
+.path::before{content:"";position:absolute;left:15px;top:8px;bottom:8px;width:2px;background:#2A6178}
+.path li{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;padding:7px 0;position:relative}
+.path .dot{width:32px;height:32px;border-radius:50%;background:#0A2B37;border:2px solid #2A6178;display:grid;place-items:center;font-size:.85rem;font-weight:700;color:#9EC3BF;z-index:1}
+.path li.got .dot{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.path b{display:block;font-weight:600}
+.path span{font-size:.86rem;color:#9EC3BF}
+
+/* Join */
+.join{background:var(--mist);border-radius:var(--r-lg);padding:24px}
+.join p{color:var(--muted);margin:6px 0 14px}
+.join form{display:grid;gap:10px}
+.join label{font-size:.85rem;font-weight:600;display:grid;gap:4px}
+.join input,.join select,.join textarea{font:inherit;font-size:.95rem;border:1.5px solid #B8D3CE;border-radius:var(--r-sm);padding:9px 11px;background:#fff;color:var(--ink)}
+.join textarea{resize:vertical;min-height:70px}
+
+/* Footer */
+footer{margin-top:60px;background:var(--sea);color:#C6DDDA;padding:34px 0;font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer nav{display:flex;gap:22px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+
+/* ---------- Drawer / dialogs ---------- */
+dialog{border:0;padding:0;border-radius:var(--r-lg);max-width:min(620px,94vw);width:100%;color:var(--ink);box-shadow:0 40px 80px -30px rgba(6,34,44,.6)}
+dialog::backdrop{background:rgba(6,34,44,.55)}
+.dlg{padding:28px}
+.dlg-close{position:absolute;top:14px;right:14px;border:0;background:var(--foam);width:36px;height:36px;border-radius:50%;font-size:1.2rem;line-height:1;color:var(--sea)}
+.dlg h2{margin-bottom:8px}
+.dlg .lead{color:var(--muted);margin-bottom:18px}
+.steps{margin:0 0 18px;padding-left:22px}
+.steps li{margin:6px 0}
+.reading{background:var(--foam);border-radius:var(--r-md);padding:18px 20px;margin-bottom:20px;font-size:.98rem}
+.reading h3{margin-bottom:6px}
+dialog.drawer{margin:0 0 0 auto;height:100vh;max-height:100vh;border-radius:var(--r-lg) 0 0 var(--r-lg);max-width:400px}
+.prof-head{display:flex;gap:14px;align-items:center;margin-bottom:20px}
+.prof-head .mini{width:54px;height:54px;border-radius:50%;background:var(--tide-soft);display:grid;place-items:center;font-weight:800;font-size:1.3rem;color:var(--sea)}
+.prof-list{list-style:none;margin:0;padding:0}
+.prof-list li{border-top:1px solid var(--mist)}
+.prof-list button{width:100%;text-align:left;background:none;border:0;padding:14px 2px;display:flex;justify-content:space-between;font-size:1rem;color:var(--ink)}
+.prof-list small{color:var(--muted)}
+.prof-list .danger{color:var(--coral)}
+
+/* Welcome */
+.welcome{background:var(--sea);color:#fff;text-align:left}
+.welcome .dlg{padding:36px}
+.welcome h2{font-size:2rem}
+.welcome .lead{color:#C6DDDA;font-size:1.05rem}
+.welcome .dlg-close{background:var(--sea-2);color:#fff}
+
+/* Chatbot */
+.chat-fab{position:fixed;right:22px;bottom:22px;z-index:20;width:58px;height:58px;border-radius:50%;border:0;background:var(--sun);box-shadow:0 14px 30px -10px rgba(6,34,44,.6);display:grid;place-items:center}
+.chat{position:fixed;right:22px;bottom:92px;z-index:20;width:min(360px,calc(100vw - 32px));background:#fff;border-radius:var(--r-lg);box-shadow:0 30px 60px -20px rgba(6,34,44,.55);display:none;flex-direction:column;overflow:hidden}
+.chat.open{display:flex}
+.chat-head{background:var(--sea);color:#fff;padding:14px 18px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.chat-head button{background:none;border:0;color:#fff;font-size:1.2rem}
+.chat-body{padding:14px;display:flex;flex-direction:column;gap:8px;max-height:300px;overflow-y:auto;font-size:.92rem}
+.msg{max-width:85%;padding:9px 12px;border-radius:14px}
+.msg.bot{background:var(--foam);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.me{background:var(--sea);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 14px}
+.chips button{border:1.5px solid var(--mist);background:#fff;border-radius:999px;padding:6px 11px;font-size:.82rem;color:var(--sea);font-weight:500}
+.chips button:hover{border-color:var(--tide)}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:500;z-index:50;transition:all .3s ease;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:960px){
+  .game-art::before{background:linear-gradient(0deg,var(--ph) 0%,transparent 40%)}
+  .hero-grid,.layout,.trio{grid-template-columns:minmax(0,1fr)}
+  .nav ul{display:none}
+  .course{grid-template-columns:1fr}
+  .game{grid-template-columns:1fr;min-height:0}
+  .game-art{height:250px;order:-1}
+  .game-text{padding:6px 24px 28px}
+}
+@media (max-width:760px){
+  .book-ov{padding:12px;justify-content:flex-start;overflow:auto}
+  .book-stage{gap:0}
+  .book-arrow{display:none}
+  .spread{grid-template-columns:1fr;aspect-ratio:auto;max-height:none;margin-top:52px}
+  .spread::after{display:none}
+  .page{padding:28px 24px 44px}
+  .page.l{border-bottom:1px solid #E6E0D2}
+  .page.l .folio{display:none}
+  .cover{grid-template-columns:1fr}.cover-back{display:none}
+  .cover-front{min-height:70vh}
+  .ch-area{font-size:1.8rem;margin-bottom:16px}
+  .ch-left{padding-bottom:0}
+  .book-bar{flex-wrap:wrap;justify-content:center}
+  .book-bar .mob-nav{display:inline-flex}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  .me-row{gap:16px}
+  .avatar{width:120px;height:120px}
+  .level-bar{width:160px}
+  .journey,.course,.events,.refer,.join{padding:20px}
+  .me-btn .nm{display:none}
+  .hero{padding-bottom:100px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- Barra di controllo della demo: non fa parte del prodotto -->
+<div class="demo" role="region" aria-label="Controlli della demo">
+  <div class="wrap">
+    <span><strong>Prototipo</strong> · simula l'utente:</span>
+    <div class="demo-seg" role="group" aria-label="Stato utente">
+      <button data-state="0">Primo accesso</button>
+      <button data-state="1">Dopo la Wave Analisi</button>
+      <button data-state="2">Dopo 8 settimane</button>
+      <button data-state="3">Percorso completato</button>
+    </div>
+    <span>Pagina di benvenuto:</span>
+    <button class="demo-link" data-welcome="sprint">da uno Sprint</button>
+    <button class="demo-link" data-welcome="social">da social o amico</button>
+    <button class="demo-link" data-welcome="wave">dalla Wave Analisi</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap nav">
+    <a class="logo" href="index.html" title="Torna al sito Value Makers">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#F4B63F"/><path d="M3 17c3-4 6-4 9 0s6 4 9 0 4-3 6-1" stroke="#0E3A4A" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
+      Value Makers
+    </a>
+    <ul>
+      <li><a href="#" aria-current="page">Wave Club</a></li>
+      <li><a href="#eventi">Eventi</a></li>
+      <li><a href="corsi-formazione.html">Formazione</a></li>
+      <li><a href="#" data-toast="Qui trovi i corsi on-demand che hai acquistato">I miei corsi</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="me-btn" id="openProfile" aria-haspopup="dialog"><span class="mini">G</span><span class="nm">Giulia</span></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" aria-label="Il tuo profilo">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 class="hello" id="hello">Ciao Giulia</h1>
+      <p class="hello-sub" id="helloSub"></p>
+      <div class="me-row">
+        <div class="avatar" id="avatar" role="img" aria-label=""></div>
+        <div>
+          <div class="level-name" id="levelName"></div>
+          <div class="level-meta" id="levelMeta"></div>
+          <div class="level-bar" aria-hidden="true"><i id="levelFill"></i></div>
+          <p class="level-hint" id="levelHint"></p>
+        </div>
+      </div>
+    </div>
+    <div class="radar-box" id="radarBox"></div>
+  </div>
+  <svg class="hero-wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 60 C 240 10, 480 110, 720 60 S 1200 10, 1440 55 L1440 110 L0 110 Z" fill="#14506A" opacity=".5"/>
+    <path d="M0 80 C 260 40, 520 120, 760 78 S 1220 40, 1440 80 L1440 110 L0 110 Z" fill="#EEF6F4"/>
+  </svg>
+</section>
+
+<main class="wrap">
+  <div class="col">
+    <section class="game" id="game" aria-labelledby="gameTitle"></section>
+
+    <section class="journey" aria-labelledby="mapTitle">
+      <div class="sec-head">
+        <h2 id="mapTitle">La mappa dei tuoi superpoteri</h2>
+      </div>
+      <div class="map-wrap"><div id="mapHost"></div></div>
+      <div class="journey-foot">
+        <span id="journeyHint"></span>
+        <button class="btn btn-sea" id="openBook">Apri il tuo book</button>
+      </div>
+    </section>
+
+    <section class="course" id="course" hidden aria-labelledby="courseTitle">
+      <div>
+        <p class="kicker">Hai completato 7 giochi</p>
+        <h3 id="courseTitle">Impara a leggere le tue emozioni</h3>
+        <p>Il corso on-demand “Leggere le emozioni” riprende gli esercizi che hai già fatto e ti aiuta a riconoscere quello che senti nei momenti difficili, al lavoro e a casa.</p>
+      </div>
+      <div class="course-actions">
+        <a href="#" class="btn btn-sea" data-toast="Qui si apre la scheda del corso">Scopri il corso</a>
+        <a href="corsi-formazione.html#on-demand" class="btn btn-ghost">Esplora tutti i corsi</a>
+      </div>
+    </section>
+
+    <div class="trio">
+      <section class="events" id="eventi" aria-labelledby="evTitle">
+        <div class="sec-head"><h2 id="evTitle">Prossimi appuntamenti</h2></div>
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-tab="live">Sprint e AllenaMenti</button>
+          <button role="tab" aria-selected="false" data-tab="corsi">Corsi ed eventi live</button>
+        </div>
+        <div id="evList"></div>
+        <a class="all-link" href="https://www.valuemakers.it/calendario" target="_blank" rel="noopener">Vedi il calendario completo</a>
+      </section>
+
+      <section class="refer" aria-labelledby="refTitle">
+        <h2 id="refTitle">Invita i tuoi amici</h2>
+        <p class="lead">Chi si iscrive con il tuo link entra nel Wave Club. Tu sblocchi un premio a ogni traguardo.</p>
+        <div class="copy-row">
+          <input id="refLink" value="valuemakers.it/club?invito=giulia-r7k" readonly aria-label="Il tuo link personale">
+          <button class="btn btn-sun" id="copyRef">Copia link</button>
+        </div>
+        <ol class="path" id="refPath"></ol>
+      </section>
+
+      <section class="join" aria-labelledby="joinTitle">
+        <h2 id="joinTitle">Vuoi dare una mano alla community?</h2>
+        <p>Aiutaci a organizzare Sprint e Allenamenti nella tua città. Lascia i tuoi dati e ti ricontattiamo.</p>
+        <form id="joinForm">
+          <label>Città <input name="citta" value="Milano" required></label>
+          <label>Come vorresti aiutare
+            <select name="ruolo"><option>Organizzare un evento</option><option>Accogliere i partecipanti</option><option>Comunicazione e social</option><option>Non so ancora, parliamone</option></select>
+          </label>
+          <label>Due righe su di te <textarea name="note" placeholder="Facoltativo"></textarea></label>
+          <button class="btn btn-sea" type="submit">Invia candidatura</button>
+        </form>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- Book sfogliabile -->
+<div class="book-ov" id="bookOv" role="dialog" aria-modal="true" aria-label="Il tuo book dell'intelligenza emotiva">
+  <button class="book-close" id="bookClose" aria-label="Chiudi il book">×</button>
+  <div class="book-stage">
+    <button class="book-arrow" id="bookPrev" aria-label="Pagina precedente">‹</button>
+    <div class="spread" id="spread"></div>
+    <button class="book-arrow" id="bookNext" aria-label="Pagina successiva">›</button>
+  </div>
+  <div class="book-bar">
+    <button class="btn btn-ghost mob-nav" id="bookPrevM">‹ Indietro</button>
+    <button class="btn btn-ghost" id="bookHome">Torna all'inizio</button>
+    <span id="bookPos"></span>
+    <button class="btn btn-ghost mob-nav" id="bookNextM">Avanti ›</button>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Value Makers · Wave Club</span>
+    <nav aria-label="Link del sito">
+      <a href="#" data-toast="Qui si apre il blog">Blog</a>
+      <a href="index.html">Sito Value Makers</a>
+      <a href="contatti.html">Contatti</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- Chatbot -->
+<button class="chat-fab" id="chatFab" aria-label="Apri l'assistente" aria-expanded="false">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0E3A4A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>
+</button>
+<div class="chat" id="chat" role="dialog" aria-label="Assistente Value Makers">
+  <div class="chat-head">Assistente Value Makers <button id="chatClose" aria-label="Chiudi">×</button></div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chips" id="chatChips"></div>
+</div>
+
+<!-- Dialogs -->
+<dialog id="dlgTraining"><div class="dlg" id="dlgTrainingBody"></div></dialog>
+<dialog id="dlgAnalysis"><div class="dlg" id="dlgAnalysisBody"></div></dialog>
+<dialog id="dlgWelcome" class="welcome"><div class="dlg" id="dlgWelcomeBody"></div></dialog>
+<dialog id="dlgProfile" class="drawer"><div class="dlg">
+  <button class="dlg-close" data-close aria-label="Chiudi">×</button>
+  <div class="prof-head"><span class="mini">G</span><div><h2 style="font-size:1.3rem;margin:0">Giulia Rossi</h2><small style="color:var(--muted)">giulia.rossi@email.it</small></div></div>
+  <ul class="prof-list">
+    <li><button data-toast="Qui modifichi nome, email e città">I miei dati <small>Modifica</small></button></li>
+    <li><button data-toast="Qui vedi i corsi on-demand acquistati e li segui">I miei corsi <small id="profCourses">0 corsi</small></button></li>
+    <li><button data-toast="Qui trovi lo storico degli acquisti e le ricevute">Acquisti <small>Storico</small></button></li>
+    <li><button data-toast="Qui vedi i crediti guadagnati con gli inviti">Crediti referral <small id="profCredits">0 amici iscritti</small></button></li>
+    <li><button data-toast="Qui gestisci i consensi e le email settimanali">Privacy e comunicazioni <small>Email attive</small></button></li>
+    <li><button onclick="location.href='index.html'">Esci <small>Torna al sito</small></button></li>
+    <li><button class="danger" data-toast="Qui si avvia la cancellazione dell'account, con conferma">Elimina account</button></li>
+  </ul>
+</div></dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   DATI FINTI DEL PROTOTIPO
+   Le 10 aree sono quelle della Wave Analisi, nello stesso ordine (in senso orario dall'alto).
+   Punteggi su scala 0-100.
+   ========================================================= */
+const COMP = ["Pensiero strategico","Motivazione intrinseca","Identità","Consapevolezza emotiva","Pattern","Riconoscere emozioni","Empatia","Propositi nobili","Equilibrio","Apertura mentale"];
+
+const SELF_0   = [70,62,72,55,45,40,60,68,58,66];
+const OTHERS_0 = [74,66,64,60,52,58,72,64,66,70];
+const SELF_8   = [74,70,76,68,60,65,70,72,66,72];
+
+const LEVELS = [0,20,60,120,200]; // soglie di punti per i livelli 1-5
+// Punti: allenamento = 10, evento frequentato = 20, Wave Analisi = 20, amico valutatore = 10
+
+/* I 10 blocchi della matrice Wave, nell'ordine del corso.
+   c = nome dell'area nel radar della Wave Analisi; n = nome nella matrice; col = fase (W, A, V, E) o D = Deep Mind */
+const PHASES = {W:{name:"Will",color:"#1F3F7A"}, A:{name:"Action",color:"#2E6B2E"}, V:{name:"Verification",color:"#8A4A1C"}, E:{name:"Empowerment",color:"#9A831C"}, D:{name:"Deep Mind",color:"#8B1A1A"}};
+/* Ordine dei blocchi (l'onda): 1 in alto a sinistra, 2 sotto, 3 in fondo (Deep Mind tra Will e Action),
+   4-5 risalgono in Action, 6-7 scendono in Verification, 8 in fondo (Deep Mind tra Verification ed Empowerment),
+   9-10 risalgono in Empowerment. lvl: 0 = Pensiero (in alto), 1 = Emozione, 2 = Deep Mind (in fondo).
+   I giochi sono gli esercizi AllenaMenti di valuemakers.it (titolo, durata, età, frase d'apertura e immagine dal sito). */
+const VM = "https://www.valuemakers.it";
+const WEEKS = [
+  {c:"Pensiero strategico", n:"Pensare in modo strategico positivo", en:"How", col:"W", row:"Pensiero", lvl:0, x:0,
+   ex:"L'Isola del Futuro", hook:"Dentro di te c'è una macchina del tempo.", min:15, age:"dai 6 anni in su",
+   slug:"isola-del-futuro", img:VM+"/assets/competenza-pensiero-critico-new-BRbQeK9b.jpg",
+   q:"Sapere dove vuoi arrivare aiuta a gestire quello che senti oggi.",
+   exp:["Pensare in modo strategico positivo vuol dire usare quello che senti come informazione per decidere dove andare, invece di lasciarti guidare solo dall'urgenza del momento.","È il primo blocco dell'onda perché dà la direzione: il come arrivare a un obiettivo, con uno sguardo orientato alle possibilità.","Immaginare il futuro con concretezza rende più facile scegliere il primo passo."]},
+  {c:"Motivazione intrinseca", n:"Attivare la motivazione intrinseca", en:"Why", col:"W", row:"Emozione", lvl:1, x:1,
+   ex:"Il Vulcano del Fuoco Interiore", hook:"Dentro ciascuno di noi c'è un vulcano.", min:20, age:"dai 7 anni in su",
+   slug:"vulcano-fuoco-interiore", img:VM+"/assets/competenza-motivazione-DEgpY2ZL.jpg",
+   q:"Quando la fatica arriva, ti muove il perché, non il traguardo.",
+   exp:["La motivazione intrinseca nasce da dentro: fai qualcosa perché per te ha senso, non per un premio o per evitare una punizione.","È la motivazione che dura di più, perché non dipende da quello che succede fuori.","Scavare nel perché di un obiettivo aiuta a ritrovarla nei giorni in cui manca."]},
+  {c:"Identità", n:"Avere chiarezza di ruolo", en:"Identity", col:"D", row:"Deep Mind", lvl:2, x:2,
+   ex:"La Casa dell'Autenticità", hook:"Ognuno di noi vive in una casa invisibile.", min:20, age:"dai 7 anni in su",
+   slug:"casa-dell-autenticita", img:VM+"/assets/competenza-autoconsapevolezza-BSKSNF6b.jpg",
+   q:"Sapere chi sei rende più facile scegliere.",
+   exp:["Avere chiarezza di ruolo vuol dire riconoscere chi sei davvero, oltre ai ruoli che ricopri nella vita: i tuoi valori, i tuoi confini, quello che ti spetta e quello che no.","Un'identità chiara dà stabilità. Le pressioni esterne pesano meno quando sai cosa vuoi difendere.","È il primo dei due blocchi Deep Mind: il livello più intimo, che sostiene tutte le altre competenze."]},
+  {c:"Consapevolezza emotiva", n:"Usare consapevolezza emotiva", en:"Awareness", col:"A", row:"Emozione", lvl:1, x:3,
+   ex:"Il Faro della Comprensione", hook:"In mezzo al mare c'è un faro.", min:20, age:"dai 7 anni in su",
+   slug:"faro-della-comprensione", img:VM+"/assets/competenza-autocontrollo-fbeXkaLJ.jpg",
+   q:"Non puoi cambiare quello che senti finché non ti accorgi di sentirlo.",
+   exp:["La consapevolezza emotiva è la capacità di accorgerti di quello che provi mentre lo provi, e di gestirlo in modo utile ed equilibrato.","Molte emozioni passano sotto la soglia dell'attenzione: le agiamo prima di notarle. Chi sa riconoscere il proprio stato può scegliere come rispondere.","Allenarla richiede pochi minuti, ma spesso: brevi pause in cui ti chiedi come stai, e ascolti la risposta."]},
+  {c:"Pattern", n:"Scegliere i pattern", en:"Options", col:"A", row:"Pensiero", lvl:0, x:4,
+   ex:"Il Sentiero delle Possibilità", hook:"Immagina di camminare su un sentiero nel bosco.", min:20, age:"dai 7 anni in su",
+   slug:"sentiero-delle-possibilita", img:VM+"/assets/competenza-resilienza-JvWbbCYt.jpg",
+   q:"Quello che si ripete, prima o poi, si può scegliere.",
+   exp:["Scegliere i pattern vuol dire riuscire a scegliere i comportamenti migliori sulla base delle emozioni che proviamo, invece di ripetere sempre la stessa reazione.","I pattern si formano presto e lavorano in silenzio. Riconoscerli apre delle opzioni.","Il primo passo non è cambiarli, ma osservarli con curiosità e senza giudizio."]},
+  {c:"Riconoscere emozioni", n:"Comprendere le emozioni", en:"Impact", col:"V", row:"Pensiero", lvl:0, x:6,
+   ex:"La Torre dell'Interpretazione", hook:"In cima a una collina c'è una torre altissima.", min:20, age:"dai 8 anni in su",
+   slug:"torre-dell-interpretazione", img:VM+"/assets/competenza-empatia-CjU1Kr_d.jpg",
+   q:"Ogni gesto lascia un segno nelle emozioni di chi ci sta vicino.",
+   exp:["Comprendere le emozioni vuol dire capire l'effetto che i nostri comportamenti hanno sulle emozioni altrui, e viceversa.","Più il vocabolario emotivo è ricco, più è facile leggere cosa succede tra noi e gli altri.","È la competenza dell'impatto: guardare le conseguenze emotive di quello che facciamo."]},
+  {c:"Empatia", n:"Connettersi con empatia", en:"Empathy", col:"V", row:"Emozione", lvl:1, x:7,
+   ex:"La Città delle Relazioni", hook:"Immagina una città dove ogni persona cammina con uno zaino invisibile.", min:25, age:"dai 8 anni in su",
+   slug:"citta-delle-relazioni", img:VM+"/assets/competenza-sociale-new-Dnr8Puoc.jpg",
+   q:"Si ascolta per capire, non per rispondere.",
+   exp:["L'empatia è la capacità di sentire le emozioni degli altri senza giudizio e di parlarne apertamente.","Non vuol dire essere d'accordo, né farsi carico delle emozioni altrui. Vuol dire far sentire l'altro compreso.","Ascoltare senza preparare la risposta è il primo allenamento."]},
+  {c:"Propositi nobili", n:"Perseguire propositi nobili", en:"Personal Mission", col:"D", row:"Deep Mind", lvl:2, x:8,
+   ex:"La Valle della Solidarietà", hook:"In fondo a una valle verde e silenziosa c'è un villaggio.", min:25, age:"dai 8 anni in su",
+   slug:"valle-della-solidarieta", img:VM+"/assets/comunita-impatto-BDebQ3Jc.jpg",
+   q:"Uno scopo che va oltre noi dà senso alla fatica.",
+   exp:["Perseguire propositi nobili vuol dire scoprire il contributo che vogliamo lasciare e il significato delle nostre azioni.","È la missione personale: dà direzione e rende più stabili nelle difficoltà, perché la fatica ha un senso.","È il secondo blocco Deep Mind, e unisce Verification ed Empowerment."]},
+  {c:"Equilibrio", n:"Usare equilibrato distacco", en:"Balance", col:"E", row:"Emozione", lvl:1, x:9,
+   ex:"La Baia della Calma", hook:"Oltre le montagne e oltre la valle c'è una baia nascosta.", min:20, age:"dai 7 anni in su",
+   slug:"baia-della-calma", img:VM+"/assets/competenza-comunicazione-BJSBRF8C.jpg",
+   q:"A volte, per vedere meglio, bisogna allontanarsi di un passo.",
+   exp:["L'equilibrato distacco è la capacità di distinguere ciò che possiamo controllare da ciò che dobbiamo imparare ad accettare.","Non spegne le emozioni: le tiene a una distanza utile, così da non farsi portare via.","Più alleni il passo indietro, più diventa rapido."]},
+  {c:"Apertura mentale", n:"Utilizzare apertura mentale", en:"Flexibility", col:"E", row:"Pensiero", lvl:0, x:10,
+   ex:"La Vetta del Coraggio", hook:"In cima alla montagna più alta c'è una vetta che si vede solo a tratti.", min:25, age:"dai 8 anni in su",
+   slug:"vetta-del-coraggio", img:VM+"/assets/competenza-leadership-CLAii03V.jpg",
+   q:"Capire un'idea diversa non vuol dire cambiare idea.",
+   exp:["L'apertura mentale è la capacità di restare aperti al nuovo, cogliendo opportunità e possibilità di crescita.","Rende più flessibili: più prospettive hai, più soluzioni vedi.","È l'ultimo blocco dell'onda: si chiude risalendo, con lo sguardo aperto."]},
+];
+
+// Appuntamenti presi da valuemakers.it (calendario, pagina Sprint e pagina AllenaMenti), letti l'8 dicembre 2026
+const EVENTS_LIVE = [
+  {d:"20",m:"MAR",tag:"Sprint",t:"Sprint alla Cervia Marathon",p:"Cervia (RA) · Lungomare Grazia Deledda 184 · ore 9:00"},
+  {d:"29",m:"MAG",tag:"AllenaMenti",t:"AllenaMenti: Emotional Intelligence vs Artificial Intelligence",p:"Bologna · Giardini Margherita"},
+];
+const EVENTS_COURSES = [
+  {d:"10",m:"DIC",tag:"Evento live",t:"Fuori dalla gabbia",p:"Bologna · P.za XX Settembre · 15:00–18:00 · 25 € con aperitivo"},
+  {d:"22",m:"GEN",tag:"Corso",t:"Il sonno è un tuo super potere",p:"Bologna · 10:00–17:00"},
+];
+
+const REF = [
+  {n:1, prize:"Un allenamento extra sbloccato subito"},
+  {n:3, prize:"Ingresso gratuito a uno Sprint"},
+  {n:5, prize:"Sconto del 30% su un corso on-demand"},
+  {n:10,prize:"Una sessione di coaching individuale"},
+];
+
+/* Stati simulati */
+const STATES = [
+  {analysis:false, done:0, unlocked:1, events:0, friends:0, raters:0,
+   sub:"Benvenuta nel Wave Club. Qui ti alleni una volta a settimana e vedi crescere il tuo profilo emotivo.", daysNext:null},
+  {analysis:true,  done:1, unlocked:2, events:0, friends:0, raters:1,
+   sub:"Il tuo profilo emotivo è pronto. Ora prosegui il percorso con il blocco 2.", daysNext:4},
+  {analysis:true,  done:7, unlocked:8, events:2, friends:3, raters:3, compare:true,
+   sub:"Otto settimane di allenamento. Il tuo radar si è allargato: guarda dove sei cresciuta.", daysNext:3},
+  {analysis:true,  done:10, unlocked:10, events:3, friends:5, raters:4, compare:true, complete:true,
+   sub:"Hai completato tutti i 10 giochi. Hai allenato tutti i tuoi superpoteri.", daysNext:null},
+];
+
+let S = 1;
+let state = JSON.parse(JSON.stringify(STATES[S]));
+
+/* ========================================================= */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function points(st){ return st.done*10 + st.events*20 + (st.analysis?20:0) + st.raters*10; }
+function levelOf(p){ let i=0; LEVELS.forEach((m,k)=>{ if(p>=m) i=k; }); return i; }
+
+/* ---------- Avatar: un'onda che cresce con il livello ---------- */
+function renderAvatar(){
+  const p = points(state), li = levelOf(p);
+  const fill = 0.28 + li*0.14;                    // livello dell'acqua
+  const amp = 4 + li*2.2;                          // altezza dell'onda
+  const layers = 1 + Math.min(li,3);
+  const y = 100 - fill*100;
+  let waves = "";
+  const cols = ["#7FC1BB","#2E9A90","#1C7C7D","#F4B63F"];
+  for(let k=layers-1;k>=0;k--){
+    const yy = y + k*7, a = amp - k*1.2, dur = 6 + k*2;
+    const d = `M-100 ${yy} q25 ${-a} 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 V110 H-100Z`;
+    waves += `<path d="${d}" fill="${cols[k]}" opacity="${k===0?1:.75}">
+      ${reduce?"":`<animateTransform attributeName="transform" type="translate" from="0 0" to="100 0" dur="${dur}s" repeatCount="indefinite"/>`}
+    </path>`;
+  }
+  $("#avatar").innerHTML = `<svg viewBox="0 0 100 100">
+    <defs><clipPath id="cl"><circle cx="50" cy="50" r="46"/></clipPath></defs>
+    <circle cx="50" cy="50" r="49" fill="#0A2B37"/>
+    <g clip-path="url(#cl)">${waves}</g>
+    <circle cx="50" cy="50" r="46" fill="none" stroke="#F4B63F" stroke-width="${1.5+li*.6}"/>
+    <circle cx="50" cy="50" r="49" fill="none" stroke="#2A6178" stroke-width="1"/>
+  </svg>`;
+  $("#avatar").setAttribute("aria-label", `Avatar a forma d'onda, livello ${li+1}`);
+  const next = LEVELS[li+1];
+  $("#levelName").textContent = `Livello ${li+1}`;
+  $("#levelMeta").textContent = `${p} punti onda`;
+  $("#levelFill").style.width = next!==undefined ? ((p-LEVELS[li])/(next-LEVELS[li])*100)+"%" : "100%";
+  $("#levelHint").textContent = next!==undefined
+    ? `Ancora ${next-p} punti per il livello ${li+2}. Crescono con gli allenamenti, gli eventi e le valutazioni degli amici.`
+    : "Hai raggiunto il livello massimo.";
+}
+
+/* ---------- Radar ---------- */
+function radarSVG(series){
+  const W=470,H=340,cx=W/2,cy=H/2,R=118,n=COMP.length;
+  const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [cx+Math.cos(a)*R*v/100, cy+Math.sin(a)*R*v/100];};
+  let g="";
+  [20,40,60,80,100].forEach(r=>{ g+=`<polygon points="${COMP.map((_,i)=>pt(i,r).join(",")).join(" ")}" fill="none" stroke="#2A6178" stroke-width="1"/>`; });
+  COMP.forEach((c,i)=>{ const [x,y]=pt(i,100); g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#2A6178"/>`;
+    const [lx,ly]=pt(i,113); const anchor = Math.abs(lx-cx)<8?"middle":(lx>cx?"start":"end");
+    const words=c.split(" "); const lines = words.length>1 && c.length>12 ? [words[0], words.slice(1).join(" ")] : [c];
+    const y0 = ly + 4 - (lines.length-1)*6.5 + (Math.abs(lx-cx)<8 ? (ly<cy?-6:6) : 0);
+    g+=`<text x="${lx}" y="${y0}" text-anchor="${anchor}" font-size="11.5" fill="#C6DDDA" font-family="Figtree, system-ui, sans-serif">${lines.map((l,k)=>`<tspan x="${lx}" dy="${k?13:0}">${l}</tspan>`).join("")}</text>`; });
+  [50,100].forEach(r=>{ const [x,y]=pt(0,r); g+=`<text x="${x+4}" y="${y+12}" font-size="9.5" fill="#7FA9AD" font-family="Figtree, system-ui, sans-serif">${r}</text>`; });
+  series.forEach(s=>{
+    const pts = s.v.map((v,i)=>pt(i,v).join(",")).join(" ");
+    g+=`<polygon points="${pts}" fill="${s.c}" fill-opacity="${s.o}" stroke="${s.c}" stroke-width="2.2" stroke-linejoin="round" ${s.dash?'stroke-dasharray="5 4"':""}/>`;
+    s.v.forEach((v,i)=>{ const [x,y]=pt(i,v); g+=`<circle cx="${x}" cy="${y}" r="2.8" fill="${s.c}"/>`; });
+  });
+  return `<svg id="radar" viewBox="0 0 ${W} ${H}" role="img" aria-label="Radar delle 10 aree della Wave Analisi">${g}</svg>`;
+}
+
+function renderRadar(){
+  const box = $("#radarBox");
+  if(!state.analysis){
+    box.innerHTML = `<div class="empty-radar">
+      <svg width="150" height="130" viewBox="0 0 150 130" aria-hidden="true">
+        ${[20,38,56].map(r=>`<polygon points="${[...Array(10)].map((_,i)=>{const a=-Math.PI/2+i*Math.PI/5;return (75+Math.cos(a)*r)+","+(65+Math.sin(a)*r)}).join(" ")}" fill="none" stroke="#7FC1BB" stroke-dasharray="3 4"/>`).join("")}
+      </svg>
+      <h3>Qui comparirà il tuo profilo emotivo</h3>
+      <p>Fai la Wave Analisi: in 10 minuti scopri come ti vedi tu e come ti vedono gli altri, sulle 10 aree del metodo Wave. È gratis.</p>
+      <button class="btn btn-sun" id="startAnalysis">Fai la Wave Analisi</button>
+    </div>`;
+    $("#startAnalysis").onclick = openAnalysis;
+    return;
+  }
+  let series, legend, note;
+  if(state.compare){
+    series=[{v:SELF_0,c:"#7FC1BB",o:.08,dash:true},{v:SELF_8,c:"#F4B63F",o:.25}];
+    legend=`<span><i style="background:#7FC1BB"></i>8 settimane fa</span><span><i style="background:#F4B63F"></i>Oggi</span>`;
+    note=`Più cresciuta: <b>Riconoscere emozioni</b> (+25). Tra 4 settimane puoi rifare la Wave Analisi.`;
+  } else {
+    series=[{v:OTHERS_0,c:"#7FC1BB",o:.12,dash:true},{v:SELF_0,c:"#F4B63F",o:.25}];
+    legend=`<span><i style="background:#F4B63F"></i>Come ti vedi tu</span><span><i style="background:#7FC1BB"></i>Come ti vedono gli altri</span>`;
+    note=`Gli altri ti vedono più empatica di quanto pensi. Hai più margine su <b>Riconoscere emozioni</b>.`;
+  }
+  box.innerHTML = `<div class="radar-head"><h2>Il tuo profilo emotivo</h2><div class="legend">${legend}</div></div>
+    ${radarSVG(series)}
+    <div class="radar-actions">
+      <button class="btn btn-sun" id="askFriend">Chiedi a un amico di valutarti</button>
+      <span class="radar-note">${note}<br>${state.raters} ${state.raters===1?"amico ti ha":"amici ti hanno"} valutato.</span>
+    </div>`;
+  $("#askFriend").onclick = () => { copy("valuemakers.it/valutami/giulia-r7k"); toast("Link per la valutazione copiato: mandalo a un amico"); };
+}
+
+/* ---------- Illustrazione: ragazza che gioca con le carte delle emozioni ---------- */
+function scene(color){
+  return `<svg viewBox="0 0 600 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="glow" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF7E2"/><stop offset="1" stop-color="#FFE6A8"/></linearGradient>
+    </defs>
+    <rect width="600" height="380" fill="${color}"/>
+    <circle cx="330" cy="170" r="210" fill="url(#glow)"/>
+    <g fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2">
+      <polygon points="${hexPts(110,80,30)}"/><polygon points="${hexPts(520,70,22)}"/><polygon points="${hexPts(540,230,34)}"/><polygon points="${hexPts(150,250,20)}"/>
+    </g>
+    <!-- carte che volano -->
+    <g class="${reduce?'':'bob'}">
+      <g transform="rotate(-14 205 120)"><rect x="180" y="86" width="52" height="70" rx="8" fill="url(#card)"/><path d="M206 130c-9-7-14-11-14-17a7 7 0 0 1 14-2a7 7 0 0 1 14 2c0 6-5 10-14 17z" fill="#E46F5B"/></g>
+      <g transform="rotate(12 455 110)"><rect x="430" y="76" width="52" height="70" rx="8" fill="url(#card)"/><path d="M456 96l5 10 11 1.5-8 7.5 2 11-10-5.5-10 5.5 2-11-8-7.5 11-1.5z" fill="#F4B63F"/></g>
+      <g transform="rotate(-6 470 210)"><rect x="448" y="180" width="46" height="62" rx="8" fill="url(#card)"/><circle cx="471" cy="207" r="12" fill="none" stroke="${color}" stroke-width="3"/><circle cx="467" cy="204" r="1.8" fill="${color}"/><circle cx="475" cy="204" r="1.8" fill="${color}"/><path d="M465 211q6 5 12 0" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round"/></g>
+    </g>
+    <!-- onda -->
+    <path d="M0 318 q75 -30 150 0 t150 0 t150 0 t150 0 V380 H0Z" fill="#fff" opacity=".14"/>
+    <path d="M0 340 q75 -24 150 0 t150 0 t150 0 t150 0 V380 H0Z" fill="#fff" opacity=".2"/>
+    <!-- blocco esagonale su cui è seduta -->
+    <polygon points="${hexPts(330,312,92)}" fill="#0E3A4A" opacity=".55"/>
+    <polygon points="${hexPts(330,304,92)}" fill="#F4B63F"/>
+    <polygon points="${hexPts(330,304,70)}" fill="none" stroke="#0E3A4A" stroke-opacity=".35" stroke-width="3" stroke-dasharray="7 8"/>
+    <!-- gambe -->
+    <path d="M300 238 q-8 34 -34 46" stroke="#21455A" stroke-width="24" stroke-linecap="round" fill="none"/>
+    <path d="M352 238 q10 34 38 44" stroke="#21455A" stroke-width="24" stroke-linecap="round" fill="none"/>
+    <ellipse cx="258" cy="288" rx="18" ry="10" fill="#fff"/><ellipse cx="398" cy="286" rx="18" ry="10" fill="#fff"/>
+    <!-- busto (felpa) -->
+    <path d="M292 172 q34 -18 72 0 l8 72 q-44 14 -88 0z" fill="#fff"/>
+    <path d="M312 168 q16 14 32 0" fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round"/>
+    <!-- braccia -->
+    <path d="M298 182 q-24 26 4 46" stroke="#fff" stroke-width="18" stroke-linecap="round" fill="none"/>
+    <path d="M358 182 q24 26 -4 46" stroke="#fff" stroke-width="18" stroke-linecap="round" fill="none"/>
+    <!-- carta in mano -->
+    <g transform="rotate(-4 328 214)">
+      <rect x="300" y="186" width="56" height="74" rx="9" fill="url(#card)" stroke="#fff" stroke-width="3"/>
+      <polygon points="${hexPts(328,222,16)}" fill="${color}"/>
+      <path d="M321 222l5 5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <circle cx="303" cy="230" r="9" fill="#E8B48C"/><circle cx="353" cy="230" r="9" fill="#E8B48C"/>
+    <!-- testa -->
+    <rect x="320" y="146" width="16" height="16" rx="6" fill="#D9A27C"/>
+    <circle cx="328" cy="122" r="30" fill="#E8B48C"/>
+    <path d="M296 120 q2 -38 36 -36 q30 2 30 34 q-10 -16 -30 -18 q-20 2 -36 20z" fill="#2B2340"/>
+    <path d="M356 112 q16 26 2 58 q-4 -26 -6 -36z" fill="#2B2340"/>
+    <circle cx="318" cy="124" r="3.2" fill="#2B2340"/><circle cx="340" cy="124" r="3.2" fill="#2B2340"/>
+    <path d="M320 136 q9 8 18 0" fill="none" stroke="#2B2340" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="312" cy="133" r="4.5" fill="#E46F5B" opacity=".35"/><circle cx="346" cy="133" r="4.5" fill="#E46F5B" opacity=".35"/>
+    <!-- scintille -->
+    <g fill="#fff"><path d="M380 180l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M270 160l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" opacity=".8"/><path d="M392 236l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" opacity=".7"/></g>
+  </svg>`;
+}
+function daysToMonday(){ const t=new Date().getDay(); return ((8 - t) % 7) || 7; }
+function fmtDay(d){ return d.toLocaleDateString("it-IT",{weekday:"long", day:"numeric", month:"short"}); }
+function unlockDate(i){ // data di apertura di un blocco ancora chiuso
+  const d = new Date(); d.setHours(0,0,0,0);
+  d.setDate(d.getDate() + daysToMonday() + (i - state.unlocked)*7);
+  return d;
+}
+
+/* ---------- Gioco della settimana ---------- */
+function currentWeek(){ return Math.min(state.unlocked, WEEKS.length) - 1; }
+function hexPts(cx,cy,r){ return [...Array(6)].map((_,k)=>{const a=Math.PI/180*(60*k);return (cx+r*Math.cos(a)).toFixed(1)+","+(cy+r*Math.sin(a)).toFixed(1);}).join(" "); }
+
+function renderGame(){
+  const i = currentWeek(), w = WEEKS[i], done = state.done > i, ph = PHASES[w.col];
+  const next = i+1 < WEEKS.length ? `Il prossimo gioco si apre ${fmtDay(unlockDate(i+1))}` : "È l'ultimo blocco della tua onda";
+  const g = $("#game");
+  g.style.background = ph.color;
+  if(state.done >= WEEKS.length){
+    g.style.background = "#0E3A4A";
+    g.innerHTML = `<div class="game-text">
+        <span class="game-chip">Tutti i 10 giochi completati</span>
+        <h2 id="gameTitle">Sei arrivata in vetta</h2>
+        <p class="game-hook">Hai allenato tutti i tuoi superpoteri, dall'Isola del Futuro alla Vetta del Coraggio.</p>
+        <div class="game-foot"><a class="btn btn-play" href="corsi-formazione.html#coaching-school">Scopri la Coaching School</a><button class="btn btn-ghost" id="gameGo">Rileggi il tuo book</button></div>
+      </div>
+      <div class="game-art" style="--ph:#0E3A4A"><img src="${WEEKS[9].img}" alt="La Vetta del Coraggio"></div>`;
+    $("#gameGo").onclick = () => openBook(0);
+    return;
+  }
+  g.innerHTML = `
+    <div class="game-text">
+      <span class="game-chip">Il gioco della settimana · blocco ${i+1} di ${WEEKS.length}</span>
+      <h2 id="gameTitle">${w.ex}</h2>
+      <p class="game-hook">“${w.hook}”</p>
+      <p class="area-name">${w.n}</p>
+      <div class="game-foot">
+        ${done
+          ? `<span class="game-done">✓ Completato</span><button class="btn btn-ghost" id="gameGo">Rifai l'esercizio</button>`
+          : `<button class="btn btn-play" id="gameGo"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2 L16 9 L4 16Z" fill="currentColor"/></svg>Gioca ora</button>`}
+      </div>
+      <p class="game-note">${w.min} minuti · ${w.age} · +10 punti · ${next}</p>
+    </div>
+    <div class="game-art" style="--ph:${ph.color}"><img src="${w.img}" alt="Immagine del gioco ${w.ex}"></div>`;
+  $("#gameGo").onclick = () => playGame(i);
+}
+
+function playGame(i){
+  const w = WEEKS[i], body = $("#dlgTrainingBody"), url = `${VM}/allenamenti/esercizi/${w.slug}`;
+  const drawIntro = () => {
+    body.innerHTML = `<button class="dlg-close" data-close aria-label="Chiudi">×</button>
+      <span class="week-chip">Blocco ${i+1} · ${w.n}</span>
+      <div class="player-art"><img src="${w.img}" alt=""></div>
+      <h2>${w.ex}</h2>
+      <p class="lead" style="font-style:italic;margin:6px 0 10px">“${w.hook}”</p>
+      <p class="lead">${w.min} minuti · ${w.age} · da fare da sola o in famiglia. Il gioco ha una storia, tre fasi e un superpotere nascosto.</p>
+      <div class="player-foot">
+        <a class="btn btn-play" href="${url}" target="_blank" rel="noopener" id="pOpen"><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M4 2 L16 9 L4 16Z" fill="currentColor"/></svg>Inizia il gioco</a>
+        <button class="btn btn-ghost" id="pDone" style="color:var(--sea)">Ho finito il gioco</button>
+      </div>
+      <p style="font-size:.85rem;color:var(--muted);margin-top:12px">Nel prototipo il gioco si apre sul sito Value Makers, nella pagina dell'esercizio.</p>`;
+    $("#pDone").onclick = drawWin;
+    bindClose($("#dlgTraining"));
+  };
+  const drawWin = () => {
+    const first = state.done <= i;
+    if(first){ state.done = i+1; }
+    body.innerHTML = `<button class="dlg-close" data-close aria-label="Chiudi">×</button>
+      <div class="win">
+        <svg width="90" height="84" viewBox="0 0 120 110" aria-hidden="true"><polygon points="${hexPts(60,55,52)}" fill="${PHASES[w.col].color}"/><text x="60" y="70" text-anchor="middle" font-size="44" fill="#fff" font-family="system-ui">✓</text></svg>
+        <h2>${first?'Gioco completato!':'Ben fatto, di nuovo!'}</h2>
+        <p class="lead">${first?`+10 punti onda. Il blocco <b>${w.n}</b> è completo e nel book c'è una nuova pagina.`:'Ripetere l\'esercizio aiuta a fissare l\'abitudine.'}</p>
+        <button class="btn btn-sea" id="pBook">Leggi la pagina nel book</button>
+      </div>`;
+    $("#pBook").onclick = () => { $("#dlgTraining").close(); openBook(2+i); };
+    bindClose($("#dlgTraining"));
+    renderAll();
+  };
+  drawIntro();
+  $("#dlgTraining").showModal();
+}
+
+/* ---------- Percorso a esagoni nella matrice Wave ---------- */
+function wrap(text, max){
+  const out=[]; let line="";
+  text.split(" ").forEach(w=>{ if((line+" "+w).trim().length>max && line){ out.push(line); line=w; } else line=(line+" "+w).trim(); });
+  if(line) out.push(line); return out;
+}
+function hexPtsPointy(cx,cy,r){ return [...Array(6)].map((_,k)=>{const a=Math.PI/180*(60*k-30);return (cx+r*Math.cos(a)).toFixed(1)+","+(cy+r*Math.sin(a)).toFixed(1);}).join(" "); }
+
+/* ---------- Mappa illustrata (disegno di Value Makers) ----------
+   Sotto c'è la versione grigia, sopra quella a colori: ogni luogo si colora quando lo raggiungi.
+   Coordinate nel disegno originale (882 x 614). zone = area che si colora, m = medaglione del livello. */
+const MAP_W = 882, MAP_H = 614;
+const MAP_SPOTS = [
+  {zone:[170,180,115,85], m:[160,252]},   // 1 cannocchiale e mappa
+  {zone:[ 92,300, 78,78], m:[ 95,378]},   // 2 cuore di fuoco
+  {zone:[225,458, 92,80], m:[226,528]},   // 3 barca
+  {zone:[305,318,100,70], m:[330,366]},   // 4 manopola low / medium / high
+  {zone:[400,150, 88,70], m:[402,212]},   // 5 ruota delle emozioni
+  {zone:[572,155, 92,70], m:[562,212]},   // 6 cuore diviso
+  {zone:[565,305,125,80], m:[566,378]},   // 7 gruppo con la chiave
+  {zone:[520,465,130,90], m:[478,538]},   // 8 faro e bilancia
+  {zone:[770,428, 95,60], m:[770,470]},   // 9 kayak
+  {zone:[760,225,105,115], m:[724,318]},  // 10 paracadute e frecce
+];
+
+function renderMap(){
+  const host = $("#mapHost");
+  const n = WEEKS.length, cur = currentWeek(), done = state.done, unlocked = state.unlocked, complete = done >= n;
+  // si colorano i luoghi completati e quello in cui ti trovi adesso
+  const lit = MAP_SPOTS.map((_,i)=> complete || i < done || (i === cur && i < unlocked));
+  let mask = complete ? `<rect width="${MAP_W}" height="${MAP_H}" fill="#fff"/>`
+    : MAP_SPOTS.map((p,i)=> lit[i] ? `<ellipse cx="${p.zone[0]}" cy="${p.zone[1]}" rx="${p.zone[2]}" ry="${p.zone[3]}" fill="#fff"/>` : "").join("");
+  let g = `<defs>
+      <filter id="feather" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16"/></filter>
+      <mask id="litMask" maskUnits="userSpaceOnUse" x="0" y="0" width="${MAP_W}" height="${MAP_H}"><g filter="url(#feather)">${mask}</g></mask>
+      <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#0E3A4A" flood-opacity=".3"/></filter>
+    </defs>
+    <image href="img/mappa-grigia.png" width="${MAP_W}" height="${MAP_H}"/>
+    <image href="img/mappa-colori.png" width="${MAP_W}" height="${MAP_H}" mask="url(#litMask)"/>`;
+
+  MAP_SPOTS.forEach((p,i)=>{
+    const w = WEEKS[i], [x,y] = p.m, isDone = i < done, isOpen = i < unlocked, isCur = isOpen && !isDone && i === cur, locked = !isOpen;
+    g += `<g class="stop ${locked?'locked':''}" data-i="${i}" tabindex="0" role="button" aria-label="${w.ex}, ${w.n}: ${isDone?'completato, apri la pagina del book':isCur?'gioco di questa settimana':locked?'si scopre '+fmtDay(unlockDate(i)):'aperto'}">
+      <ellipse cx="${p.zone[0]}" cy="${p.zone[1]}" rx="${p.zone[2]*.8}" ry="${p.zone[3]*.8}" fill="transparent"/>`;
+    if(isCur && !reduce) g += `<circle class="pulse" cx="${x}" cy="${y}" r="22" fill="#F4B63F"/>`;
+    if(isDone){
+      g += `<circle class="medal" cx="${x}" cy="${y}" r="15" fill="#F4B63F" stroke="#fff" stroke-width="2.5" filter="url(#soft)"/>
+        <path d="M${x} ${y-8} l2.5 5.2 5.6 .8 -4.1 3.9 1 5.6 -5 -2.7 -5 2.7 1 -5.6 -4.1 -3.9 5.6 -.8z" fill="#fff"/>`;
+    } else if(isOpen){
+      g += `<circle class="medal" cx="${x}" cy="${y}" r="${isCur?18:15}" fill="#0E3A4A" stroke="#F4B63F" stroke-width="3" filter="url(#soft)"/>
+        <text x="${x}" y="${y+5.5}" text-anchor="middle" font-family="Bricolage Grotesque, system-ui" font-weight="800" font-size="16" fill="#fff">${i+1}</text>`;
+    } else {
+      g += `<circle class="medal" cx="${x}" cy="${y}" r="13" fill="#EEF2F2" stroke="#fff" stroke-width="2.5" filter="url(#soft)"/>
+        <rect x="${x-4.5}" y="${y-1.5}" width="9" height="7.5" rx="1.5" fill="#9AAEB0"/><path d="M${x-2.7} ${y-1.5} v-2.6 a2.7 2.7 0 0 1 5.4 0 v2.6" fill="none" stroke="#9AAEB0" stroke-width="1.6"/>`;
+    }
+    // etichetta: nome del gioco per i luoghi raggiunti, data per quelli da scoprire
+    const txt = locked ? (i===unlocked ? "si scopre "+fmtDay(unlockDate(i)).split(" ")[0] : "dal "+unlockDate(i).toLocaleDateString('it-IT',{day:'numeric',month:'short'})) : w.ex;
+    const tw = txt.length*5.9 + 16, ty = y + (isCur?24:20);
+    g += `<rect x="${x-tw/2}" y="${ty}" width="${tw}" height="18" rx="9" fill="${locked?'rgba(255,255,255,.85)':'#fff'}" filter="url(#soft)"/>
+      <text x="${x}" y="${ty+12.5}" text-anchor="middle" font-family="Figtree, system-ui" font-size="10.5" font-weight="700" fill="${locked?'#6F8A8C':'#0E3A4A'}">${txt}</text>
+    </g>`;
+  });
+
+  if(!complete){
+    const [x,y] = MAP_SPOTS[cur].m, tx = x + 30, ty = y - 18;
+    g += `<g class="${reduce?'':'bob'}" pointer-events="none">
+      <path d="M${tx} ${ty+24} c-4 -6 -15 -12 -15 -22 a15 15 0 0 1 30 0 c0 10 -11 16 -15 22z" fill="#0E3A4A" filter="url(#soft)"/>
+      <clipPath id="pinc"><circle cx="${tx}" cy="${ty}" r="10"/></clipPath>
+      <circle cx="${tx}" cy="${ty}" r="10" fill="#0A2B37"/><rect x="${tx-11}" y="${ty+1}" width="22" height="11" fill="#7FC1BB" clip-path="url(#pinc)"/>
+      <circle cx="${tx}" cy="${ty}" r="10" fill="none" stroke="#F4B63F" stroke-width="2"/>
+      <rect x="${tx-15}" y="${ty-34}" width="30" height="16" rx="8" fill="#F4B63F"/><text x="${tx}" y="${ty-22.5}" text-anchor="middle" font-family="Figtree, system-ui" font-size="10" font-weight="800" fill="#0E3A4A">Tu</text>
+    </g>`;
+  } else {
+    let conf = ""; const cols = ["#F4B63F","#E8447A","#5B5FC7","#1C7C7D","#fff"];
+    for(let k=0;k<70;k++){ const cx=(k*137)%MAP_W, cy=(k*71)%MAP_H; conf += `<rect x="${cx}" y="${cy}" width="${5+(k%3)*2}" height="${3+(k%2)*2}" rx="1" fill="${cols[k%5]}" transform="rotate(${(k*47)%180} ${cx} ${cy})" ${reduce?'':`class="tw" style="animation-delay:${(k%9)*.2}s"`}/>`; }
+    g += `<g pointer-events="none">${conf}
+      <g filter="url(#soft)"><rect x="${MAP_W/2-150}" y="18" width="300" height="60" rx="30" fill="#0E3A4A"/>
+      <text x="${MAP_W/2}" y="44" text-anchor="middle" font-family="Bricolage Grotesque, system-ui" font-size="20" font-weight="800" fill="#F4B63F">Mappa completata!</text>
+      <text x="${MAP_W/2}" y="64" text-anchor="middle" font-family="Figtree, system-ui" font-size="12.5" font-weight="600" fill="#fff">Hai allenato tutti e 10 i superpoteri</text></g></g>`;
+  }
+
+  host.innerHTML = `<svg id="map" viewBox="0 0 ${MAP_W} ${MAP_H}" role="group" aria-label="Mappa dei 10 giochi">${g}</svg>`;
+  $$("#map .stop").forEach(h=>{
+    const i=+h.dataset.i;
+    const go = () => {
+      if(i < state.done) openBook(2+i);
+      else if(i < state.unlocked) playGame(i);
+      else toast(`${WEEKS[i].ex} si scopre ${fmtDay(unlockDate(i))}`);
+    };
+    h.addEventListener("click", go);
+    h.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } });
+  });
+  // su telefono la mappa scorre di lato: la porto sul luogo attuale
+  const wrapEl = host.parentElement;
+  if(wrapEl.scrollWidth > wrapEl.clientWidth){
+    const px = MAP_SPOTS[complete?0:cur].m[0] / MAP_W * wrapEl.scrollWidth;
+    wrapEl.scrollLeft = Math.max(0, px - wrapEl.clientWidth/2);
+  }
+  $("#journeyHint").innerHTML = complete
+    ? "Hai completato tutta la mappa. Il prossimo passo può essere la Coaching School o il percorso ValueMaker."
+    : done===0 ? `Il primo luogo è già aperto. Il prossimo si scopre ${fmtDay(unlockDate(1))}.`
+    : `<b>${done} luoghi su ${n}</b> completati. ${unlocked<n?`Il prossimo si scopre ${fmtDay(unlockDate(unlocked))}.`:''}`;
+}
+let mapW = 0;
+window.addEventListener("resize", ()=>{ mapW=$("#mapHost").clientWidth; });
+
+/* ---------- Book sfogliabile ----------
+   Viste: 0 = copertina, 1 = indice, 2..11 = capitoli (uno per area) */
+let bookView = 0;
+const BOOK_LAST = 1 + WEEKS.length;
+function openBook(v){ bookView = v ?? 0; drawBook(0); $("#bookOv").classList.add("open"); document.body.style.overflow="hidden"; $("#bookClose").focus(); }
+function closeBook(){ $("#bookOv").classList.remove("open"); document.body.style.overflow=""; }
+function goBook(d){ const v = bookView + d; if(v<0 || v>BOOK_LAST) return; bookView = v; drawBook(d); }
+function drawBook(dir){
+  const sp = $("#spread"), done = state.done;
+  sp.classList.remove("flip-next","flip-prev"); void sp.offsetWidth;
+  if(dir>0) sp.classList.add("flip-next"); if(dir<0) sp.classList.add("flip-prev");
+  sp.classList.toggle("closed", bookView===0);
+  if(bookView === 0){
+    sp.innerHTML = `<div class="cover"><div class="cover-back"></div>
+      <div class="cover-front">
+        <div>
+          <svg width="44" height="44" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#F4B63F"/><path d="M3 17c3-4 6-4 9 0s6 4 9 0 4-3 6-1" stroke="#0E3A4A" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
+          <h2>Il mio book dell'intelligenza emotiva</h2>
+          <p>I 10 blocchi della matrice Wave.</p>
+        </div>
+        <div class="owner">Il book di Giulia · ${done} pagine scritte su ${WEEKS.length}</div>
+        <svg class="cw" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 q50 -30 100 0 t100 0 t100 0 t100 0 V90 H0Z" fill="#14506A"/><path d="M0 62 q50 -22 100 0 t100 0 t100 0 t100 0 V90 H0Z" fill="#1C7C7D"/></svg>
+      </div></div>`;
+  } else if(bookView === 1){
+    sp.innerHTML = `<div class="page l">
+        <h2 class="idx-title">Indice</h2>
+        <p class="idx-intro">Questo book si scrive un po' alla volta. Ogni settimana, completando il gioco, si aggiunge una pagina dedicata a uno dei dieci blocchi della matrice Wave.</p>
+        <p class="idx-intro" style="margin-top:14px">Le pagine ancora bianche aspettano i prossimi allenamenti.</p>
+        <span class="folio">i</span>
+      </div>
+      <div class="page r">
+        <ul class="toc">${WEEKS.map((w,i)=>`<li><button data-go="${2+i}" ${i<done?'':'disabled'}><span class="no">${String(i+1).padStart(2,"0")}</span><span class="tt">${w.n}</span><small>${i<done?'p. '+(i*2+1):'settimana '+(i+1)}</small></button></li>`).join("")}</ul>
+        <span class="folio">ii</span>
+      </div>`;
+    sp.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{ const v=+b.dataset.go, d=v-bookView; bookView=v; drawBook(d>0?1:-1); });
+  } else {
+    const i = bookView - 2, w = WEEKS[i];
+    if(i < done){
+      const z = MAP_SPOTS[i].zone, vb = `${z[0]-z[2]} ${z[1]-z[3]} ${z[2]*2} ${z[3]*2}`;
+      sp.innerHTML = `<div class="page l"><div class="ch-left">
+          <svg class="ch-pic" viewBox="${vb}" aria-hidden="true"><image href="img/mappa-colori.png" width="${MAP_W}" height="${MAP_H}"/></svg>
+          <span class="ch-num" style="color:${PHASES[w.col].color}">Blocco ${String(i+1).padStart(2,"0")} · ${PHASES[w.col].name}${w.col==='D'?'':' · '+w.row}</span>
+          <h2 class="ch-area">${w.n}</h2>
+          <p style="font-family:var(--body);font-style:italic;font-weight:700;color:${PHASES[w.col].color};margin:-14px 0 24px">${w.en}</p>
+          <p class="ch-quote">${w.q}</p>
+        </div><span class="folio">${i*2+1}</span></div>
+        <div class="page r ch-right">
+          ${w.exp.map(x=>`<p>${x}</p>`).join("")}
+          <div class="ch-ex"><b>L'esercizio collegato: ${w.ex}</b>“${w.hook}” · ${w.min} minuti</div>
+          <button class="btn btn-sea" style="margin-top:14px;font-family:var(--body)" data-replay="${i}">Rifai l'esercizio</button>
+          <span class="folio">${i*2+2}</span>
+        </div>`;
+      sp.querySelector("[data-replay]").onclick = () => { closeBook(); playGame(i); };
+    } else {
+      const isCur = i === currentWeek();
+      sp.innerHTML = `<div class="page l"><div class="ch-locked">
+          <svg width="70" height="64" viewBox="0 0 120 110" aria-hidden="true"><polygon points="${hexPts(60,55,50)}" fill="none" stroke="#B9C7C8" stroke-width="3" stroke-dasharray="6 6"/></svg>
+          <span class="ch-num" style="color:#9AAEB0">Blocco ${String(i+1).padStart(2,"0")}</span>
+          <h2 class="ch-area" style="color:#A9B8BA;margin:0">${w.n}</h2>
+        </div><span class="folio">${i*2+1}</span></div>
+        <div class="page r"><div class="ch-locked">
+          <p>${isCur ? "Questa pagina si scrive con il gioco di questa settimana." : `Questa pagina si scrive quando sblocchi il blocco ${i+1}.`}</p>
+          ${isCur ? `<button class="btn btn-sun" data-play="${i}">Gioca ora</button>` : ""}
+        </div><span class="folio">${i*2+2}</span></div>`;
+      const pb = sp.querySelector("[data-play]"); if(pb) pb.onclick = () => { closeBook(); playGame(i); };
+    }
+  }
+  const atStart = bookView===0, atEnd = bookView===BOOK_LAST;
+  ["#bookPrev","#bookPrevM"].forEach(s=>$(s).disabled = atStart);
+  ["#bookNext","#bookNextM"].forEach(s=>$(s).disabled = atEnd);
+  $("#bookHome").hidden = atStart;
+  $("#bookPos").textContent = bookView===0 ? "Copertina" : bookView===1 ? "Indice" : `Blocco ${bookView-1} di ${WEEKS.length}`;
+}
+$("#bookPrev").onclick = $("#bookPrevM").onclick = () => goBook(-1);
+$("#bookNext").onclick = $("#bookNextM").onclick = () => goBook(1);
+$("#bookHome").onclick = () => { bookView = 0; drawBook(-1); };
+$("#bookClose").onclick = closeBook;
+$("#bookOv").addEventListener("click", e=>{ if(e.target.id==="bookOv") closeBook(); });
+document.addEventListener("keydown", e=>{
+  if(!$("#bookOv").classList.contains("open")) return;
+  if(e.key==="ArrowRight") goBook(1); else if(e.key==="ArrowLeft") goBook(-1); else if(e.key==="Escape") closeBook();
+});
+$("#openBook").onclick = () => openBook(0);
+
+/* ---------- Wave Analisi (simulata) ---------- */
+function openAnalysis(){
+  $("#dlgAnalysisBody").innerHTML = `
+    <button class="dlg-close" data-close aria-label="Chiudi">×</button>
+    <h2>Wave Analisi</h2>
+    <p class="lead">Nel prodotto vero qui c'è il questionario sulle 10 competenze (circa 10 minuti). Nel prototipo lo saltiamo.</p>
+    <div class="reading"><h3>Esempio di domanda</h3><p>“Quando qualcuno mi racconta un problema, tendo a dare subito un consiglio invece di fare domande.”</p>
+    <p style="margin-top:10px;color:var(--muted)">Per niente · Poco · Abbastanza · Molto · Del tutto</p></div>
+    <button class="btn btn-sun" id="finishAnalysis">Vedi il mio profilo</button>`;
+  bindClose($("#dlgAnalysis"));
+  $("#finishAnalysis").onclick = () => { $("#dlgAnalysis").close(); setState(1); toast("Wave Analisi completata: +20 punti onda"); };
+  $("#dlgAnalysis").showModal();
+}
+
+/* ---------- Eventi ---------- */
+function renderEvents(tab){
+  const list = tab==="corsi" ? EVENTS_COURSES : EVENTS_LIVE;
+  $("#evList").innerHTML = list.map(e=>`<div class="ev">
+    <div class="date"><b>${e.d}</b><small>${e.m}</small></div>
+    <div><h4>${e.t}</h4><p><span class="tag">${e.tag}</span>${e.p}</p></div></div>`).join("");
+}
+$$(".tabs button").forEach(b=>b.onclick=()=>{ $$(".tabs button").forEach(x=>x.setAttribute("aria-selected", x===b)); renderEvents(b.dataset.tab); });
+
+/* ---------- Referral ---------- */
+function renderRef(){
+  const f = state.friends;
+  $("#refPath").innerHTML = REF.map(r=>`<li class="${f>=r.n?"got":""}">
+    <span class="dot">${f>=r.n?"✓":r.n}</span>
+    <div><b>${r.n} ${r.n===1?"amico iscritto":"amici iscritti"}</b><span>${r.prize}${f>=r.n?" · ottenuto":""}</span></div></li>`).join("");
+  $("#profCredits").textContent = `${f} ${f===1?"amico iscritto":"amici iscritti"}`;
+}
+$("#copyRef").onclick = () => { copy($("#refLink").value); toast("Link copiato"); };
+
+/* ---------- Candidatura ---------- */
+$("#joinForm").onsubmit = e => { e.preventDefault(); e.target.reset(); toast("Candidatura inviata: ti ricontattiamo entro una settimana"); };
+
+/* ---------- Benvenuto ---------- */
+const WELCOME = {
+  sprint:{h:"Che bello rivederti, Giulia", p:"Ci siamo conosciuti allo Sprint di Bologna del 3 dicembre. Da oggi hai il tuo spazio nel Wave Club: un allenamento a settimana, il tuo profilo emotivo e i prossimi appuntamenti.", b:"Entra nel tuo Wave Club", s:null},
+  social:{h:"Grazie di esserti iscritta, Giulia", p:"Il Wave Club è il tuo spazio personale e gratuito: ti alleni una volta a settimana, vedi crescere il tuo profilo emotivo e trovi Sprint e corsi vicino a te.", b:"Entra nel tuo Wave Club", s:null},
+  wave:{h:"Grazie di esserti iscritta, Giulia", p:"Ora facciamo la Wave Analisi: 10 minuti per scoprire come ti vedi tu e come ti vedono gli altri. Alla fine trovi i risultati nel tuo Wave Club.", b:"Inizia la Wave Analisi", s:"analysis"},
+};
+function openWelcome(k){
+  const w = WELCOME[k];
+  $("#dlgWelcomeBody").innerHTML = `
+    <button class="dlg-close" data-close aria-label="Chiudi">×</button>
+    <svg width="64" height="64" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#F4B63F"/><path d="M3 17c3-4 6-4 9 0s6 4 9 0 4-3 6-1" stroke="#0E3A4A" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
+    <h2 style="margin:18px 0 10px">${w.h}</h2>
+    <p class="lead">${w.p}</p>
+    <button class="btn btn-sun" id="welcomeGo">${w.b}</button>`;
+  bindClose($("#dlgWelcome"));
+  $("#welcomeGo").onclick = () => { $("#dlgWelcome").close(); setState(0); if(w.s) openAnalysis(); };
+  $("#dlgWelcome").showModal();
+}
+$$("[data-welcome]").forEach(b=>b.onclick=()=>openWelcome(b.dataset.welcome));
+
+/* ---------- Profilo ---------- */
+$("#openProfile").onclick = () => { bindClose($("#dlgProfile")); $("#dlgProfile").showModal(); };
+
+/* ---------- Chatbot (risposte preimpostate) ---------- */
+const QA = [
+  ["Quando arriva il prossimo gioco?", ()=>`Ogni lunedì si apre un nuovo blocco. Il prossimo si apre ${state.unlocked<WEEKS.length?fmtDay(unlockDate(state.unlocked)):"—"} e ti mandiamo una mail.`],
+  ["Come cresce il mio avatar?", ()=>"Guadagni punti onda con gli allenamenti (10), gli eventi a cui partecipi (20), la Wave Analisi (20) e ogni amico che ti valuta (10)."],
+  ["Quali sono i prossimi eventi?", ()=>"Il 10 dicembre c'è “Fuori dalla gabbia” a Bologna, il 20 marzo lo Sprint alla Cervia Marathon e il 29 maggio AllenaMenti ai Giardini Margherita di Bologna."],
+  ["Quale corso fa per me?", ()=>"Dal tuo profilo, l'area con più margine è Riconoscere emozioni. Ti consiglio il corso on-demand “Leggere le emozioni”. Se vuoi un percorso lungo c'è il percorso ValueMaker."],
+];
+function chatMsg(t,who){ const d=document.createElement("div"); d.className="msg "+who; d.textContent=t; $("#chatBody").appendChild(d); $("#chatBody").scrollTop=1e6; }
+function initChat(){
+  $("#chatBody").innerHTML=""; chatMsg("Ciao Giulia! Sono l'assistente di Value Makers. Cosa vuoi sapere?","bot");
+  $("#chatChips").innerHTML = QA.map((q,i)=>`<button data-q="${i}">${q[0]}</button>`).join("");
+  $$("#chatChips button").forEach(b=>b.onclick=()=>{ const q=QA[+b.dataset.q]; chatMsg(q[0],"me"); setTimeout(()=>chatMsg(q[1](),"bot"), 450); });
+}
+$("#chatFab").onclick = () => { const o=$("#chat").classList.toggle("open"); $("#chatFab").setAttribute("aria-expanded",o); };
+$("#chatClose").onclick = () => { $("#chat").classList.remove("open"); $("#chatFab").setAttribute("aria-expanded",false); };
+
+/* ---------- Utilità ---------- */
+function bindClose(dlg){ dlg.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>dlg.close()); }
+dlgClickOutside();
+function dlgClickOutside(){ $$("dialog").forEach(d=>d.addEventListener("click",e=>{ if(e.target===d) d.close(); })); }
+function copy(t){ try{ navigator.clipboard.writeText(t); }catch(e){} }
+let tt; function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove("show"),2600); }
+document.addEventListener("click",e=>{ const a=e.target.closest("[data-toast]"); if(a){ e.preventDefault(); toast(a.dataset.toast); } });
+
+function setState(i){
+  S=i; state=JSON.parse(JSON.stringify(STATES[i]));
+  $$(".demo-seg button").forEach(b=>b.setAttribute("aria-pressed", +b.dataset.state===i));
+  renderAll();
+}
+$$(".demo-seg button").forEach(b=>b.onclick=()=>setState(+b.dataset.state));
+
+function renderAll(){
+  $("#helloSub").textContent = state.sub;
+  renderAvatar(); renderRadar(); renderGame(); renderMap(); renderRef();
+  $("#course").hidden = state.done < 7;
+  $("#profCourses").textContent = state.done>=7 ? "1 corso" : "0 corsi";
+  initChat();
+}
+renderEvents("live");
+const entry = new URLSearchParams(location.search).get("benvenuto");
+if(entry && WELCOME[entry]){ setState(0); openWelcome(entry); } else { setState(1); }
+mapW = $("#mapHost").clientWidth;
+</script>
+</body>
+</html>

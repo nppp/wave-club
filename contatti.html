@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contatti – Value Makers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="contatti">
+
+<section class="hero">
+  <div class="hero-bg" style="background-image:url('https://www.valuemakers.it/assets/hero-community-BOzXZFde.jpg')"></div>
+  <div class="wrap hero-sub" style="padding-bottom:56px">
+    <span class="pill"><span class="dot"></span>Scrivici</span>
+    <h1>Contatti</h1>
+    <p class="lead">Domande su un corso, voglia di organizzare uno Sprint o di diventare partner: rispondiamo a tutti.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap contact-grid">
+    <div class="contact-card">
+      <h2 style="font-size:1.6rem">Dove trovarci</h2>
+      <ul class="contact-list">
+        <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span><span><small>Email</small><a href="mailto:info@iamwave.coach">info@iamwave.coach</a></span></li>
+        <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2" aria-hidden="true"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg></span><span><small>Sede</small>Piazza XX Settembre 1, 40121 Bologna</span></li>
+        <li><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></span><span><small>Società</small>IAM WAVE S.r.l. · P.IVA 03964861201</span></li>
+      </ul>
+      <iframe class="map-frame" title="Mappa: Piazza XX Settembre, Bologna" loading="lazy"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=11.3405%2C44.5025%2C11.3505%2C44.5075&amp;layer=mapnik&amp;marker=44.5051%2C11.3455"></iframe>
+      <div id="partner" style="margin-top:24px;padding-top:22px;border-top:1px solid var(--line)">
+        <h3>Vuoi diventare partner?</h3>
+        <p style="color:var(--muted);margin:6px 0 14px">Sostieni AllenaMenti e gli Sprint: aiutaci a portare l'intelligenza emotiva alle nuove generazioni.</p>
+        <a class="link-arrow" href="https://www.valuemakers.it/partner-sponsor" target="_blank" rel="noopener">Scopri come diventare partner</a>
+      </div>
+    </div>
+
+    <div class="contact-card">
+      <h2 style="font-size:1.6rem">Scrivici un messaggio</h2>
+      <p style="color:var(--muted);margin:6px 0 20px">Ti rispondiamo entro qualche giorno lavorativo.</p>
+      <form class="vm" id="contactForm">
+        <div class="row2">
+          <label>Nome e cognome <input name="nome" required autocomplete="name"></label>
+          <label>Email <input type="email" name="email" required autocomplete="email"></label>
+        </div>
+        <label>Di cosa vuoi parlarci
+          <select name="motivo" id="motivo">
+            <option value="info">Informazioni su un corso o un evento</option>
+            <option value="coaching">Coaching School: quale livello fa per me</option>
+            <option value="valuemaker">Percorso ValueMaker</option>
+            <option value="sprint">Voglio organizzare uno Sprint nella mia città</option>
+            <option value="partner">Diventare partner o sponsor</option>
+            <option value="altro">Altro</option>
+          </select>
+        </label>
+        <label>Messaggio <textarea name="msg" required placeholder="Scrivi qui il tuo messaggio"></textarea></label>
+        <label class="check"><input type="checkbox" required> Ho letto e accetto la Privacy Policy</label>
+        <button class="btn btn-red btn-big" type="submit">Invia il messaggio</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script src="js/site.js"></script>
+<script>
+// arrivando da "Organizza uno Sprint", "Coaching School"… il motivo è già scelto
+const m = new URLSearchParams(location.search).get("motivo");
+if(m && document.querySelector(`#motivo option[value="${m}"]`)) document.getElementById("motivo").value = m;
+document.getElementById("contactForm").onsubmit = e => { e.preventDefault(); e.target.reset(); toast("Messaggio inviato. Ti rispondiamo presto (nel prototipo non parte nessuna email)."); };
+</script>
+</body>
+</html>
