@@ -97,7 +97,7 @@ document.addEventListener("click", e=>{
   entry = b.dataset.register;
   const wave = entry === "wave", ex = entry === "esercizio";
   if(ex) entry = "social";
-  $("#regTitle").textContent = wave ? "Scopri come ti vedi tu e come ti vedono gli altri" : ex ? "Registrati per fare l'esercizio" : "Entra nel Wave Club";
+  $("#regTitle").textContent = wave ? "Inizia ad allenarti e scopri i tuoi superpoteri" : ex ? "Registrati per fare l'esercizio" : "Entra nel Wave Club";
   $("#regSub").textContent = wave
     ? "Crea il tuo account gratuito: subito dopo parte la Wave Analisi, e i risultati li trovi nel tuo Wave Club."
     : ex ? "Gli esercizi sono riservati agli iscritti. L'account è gratuito e ti dà accesso a tutti e 10."
