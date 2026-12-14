@@ -6,15 +6,15 @@
 <title>Wave Club – Value Makers (prototipo)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
 <style>
 :root{
-  --sea:#0E3A4A; --sea-2:#14506A; --tide:#1C7C7D; --tide-soft:#7FC1BB;
-  --foam:#EEF6F4; --mist:#D6E8E4; --sun:#F4B63F; --sun-deep:#D9951C;
-  --ink:#10252E; --muted:#4F6870; --white:#FFFFFF; --coral:#E46F5B;
+  --sea:#0B1220; --sea-2:#162033; --tide:#DC2626; --tide-soft:#FCA5A5;
+  --foam:#FBF2EF; --mist:#F2E1DC; --sun:#EF4444; --sun-deep:#B91C1C;
+  --ink:#0F172A; --muted:#64748B; --white:#FFFFFF; --coral:#E46F5B;
   --r-lg:22px; --r-md:14px; --r-sm:8px;
-  --display:"Bricolage Grotesque", system-ui, sans-serif;
-  --body:"Figtree", system-ui, sans-serif;
+  --display:"SF Pro Display", Inter, system-ui, sans-serif;
+  --body:Inter, system-ui, sans-serif;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -30,13 +30,13 @@ button{font:inherit;cursor:pointer}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 
 /* ---------- Demo bar ---------- */
-.demo{background:#06222C;color:#CFE3E0;font-size:.85rem}
+.demo{background:#050A14;color:#CBD5E1;font-size:.85rem}
 .demo .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-top:8px;padding-bottom:8px}
 .demo strong{color:var(--sun);font-weight:600}
-.demo-seg{display:inline-flex;background:#0E3340;border-radius:999px;padding:3px}
-.demo-seg button{border:0;background:transparent;color:#CFE3E0;padding:5px 12px;border-radius:999px;font-size:.82rem}
+.demo-seg{display:inline-flex;background:#111A2B;border-radius:999px;padding:3px}
+.demo-seg button{border:0;background:transparent;color:#CBD5E1;padding:5px 12px;border-radius:999px;font-size:.82rem}
 .demo-seg button[aria-pressed="true"]{background:var(--sun);color:var(--ink);font-weight:600}
-.demo-link{background:none;border:0;color:#CFE3E0;text-decoration:underline;text-underline-offset:3px;font-size:.82rem;padding:4px}
+.demo-link{background:none;border:0;color:#CBD5E1;text-decoration:underline;text-underline-offset:3px;font-size:.82rem;padding:4px}
 
 /* ---------- Top nav ---------- */
 header.top{background:var(--sea);color:var(--white)}
@@ -51,37 +51,39 @@ header.top{background:var(--sea);color:var(--white)}
 .me-btn .mini{width:32px;height:32px;border-radius:50%;background:var(--tide-soft);display:grid;place-items:center;font-weight:700;color:var(--sea)}
 
 /* ---------- Hero ---------- */
-.hero{background:var(--sea);color:var(--white);position:relative;padding:36px 0 120px}
+.hero{background:var(--sea);color:var(--white);position:relative;padding:36px 0 120px;overflow:hidden}
+.hero::before{content:"";position:absolute;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle,rgba(239,68,68,.28),transparent 65%);right:-220px;top:-320px;pointer-events:none}
+.hero > .wrap{position:relative}
 .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
 .hello{font-size:clamp(2.3rem,4.6vw,3.6rem);font-weight:800;letter-spacing:-.025em}
-.hello-sub{font-size:1.1rem;color:#C6DDDA;margin-top:12px;max-width:34ch}
+.hello-sub{font-size:1.1rem;color:#CBD5E1;margin-top:12px;max-width:34ch}
 .me-row{display:flex;gap:26px;align-items:center;margin-top:30px}
 .avatar{width:168px;height:168px;flex:none;position:relative}
 .avatar svg{width:100%;height:100%;display:block}
 .level-name{font-family:var(--display);font-size:1.5rem;font-weight:600}
-.level-meta{color:#C6DDDA;font-size:.95rem;margin-top:2px}
-.level-bar{height:8px;background:#0A2B37;border-radius:99px;margin-top:12px;width:220px;overflow:hidden}
+.level-meta{color:#CBD5E1;font-size:.95rem;margin-top:2px}
+.level-bar{height:8px;background:#070D18;border-radius:99px;margin-top:12px;width:220px;overflow:hidden}
 .level-bar i{display:block;height:100%;background:var(--sun);border-radius:99px;transition:width .8s ease}
-.level-hint{font-size:.85rem;color:#9EC3BF;margin-top:8px;max-width:30ch}
+.level-hint{font-size:.85rem;color:#94A3B8;margin-top:8px;max-width:30ch}
 
 .radar-box{background:var(--sea-2);border-radius:var(--r-lg);padding:22px 22px 18px;position:relative}
 .radar-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .radar-head h2{font-size:1.25rem;font-weight:600}
-.legend{display:flex;gap:14px;font-size:.85rem;color:#C6DDDA}
+.legend{display:flex;gap:14px;font-size:.85rem;color:#CBD5E1}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
 #radar{width:100%;height:auto;display:block;margin:6px 0 4px}
 .radar-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.radar-note{font-size:.88rem;color:#C6DDDA}
+.radar-note{font-size:.88rem;color:#CBD5E1}
 .empty-radar{text-align:center;padding:26px 10px 10px}
 .empty-radar svg{opacity:.55}
 .empty-radar h3{font-size:1.4rem;margin:14px 0 6px}
-.empty-radar p{color:#C6DDDA;max-width:36ch;margin:0 auto 18px}
+.empty-radar p{color:#CBD5E1;max-width:36ch;margin:0 auto 18px}
 
 .btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:11px 20px;font-weight:600;font-size:.95rem;text-decoration:none;transition:transform .15s ease, background .15s ease}
 .btn:active{transform:scale(.97)}
-.btn-sun{background:var(--sun);color:var(--ink)}
-.btn-sun:hover{background:#F7C561}
+.btn-sun{background:var(--sun);color:#fff;box-shadow:0 8px 20px -10px rgba(239,68,68,.8)}
+.btn-sun:hover{background:#F87171}
 .btn-ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
 .btn-ghost:hover{background:rgba(255,255,255,.08)}
 .btn-sea{background:var(--sea);color:#fff}
@@ -99,15 +101,15 @@ section{scroll-margin-top:20px}
 
 .week-chip{display:inline-flex;align-items:center;gap:8px;background:var(--foam);color:var(--sea);border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:600}
 /* ---------- Gioco della settimana (card illustrata) ---------- */
-.game{border-radius:var(--r-lg);overflow:hidden;position:relative;min-height:380px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);color:#fff;box-shadow:0 30px 60px -36px rgba(6,34,44,.8)}
+.game{border-radius:var(--r-lg);overflow:hidden;position:relative;min-height:380px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);color:#fff;box-shadow:0 30px 60px -36px rgba(5,10,20,.8)}
 .game-text{padding:40px 0 40px 44px;display:flex;flex-direction:column;justify-content:center;gap:14px;position:relative;z-index:2}
 .game-chip{align-self:flex-start;background:rgba(255,255,255,.16);border-radius:999px;padding:6px 14px;font-size:.88rem;font-weight:600}
 .game h2{font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-.025em;line-height:1.02;max-width:12ch}
 .game .area-name{font-size:1.05rem;color:rgba(255,255,255,.82)}
 .game-foot{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:10px}
-.btn-play{background:var(--sun);color:var(--ink);font-size:1.15rem;padding:16px 30px;box-shadow:0 6px 0 #C98F12}
-.btn-play:hover{background:#F7C561}
-.btn-play:active{transform:translateY(4px);box-shadow:0 2px 0 #C98F12}
+.btn-play{background:var(--sun);color:#fff;font-size:1.15rem;padding:16px 30px;box-shadow:0 6px 0 #B91C1C}
+.btn-play:hover{background:#F87171}
+.btn-play:active{transform:translateY(4px);box-shadow:0 2px 0 #B91C1C}
 .btn-play svg{width:18px;height:18px}
 .game-note{font-size:.92rem;color:rgba(255,255,255,.8)}
 .game-done{display:inline-flex;align-items:center;gap:8px;font-weight:700;background:rgba(255,255,255,.18);padding:10px 16px;border-radius:999px}
@@ -145,18 +147,19 @@ section{scroll-margin-top:20px}
 
 /* Course banner */
 .course[hidden]{display:none}
-.course{background:var(--sun);border-radius:var(--r-lg);padding:26px 28px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
-.course .kicker{font-weight:600;font-size:.9rem;color:#5A3D00}
+.course{background:linear-gradient(135deg,#EF4444 0%,#DC2626 100%);color:#fff;border-radius:var(--r-lg);padding:26px 28px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+.course .kicker{font-weight:600;font-size:.9rem;color:#FEE2E2}
 .course h3{font-size:1.5rem;font-weight:800;margin:4px 0 6px;letter-spacing:-.01em}
-.course p{color:#3B2A05;max-width:60ch}
+.course p{color:#FFF1F1;max-width:60ch}
+.course h3{color:#fff}
 .course-actions{display:flex;gap:8px;flex-wrap:wrap}
-.course .btn-ghost{color:var(--ink)}
-.course .btn-ghost:hover{background:rgba(0,0,0,.06)}
+.course .btn-ghost{color:#fff}
+.course .btn-ghost:hover{background:rgba(255,255,255,.12)}
 
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:start}
 
 /* ---------- Book ---------- */
-.book-ov{position:fixed;inset:0;z-index:40;background:radial-gradient(ellipse at center,#14506A 0%,#06222C 75%);display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+.book-ov{position:fixed;inset:0;z-index:40;background:radial-gradient(ellipse at center,#162033 0%,#050A14 75%);display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px}
 .book-ov.open{display:flex}
 .book-close{position:absolute;top:18px;right:18px;border:0;background:rgba(255,255,255,.12);color:#fff;width:42px;height:42px;border-radius:50%;font-size:1.4rem}
 .book-stage{display:flex;align-items:center;gap:18px;width:100%;max-width:1060px;justify-content:center}
@@ -174,15 +177,15 @@ section{scroll-margin-top:20px}
 .spread.closed{background:transparent;box-shadow:none}
 .spread.closed::after{display:none}
 .cover-back{background:transparent}
-.cover-front{background:var(--sea);color:#fff;padding:54px 48px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;border-left:6px solid #082530;border-radius:4px 12px 12px 4px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.cover-front{background:var(--sea);color:#fff;padding:54px 48px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;border-left:6px solid #050A14;border-radius:4px 12px 12px 4px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
 .cover-front h2{font-family:"Literata",Georgia,serif;font-weight:600;font-size:2.3rem;line-height:1.15;margin-top:18px}
-.cover-front p{color:#C6DDDA;font-family:var(--body);margin-top:10px}
-.cover-front .owner{font-family:var(--body);font-size:.95rem;color:#C6DDDA;margin-bottom:84px;position:relative;z-index:1}
+.cover-front p{color:#CBD5E1;font-family:var(--body);margin-top:10px}
+.cover-front .owner{font-family:var(--body);font-size:.95rem;color:#CBD5E1;margin-bottom:84px;position:relative;z-index:1}
 .cover-front svg.cw{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto}
 .idx-title{font-size:1.9rem;font-weight:600;margin:0 0 10px;font-family:"Literata",Georgia,serif}
 .idx-intro{font-size:1rem;line-height:1.7;color:#4A5D63}
 .toc{list-style:none;margin:0;padding:0;font-family:var(--body)}
-.toc li{border-bottom:1px dotted #CBD8D6}
+.toc li{border-bottom:1px dotted #E5D6D1}
 .toc button{width:100%;display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:baseline;background:none;border:0;padding:9px 2px;text-align:left;font-size:.98rem;color:#25363C}
 .toc button:hover:not(:disabled) .tt{color:var(--tide);text-decoration:underline;text-underline-offset:3px}
 .toc button:disabled{color:#A9B8BA;cursor:default}
@@ -199,7 +202,7 @@ section{scroll-margin-top:20px}
 .ch-ex{font-family:var(--body);background:#F0EBDD;border-radius:10px;padding:14px 16px;font-size:.92rem;margin-top:8px}
 .ch-ex b{display:block;margin-bottom:4px}
 .ch-locked{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#9AAEB0;gap:10px;font-family:var(--body)}
-.book-bar{display:flex;gap:12px;margin-top:20px;align-items:center;color:#C6DDDA;font-size:.9rem}
+.book-bar{display:flex;gap:12px;margin-top:20px;align-items:center;color:#CBD5E1;font-size:.9rem}
 .book-bar .btn{color:#fff}
 .book-bar .mob-nav{display:none}
 
@@ -231,35 +234,35 @@ section{scroll-margin-top:20px}
 
 /* Referral */
 .refer{background:var(--sea);color:#fff;border-radius:var(--r-lg);padding:24px}
-.refer p.lead{color:#C6DDDA;margin:6px 0 14px}
-.copy-row{display:flex;background:#0A2B37;border-radius:999px;padding:4px;gap:6px}
-.copy-row input{flex:1;min-width:0;background:transparent;border:0;color:#E7F2F0;padding:0 12px;font:inherit;font-size:.88rem}
+.refer p.lead{color:#CBD5E1;margin:6px 0 14px}
+.copy-row{display:flex;background:#070D18;border-radius:999px;padding:4px;gap:6px}
+.copy-row input{flex:1;min-width:0;background:transparent;border:0;color:#E2E8F0;padding:0 12px;font:inherit;font-size:.88rem}
 .path{list-style:none;margin:20px 0 0;padding:0;position:relative}
-.path::before{content:"";position:absolute;left:15px;top:8px;bottom:8px;width:2px;background:#2A6178}
+.path::before{content:"";position:absolute;left:15px;top:8px;bottom:8px;width:2px;background:#2A3550}
 .path li{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;padding:7px 0;position:relative}
-.path .dot{width:32px;height:32px;border-radius:50%;background:#0A2B37;border:2px solid #2A6178;display:grid;place-items:center;font-size:.85rem;font-weight:700;color:#9EC3BF;z-index:1}
+.path .dot{width:32px;height:32px;border-radius:50%;background:#070D18;border:2px solid #2A3550;display:grid;place-items:center;font-size:.85rem;font-weight:700;color:#94A3B8;z-index:1}
 .path li.got .dot{background:var(--sun);border-color:var(--sun);color:var(--ink)}
 .path b{display:block;font-weight:600}
-.path span{font-size:.86rem;color:#9EC3BF}
+.path span{font-size:.86rem;color:#94A3B8}
 
 /* Join */
 .join{background:var(--mist);border-radius:var(--r-lg);padding:24px}
 .join p{color:var(--muted);margin:6px 0 14px}
 .join form{display:grid;gap:10px}
 .join label{font-size:.85rem;font-weight:600;display:grid;gap:4px}
-.join input,.join select,.join textarea{font:inherit;font-size:.95rem;border:1.5px solid #B8D3CE;border-radius:var(--r-sm);padding:9px 11px;background:#fff;color:var(--ink)}
+.join input,.join select,.join textarea{font:inherit;font-size:.95rem;border:1.5px solid #E9D5CF;border-radius:var(--r-sm);padding:9px 11px;background:#fff;color:var(--ink)}
 .join textarea{resize:vertical;min-height:70px}
 
 /* Footer */
-footer{margin-top:60px;background:var(--sea);color:#C6DDDA;padding:34px 0;font-size:.92rem}
+footer{margin-top:60px;background:var(--sea);color:#CBD5E1;padding:34px 0;font-size:.92rem}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
 footer nav{display:flex;gap:22px;flex-wrap:wrap}
 footer a{text-decoration:none}
 footer a:hover{color:#fff}
 
 /* ---------- Drawer / dialogs ---------- */
-dialog{border:0;padding:0;border-radius:var(--r-lg);max-width:min(620px,94vw);width:100%;color:var(--ink);box-shadow:0 40px 80px -30px rgba(6,34,44,.6)}
-dialog::backdrop{background:rgba(6,34,44,.55)}
+dialog{border:0;padding:0;border-radius:var(--r-lg);max-width:min(620px,94vw);width:100%;color:var(--ink);box-shadow:0 40px 80px -30px rgba(5,10,20,.6)}
+dialog::backdrop{background:rgba(5,10,20,.55)}
 .dlg{padding:28px}
 .dlg-close{position:absolute;top:14px;right:14px;border:0;background:var(--foam);width:36px;height:36px;border-radius:50%;font-size:1.2rem;line-height:1;color:var(--sea)}
 .dlg h2{margin-bottom:8px}
@@ -281,12 +284,12 @@ dialog.drawer{margin:0 0 0 auto;height:100vh;max-height:100vh;border-radius:var(
 .welcome{background:var(--sea);color:#fff;text-align:left}
 .welcome .dlg{padding:36px}
 .welcome h2{font-size:2rem}
-.welcome .lead{color:#C6DDDA;font-size:1.05rem}
+.welcome .lead{color:#CBD5E1;font-size:1.05rem}
 .welcome .dlg-close{background:var(--sea-2);color:#fff}
 
 /* Chatbot */
-.chat-fab{position:fixed;right:22px;bottom:22px;z-index:20;width:58px;height:58px;border-radius:50%;border:0;background:var(--sun);box-shadow:0 14px 30px -10px rgba(6,34,44,.6);display:grid;place-items:center}
-.chat{position:fixed;right:22px;bottom:92px;z-index:20;width:min(360px,calc(100vw - 32px));background:#fff;border-radius:var(--r-lg);box-shadow:0 30px 60px -20px rgba(6,34,44,.55);display:none;flex-direction:column;overflow:hidden}
+.chat-fab{position:fixed;right:22px;bottom:22px;z-index:20;width:58px;height:58px;border-radius:50%;border:0;background:var(--sun);box-shadow:0 14px 30px -10px rgba(5,10,20,.6);display:grid;place-items:center}
+.chat{position:fixed;right:22px;bottom:92px;z-index:20;width:min(360px,calc(100vw - 32px));background:#fff;border-radius:var(--r-lg);box-shadow:0 30px 60px -20px rgba(5,10,20,.55);display:none;flex-direction:column;overflow:hidden}
 .chat.open{display:flex}
 .chat-head{background:var(--sea);color:#fff;padding:14px 18px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
 .chat-head button{background:none;border:0;color:#fff;font-size:1.2rem}
@@ -364,8 +367,8 @@ dialog.drawer{margin:0 0 0 auto;height:100vh;max-height:100vh;border-radius:var(
 <header class="top">
   <div class="wrap nav">
     <a class="logo" href="index.html" title="Torna al sito Value Makers">
-      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#F4B63F"/><path d="M3 17c3-4 6-4 9 0s6 4 9 0 4-3 6-1" stroke="#0E3A4A" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
-      Value Makers
+      <img src="https://www.valuemakers.it/lovable-uploads/5b7761f3-99c5-4d48-861a-18b515a16dae.png" alt="" width="34" height="34" style="border-radius:8px;background:#fff">
+      Value Makers <span style="font-weight:500;opacity:.6;font-size:.9rem">· Wave Club</span>
     </a>
     <ul>
       <li><a href="#" aria-current="page">Wave Club</a></li>
@@ -397,8 +400,8 @@ dialog.drawer{margin:0 0 0 auto;height:100vh;max-height:100vh;border-radius:var(
     <div class="radar-box" id="radarBox"></div>
   </div>
   <svg class="hero-wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 60 C 240 10, 480 110, 720 60 S 1200 10, 1440 55 L1440 110 L0 110 Z" fill="#14506A" opacity=".5"/>
-    <path d="M0 80 C 260 40, 520 120, 760 78 S 1220 40, 1440 80 L1440 110 L0 110 Z" fill="#EEF6F4"/>
+    <path d="M0 60 C 240 10, 480 110, 720 60 S 1200 10, 1440 55 L1440 110 L0 110 Z" fill="#162033" opacity=".5"/>
+    <path d="M0 80 C 260 40, 520 120, 760 78 S 1220 40, 1440 80 L1440 110 L0 110 Z" fill="#FBF2EF"/>
   </svg>
 </section>
 
@@ -495,7 +498,7 @@ dialog.drawer{margin:0 0 0 auto;height:100vh;max-height:100vh;border-radius:var(
 
 <!-- Chatbot -->
 <button class="chat-fab" id="chatFab" aria-label="Apri l'assistente" aria-expanded="false">
-  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0E3A4A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B1220" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>
 </button>
 <div class="chat" id="chat" role="dialog" aria-label="Assistente Value Makers">
   <div class="chat-head">Assistente Value Makers <button id="chatClose" aria-label="Chiudi">×</button></div>
@@ -605,7 +608,6 @@ const EVENTS_LIVE = [
   {d:"29",m:"MAG",tag:"AllenaMenti",t:"AllenaMenti: Emotional Intelligence vs Artificial Intelligence",p:"Bologna · Giardini Margherita"},
 ];
 const EVENTS_COURSES = [
-  {d:"10",m:"DIC",tag:"Evento live",t:"Fuori dalla gabbia",p:"Bologna · P.za XX Settembre · 15:00–18:00 · 25 € con aperitivo"},
   {d:"22",m:"GEN",tag:"Corso",t:"Il sonno è un tuo super potere",p:"Bologna · 10:00–17:00"},
 ];
 
@@ -647,7 +649,7 @@ function renderAvatar(){
   const layers = 1 + Math.min(li,3);
   const y = 100 - fill*100;
   let waves = "";
-  const cols = ["#7FC1BB","#2E9A90","#1C7C7D","#F4B63F"];
+  const cols = ["#FCA5A5","#F87171","#DC2626","#EF4444"];
   for(let k=layers-1;k>=0;k--){
     const yy = y + k*7, a = amp - k*1.2, dur = 6 + k*2;
     const d = `M-100 ${yy} q25 ${-a} 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 V110 H-100Z`;
@@ -657,10 +659,10 @@ function renderAvatar(){
   }
   $("#avatar").innerHTML = `<svg viewBox="0 0 100 100">
     <defs><clipPath id="cl"><circle cx="50" cy="50" r="46"/></clipPath></defs>
-    <circle cx="50" cy="50" r="49" fill="#0A2B37"/>
+    <circle cx="50" cy="50" r="49" fill="#070D18"/>
     <g clip-path="url(#cl)">${waves}</g>
-    <circle cx="50" cy="50" r="46" fill="none" stroke="#F4B63F" stroke-width="${1.5+li*.6}"/>
-    <circle cx="50" cy="50" r="49" fill="none" stroke="#2A6178" stroke-width="1"/>
+    <circle cx="50" cy="50" r="46" fill="none" stroke="#EF4444" stroke-width="${1.5+li*.6}"/>
+    <circle cx="50" cy="50" r="49" fill="none" stroke="#2A3550" stroke-width="1"/>
   </svg>`;
   $("#avatar").setAttribute("aria-label", `Avatar a forma d'onda, livello ${li+1}`);
   const next = LEVELS[li+1];
@@ -677,13 +679,13 @@ function radarSVG(series){
   const W=470,H=340,cx=W/2,cy=H/2,R=118,n=COMP.length;
   const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [cx+Math.cos(a)*R*v/100, cy+Math.sin(a)*R*v/100];};
   let g="";
-  [20,40,60,80,100].forEach(r=>{ g+=`<polygon points="${COMP.map((_,i)=>pt(i,r).join(",")).join(" ")}" fill="none" stroke="#2A6178" stroke-width="1"/>`; });
-  COMP.forEach((c,i)=>{ const [x,y]=pt(i,100); g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#2A6178"/>`;
+  [20,40,60,80,100].forEach(r=>{ g+=`<polygon points="${COMP.map((_,i)=>pt(i,r).join(",")).join(" ")}" fill="none" stroke="#2A3550" stroke-width="1"/>`; });
+  COMP.forEach((c,i)=>{ const [x,y]=pt(i,100); g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#2A3550"/>`;
     const [lx,ly]=pt(i,113); const anchor = Math.abs(lx-cx)<8?"middle":(lx>cx?"start":"end");
     const words=c.split(" "); const lines = words.length>1 && c.length>12 ? [words[0], words.slice(1).join(" ")] : [c];
     const y0 = ly + 4 - (lines.length-1)*6.5 + (Math.abs(lx-cx)<8 ? (ly<cy?-6:6) : 0);
-    g+=`<text x="${lx}" y="${y0}" text-anchor="${anchor}" font-size="11.5" fill="#C6DDDA" font-family="Figtree, system-ui, sans-serif">${lines.map((l,k)=>`<tspan x="${lx}" dy="${k?13:0}">${l}</tspan>`).join("")}</text>`; });
-  [50,100].forEach(r=>{ const [x,y]=pt(0,r); g+=`<text x="${x+4}" y="${y+12}" font-size="9.5" fill="#7FA9AD" font-family="Figtree, system-ui, sans-serif">${r}</text>`; });
+    g+=`<text x="${lx}" y="${y0}" text-anchor="${anchor}" font-size="11.5" fill="#CBD5E1" font-family="Inter, system-ui, sans-serif">${lines.map((l,k)=>`<tspan x="${lx}" dy="${k?13:0}">${l}</tspan>`).join("")}</text>`; });
+  [50,100].forEach(r=>{ const [x,y]=pt(0,r); g+=`<text x="${x+4}" y="${y+12}" font-size="9.5" fill="#94A3B8" font-family="Inter, system-ui, sans-serif">${r}</text>`; });
   series.forEach(s=>{
     const pts = s.v.map((v,i)=>pt(i,v).join(",")).join(" ");
     g+=`<polygon points="${pts}" fill="${s.c}" fill-opacity="${s.o}" stroke="${s.c}" stroke-width="2.2" stroke-linejoin="round" ${s.dash?'stroke-dasharray="5 4"':""}/>`;
@@ -697,7 +699,7 @@ function renderRadar(){
   if(!state.analysis){
     box.innerHTML = `<div class="empty-radar">
       <svg width="150" height="130" viewBox="0 0 150 130" aria-hidden="true">
-        ${[20,38,56].map(r=>`<polygon points="${[...Array(10)].map((_,i)=>{const a=-Math.PI/2+i*Math.PI/5;return (75+Math.cos(a)*r)+","+(65+Math.sin(a)*r)}).join(" ")}" fill="none" stroke="#7FC1BB" stroke-dasharray="3 4"/>`).join("")}
+        ${[20,38,56].map(r=>`<polygon points="${[...Array(10)].map((_,i)=>{const a=-Math.PI/2+i*Math.PI/5;return (75+Math.cos(a)*r)+","+(65+Math.sin(a)*r)}).join(" ")}" fill="none" stroke="#FCA5A5" stroke-dasharray="3 4"/>`).join("")}
       </svg>
       <h3>Qui comparirà il tuo profilo emotivo</h3>
       <p>Fai la Wave Analisi: in 10 minuti scopri come ti vedi tu e come ti vedono gli altri, sulle 10 aree del metodo Wave. È gratis.</p>
@@ -708,12 +710,12 @@ function renderRadar(){
   }
   let series, legend, note;
   if(state.compare){
-    series=[{v:SELF_0,c:"#7FC1BB",o:.08,dash:true},{v:SELF_8,c:"#F4B63F",o:.25}];
-    legend=`<span><i style="background:#7FC1BB"></i>8 settimane fa</span><span><i style="background:#F4B63F"></i>Oggi</span>`;
+    series=[{v:SELF_0,c:"#94A3B8",o:.08,dash:true},{v:SELF_8,c:"#EF4444",o:.25}];
+    legend=`<span><i style="background:#94A3B8"></i>8 settimane fa</span><span><i style="background:#EF4444"></i>Oggi</span>`;
     note=`Più cresciuta: <b>Riconoscere emozioni</b> (+25). Tra 4 settimane puoi rifare la Wave Analisi.`;
   } else {
-    series=[{v:OTHERS_0,c:"#7FC1BB",o:.12,dash:true},{v:SELF_0,c:"#F4B63F",o:.25}];
-    legend=`<span><i style="background:#F4B63F"></i>Come ti vedi tu</span><span><i style="background:#7FC1BB"></i>Come ti vedono gli altri</span>`;
+    series=[{v:OTHERS_0,c:"#94A3B8",o:.12,dash:true},{v:SELF_0,c:"#EF4444",o:.25}];
+    legend=`<span><i style="background:#EF4444"></i>Come ti vedi tu</span><span><i style="background:#94A3B8"></i>Come ti vedono gli altri</span>`;
     note=`Gli altri ti vedono più empatica di quanto pensi. Hai più margine su <b>Riconoscere emozioni</b>.`;
   }
   box.innerHTML = `<div class="radar-head"><h2>Il tuo profilo emotivo</h2><div class="legend">${legend}</div></div>
@@ -740,19 +742,19 @@ function scene(color){
     <!-- carte che volano -->
     <g class="${reduce?'':'bob'}">
       <g transform="rotate(-14 205 120)"><rect x="180" y="86" width="52" height="70" rx="8" fill="url(#card)"/><path d="M206 130c-9-7-14-11-14-17a7 7 0 0 1 14-2a7 7 0 0 1 14 2c0 6-5 10-14 17z" fill="#E46F5B"/></g>
-      <g transform="rotate(12 455 110)"><rect x="430" y="76" width="52" height="70" rx="8" fill="url(#card)"/><path d="M456 96l5 10 11 1.5-8 7.5 2 11-10-5.5-10 5.5 2-11-8-7.5 11-1.5z" fill="#F4B63F"/></g>
+      <g transform="rotate(12 455 110)"><rect x="430" y="76" width="52" height="70" rx="8" fill="url(#card)"/><path d="M456 96l5 10 11 1.5-8 7.5 2 11-10-5.5-10 5.5 2-11-8-7.5 11-1.5z" fill="#EF4444"/></g>
       <g transform="rotate(-6 470 210)"><rect x="448" y="180" width="46" height="62" rx="8" fill="url(#card)"/><circle cx="471" cy="207" r="12" fill="none" stroke="${color}" stroke-width="3"/><circle cx="467" cy="204" r="1.8" fill="${color}"/><circle cx="475" cy="204" r="1.8" fill="${color}"/><path d="M465 211q6 5 12 0" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round"/></g>
     </g>
     <!-- onda -->
     <path d="M0 318 q75 -30 150 0 t150 0 t150 0 t150 0 V380 H0Z" fill="#fff" opacity=".14"/>
     <path d="M0 340 q75 -24 150 0 t150 0 t150 0 t150 0 V380 H0Z" fill="#fff" opacity=".2"/>
     <!-- blocco esagonale su cui è seduta -->
-    <polygon points="${hexPts(330,312,92)}" fill="#0E3A4A" opacity=".55"/>
-    <polygon points="${hexPts(330,304,92)}" fill="#F4B63F"/>
-    <polygon points="${hexPts(330,304,70)}" fill="none" stroke="#0E3A4A" stroke-opacity=".35" stroke-width="3" stroke-dasharray="7 8"/>
+    <polygon points="${hexPts(330,312,92)}" fill="#0B1220" opacity=".55"/>
+    <polygon points="${hexPts(330,304,92)}" fill="#EF4444"/>
+    <polygon points="${hexPts(330,304,70)}" fill="none" stroke="#0B1220" stroke-opacity=".35" stroke-width="3" stroke-dasharray="7 8"/>
     <!-- gambe -->
-    <path d="M300 238 q-8 34 -34 46" stroke="#21455A" stroke-width="24" stroke-linecap="round" fill="none"/>
-    <path d="M352 238 q10 34 38 44" stroke="#21455A" stroke-width="24" stroke-linecap="round" fill="none"/>
+    <path d="M300 238 q-8 34 -34 46" stroke="#1E293B" stroke-width="24" stroke-linecap="round" fill="none"/>
+    <path d="M352 238 q10 34 38 44" stroke="#1E293B" stroke-width="24" stroke-linecap="round" fill="none"/>
     <ellipse cx="258" cy="288" rx="18" ry="10" fill="#fff"/><ellipse cx="398" cy="286" rx="18" ry="10" fill="#fff"/>
     <!-- busto (felpa) -->
     <path d="M292 172 q34 -18 72 0 l8 72 q-44 14 -88 0z" fill="#fff"/>
@@ -795,16 +797,16 @@ function renderGame(){
   const i = currentWeek(), w = WEEKS[i], done = state.done > i, ph = PHASES[w.col];
   const next = i+1 < WEEKS.length ? `Il prossimo gioco si apre ${fmtDay(unlockDate(i+1))}` : "È l'ultimo blocco della tua onda";
   const g = $("#game");
-  g.style.background = ph.color;
+  g.style.background = "#0B1220";
   if(state.done >= WEEKS.length){
-    g.style.background = "#0E3A4A";
+    g.style.background = "#0B1220";
     g.innerHTML = `<div class="game-text">
         <span class="game-chip">Tutti i 10 giochi completati</span>
         <h2 id="gameTitle">Sei arrivata in vetta</h2>
         <p class="game-hook">Hai allenato tutti i tuoi superpoteri, dall'Isola del Futuro alla Vetta del Coraggio.</p>
         <div class="game-foot"><a class="btn btn-play" href="corsi-formazione.html#coaching-school">Scopri la Coaching School</a><button class="btn btn-ghost" id="gameGo">Rileggi il tuo book</button></div>
       </div>
-      <div class="game-art" style="--ph:#0E3A4A"><img src="${WEEKS[9].img}" alt="La Vetta del Coraggio"></div>`;
+      <div class="game-art" style="--ph:#0B1220"><img src="${WEEKS[9].img}" alt="La Vetta del Coraggio"></div>`;
     $("#gameGo").onclick = () => openBook(0);
     return;
   }
@@ -821,7 +823,7 @@ function renderGame(){
       </div>
       <p class="game-note">${w.min} minuti · ${w.age} · +10 punti · ${next}</p>
     </div>
-    <div class="game-art" style="--ph:${ph.color}"><img src="${w.img}" alt="Immagine del gioco ${w.ex}"></div>`;
+    <div class="game-art" style="--ph:#0B1220"><img src="${w.img}" alt="Immagine del gioco ${w.ex}"></div>`;
   $("#gameGo").onclick = () => playGame(i);
 }
 
@@ -895,7 +897,7 @@ function renderMap(){
   let g = `<defs>
       <filter id="feather" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16"/></filter>
       <mask id="litMask" maskUnits="userSpaceOnUse" x="0" y="0" width="${MAP_W}" height="${MAP_H}"><g filter="url(#feather)">${mask}</g></mask>
-      <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#0E3A4A" flood-opacity=".3"/></filter>
+      <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#0B1220" flood-opacity=".3"/></filter>
     </defs>
     <image href="img/mappa-grigia.png" width="${MAP_W}" height="${MAP_H}"/>
     <image href="img/mappa-colori.png" width="${MAP_W}" height="${MAP_H}" mask="url(#litMask)"/>`;
@@ -904,41 +906,41 @@ function renderMap(){
     const w = WEEKS[i], [x,y] = p.m, isDone = i < done, isOpen = i < unlocked, isCur = isOpen && !isDone && i === cur, locked = !isOpen;
     g += `<g class="stop ${locked?'locked':''}" data-i="${i}" tabindex="0" role="button" aria-label="${w.ex}, ${w.n}: ${isDone?'completato, apri la pagina del book':isCur?'gioco di questa settimana':locked?'si scopre '+fmtDay(unlockDate(i)):'aperto'}">
       <ellipse cx="${p.zone[0]}" cy="${p.zone[1]}" rx="${p.zone[2]*.8}" ry="${p.zone[3]*.8}" fill="transparent"/>`;
-    if(isCur && !reduce) g += `<circle class="pulse" cx="${x}" cy="${y}" r="22" fill="#F4B63F"/>`;
+    if(isCur && !reduce) g += `<circle class="pulse" cx="${x}" cy="${y}" r="22" fill="#EF4444"/>`;
     if(isDone){
-      g += `<circle class="medal" cx="${x}" cy="${y}" r="15" fill="#F4B63F" stroke="#fff" stroke-width="2.5" filter="url(#soft)"/>
+      g += `<circle class="medal" cx="${x}" cy="${y}" r="15" fill="#EF4444" stroke="#fff" stroke-width="2.5" filter="url(#soft)"/>
         <path d="M${x} ${y-8} l2.5 5.2 5.6 .8 -4.1 3.9 1 5.6 -5 -2.7 -5 2.7 1 -5.6 -4.1 -3.9 5.6 -.8z" fill="#fff"/>`;
     } else if(isOpen){
-      g += `<circle class="medal" cx="${x}" cy="${y}" r="${isCur?18:15}" fill="#0E3A4A" stroke="#F4B63F" stroke-width="3" filter="url(#soft)"/>
-        <text x="${x}" y="${y+5.5}" text-anchor="middle" font-family="Bricolage Grotesque, system-ui" font-weight="800" font-size="16" fill="#fff">${i+1}</text>`;
+      g += `<circle class="medal" cx="${x}" cy="${y}" r="${isCur?18:15}" fill="#0B1220" stroke="#EF4444" stroke-width="3" filter="url(#soft)"/>
+        <text x="${x}" y="${y+5.5}" text-anchor="middle" font-family="Inter, system-ui" font-weight="800" font-size="16" fill="#fff">${i+1}</text>`;
     } else {
-      g += `<circle class="medal" cx="${x}" cy="${y}" r="13" fill="#EEF2F2" stroke="#fff" stroke-width="2.5" filter="url(#soft)"/>
+      g += `<circle class="medal" cx="${x}" cy="${y}" r="13" fill="#F1F5F9" stroke="#fff" stroke-width="2.5" filter="url(#soft)"/>
         <rect x="${x-4.5}" y="${y-1.5}" width="9" height="7.5" rx="1.5" fill="#9AAEB0"/><path d="M${x-2.7} ${y-1.5} v-2.6 a2.7 2.7 0 0 1 5.4 0 v2.6" fill="none" stroke="#9AAEB0" stroke-width="1.6"/>`;
     }
     // etichetta: nome del gioco per i luoghi raggiunti, data per quelli da scoprire
     const txt = locked ? (i===unlocked ? "si scopre "+fmtDay(unlockDate(i)).split(" ")[0] : "dal "+unlockDate(i).toLocaleDateString('it-IT',{day:'numeric',month:'short'})) : w.ex;
     const tw = txt.length*5.9 + 16, ty = y + (isCur?24:20);
     g += `<rect x="${x-tw/2}" y="${ty}" width="${tw}" height="18" rx="9" fill="${locked?'rgba(255,255,255,.85)':'#fff'}" filter="url(#soft)"/>
-      <text x="${x}" y="${ty+12.5}" text-anchor="middle" font-family="Figtree, system-ui" font-size="10.5" font-weight="700" fill="${locked?'#6F8A8C':'#0E3A4A'}">${txt}</text>
+      <text x="${x}" y="${ty+12.5}" text-anchor="middle" font-family="Inter, system-ui" font-size="10.5" font-weight="700" fill="${locked?'#6F8A8C':'#0B1220'}">${txt}</text>
     </g>`;
   });
 
   if(!complete){
     const [x,y] = MAP_SPOTS[cur].m, tx = x + 30, ty = y - 18;
     g += `<g class="${reduce?'':'bob'}" pointer-events="none">
-      <path d="M${tx} ${ty+24} c-4 -6 -15 -12 -15 -22 a15 15 0 0 1 30 0 c0 10 -11 16 -15 22z" fill="#0E3A4A" filter="url(#soft)"/>
+      <path d="M${tx} ${ty+24} c-4 -6 -15 -12 -15 -22 a15 15 0 0 1 30 0 c0 10 -11 16 -15 22z" fill="#0B1220" filter="url(#soft)"/>
       <clipPath id="pinc"><circle cx="${tx}" cy="${ty}" r="10"/></clipPath>
-      <circle cx="${tx}" cy="${ty}" r="10" fill="#0A2B37"/><rect x="${tx-11}" y="${ty+1}" width="22" height="11" fill="#7FC1BB" clip-path="url(#pinc)"/>
-      <circle cx="${tx}" cy="${ty}" r="10" fill="none" stroke="#F4B63F" stroke-width="2"/>
-      <rect x="${tx-15}" y="${ty-34}" width="30" height="16" rx="8" fill="#F4B63F"/><text x="${tx}" y="${ty-22.5}" text-anchor="middle" font-family="Figtree, system-ui" font-size="10" font-weight="800" fill="#0E3A4A">Tu</text>
+      <circle cx="${tx}" cy="${ty}" r="10" fill="#070D18"/><rect x="${tx-11}" y="${ty+1}" width="22" height="11" fill="#FCA5A5" clip-path="url(#pinc)"/>
+      <circle cx="${tx}" cy="${ty}" r="10" fill="none" stroke="#EF4444" stroke-width="2"/>
+      <rect x="${tx-15}" y="${ty-34}" width="30" height="16" rx="8" fill="#EF4444"/><text x="${tx}" y="${ty-22.5}" text-anchor="middle" font-family="Inter, system-ui" font-size="10" font-weight="800" fill="#0B1220">Tu</text>
     </g>`;
   } else {
-    let conf = ""; const cols = ["#F4B63F","#E8447A","#5B5FC7","#1C7C7D","#fff"];
+    let conf = ""; const cols = ["#EF4444","#E8447A","#5B5FC7","#DC2626","#fff"];
     for(let k=0;k<70;k++){ const cx=(k*137)%MAP_W, cy=(k*71)%MAP_H; conf += `<rect x="${cx}" y="${cy}" width="${5+(k%3)*2}" height="${3+(k%2)*2}" rx="1" fill="${cols[k%5]}" transform="rotate(${(k*47)%180} ${cx} ${cy})" ${reduce?'':`class="tw" style="animation-delay:${(k%9)*.2}s"`}/>`; }
     g += `<g pointer-events="none">${conf}
-      <g filter="url(#soft)"><rect x="${MAP_W/2-150}" y="18" width="300" height="60" rx="30" fill="#0E3A4A"/>
-      <text x="${MAP_W/2}" y="44" text-anchor="middle" font-family="Bricolage Grotesque, system-ui" font-size="20" font-weight="800" fill="#F4B63F">Mappa completata!</text>
-      <text x="${MAP_W/2}" y="64" text-anchor="middle" font-family="Figtree, system-ui" font-size="12.5" font-weight="600" fill="#fff">Hai allenato tutti e 10 i superpoteri</text></g></g>`;
+      <g filter="url(#soft)"><rect x="${MAP_W/2-150}" y="18" width="300" height="60" rx="30" fill="#0B1220"/>
+      <text x="${MAP_W/2}" y="44" text-anchor="middle" font-family="Inter, system-ui" font-size="20" font-weight="800" fill="#EF4444">Mappa completata!</text>
+      <text x="${MAP_W/2}" y="64" text-anchor="middle" font-family="Inter, system-ui" font-size="12.5" font-weight="600" fill="#fff">Hai allenato tutti e 10 i superpoteri</text></g></g>`;
   }
 
   host.innerHTML = `<svg id="map" viewBox="0 0 ${MAP_W} ${MAP_H}" role="group" aria-label="Mappa dei 10 giochi">${g}</svg>`;
@@ -982,12 +984,12 @@ function drawBook(dir){
     sp.innerHTML = `<div class="cover"><div class="cover-back"></div>
       <div class="cover-front">
         <div>
-          <svg width="44" height="44" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#F4B63F"/><path d="M3 17c3-4 6-4 9 0s6 4 9 0 4-3 6-1" stroke="#0E3A4A" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
+          <svg width="44" height="44" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#EF4444"/><path d="M3 17c3-4 6-4 9 0s6 4 9 0 4-3 6-1" stroke="#0B1220" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
           <h2>Il mio book dell'intelligenza emotiva</h2>
           <p>I 10 blocchi della matrice Wave.</p>
         </div>
         <div class="owner">Il book di Giulia · ${done} pagine scritte su ${WEEKS.length}</div>
-        <svg class="cw" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 q50 -30 100 0 t100 0 t100 0 t100 0 V90 H0Z" fill="#14506A"/><path d="M0 62 q50 -22 100 0 t100 0 t100 0 t100 0 V90 H0Z" fill="#1C7C7D"/></svg>
+        <svg class="cw" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 q50 -30 100 0 t100 0 t100 0 t100 0 V90 H0Z" fill="#162033"/><path d="M0 62 q50 -22 100 0 t100 0 t100 0 t100 0 V90 H0Z" fill="#DC2626"/></svg>
       </div></div>`;
   } else if(bookView === 1){
     sp.innerHTML = `<div class="page l">
@@ -1096,7 +1098,7 @@ function openWelcome(k){
   const w = WELCOME[k];
   $("#dlgWelcomeBody").innerHTML = `
     <button class="dlg-close" data-close aria-label="Chiudi">×</button>
-    <svg width="64" height="64" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#F4B63F"/><path d="M3 17c3-4 6-4 9 0s6 4 9 0 4-3 6-1" stroke="#0E3A4A" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
+    <svg width="64" height="64" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#EF4444"/><path d="M3 17c3-4 6-4 9 0s6 4 9 0 4-3 6-1" stroke="#0B1220" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
     <h2 style="margin:18px 0 10px">${w.h}</h2>
     <p class="lead">${w.p}</p>
     <button class="btn btn-sun" id="welcomeGo">${w.b}</button>`;
@@ -1113,7 +1115,7 @@ $("#openProfile").onclick = () => { bindClose($("#dlgProfile")); $("#dlgProfile"
 const QA = [
   ["Quando arriva il prossimo gioco?", ()=>`Ogni lunedì si apre un nuovo blocco. Il prossimo si apre ${state.unlocked<WEEKS.length?fmtDay(unlockDate(state.unlocked)):"—"} e ti mandiamo una mail.`],
   ["Come cresce il mio avatar?", ()=>"Guadagni punti onda con gli allenamenti (10), gli eventi a cui partecipi (20), la Wave Analisi (20) e ogni amico che ti valuta (10)."],
-  ["Quali sono i prossimi eventi?", ()=>"Il 10 dicembre c'è “Fuori dalla gabbia” a Bologna, il 20 marzo lo Sprint alla Cervia Marathon e il 29 maggio AllenaMenti ai Giardini Margherita di Bologna."],
+  ["Quali sono i prossimi eventi?", ()=>"Il 22 gennaio c'è il corso “Il sonno è un tuo super potere” a Bologna, il 20 marzo lo Sprint alla Cervia Marathon e il 29 maggio AllenaMenti ai Giardini Margherita di Bologna."],
   ["Quale corso fa per me?", ()=>"Dal tuo profilo, l'area con più margine è Riconoscere emozioni. Ti consiglio il corso on-demand “Leggere le emozioni”. Se vuoi un percorso lungo c'è il percorso ValueMaker."],
 ];
 function chatMsg(t,who){ const d=document.createElement("div"); d.className="msg "+who; d.textContent=t; $("#chatBody").appendChild(d); $("#chatBody").scrollTop=1e6; }
@@ -1140,7 +1142,9 @@ function setState(i){
 }
 $$(".demo-seg button").forEach(b=>b.onclick=()=>setState(+b.dataset.state));
 
+function greeting(){ const h=new Date().getHours(); return h<12?"Buongiorno":h<18?"Buon pomeriggio":"Buonasera"; }
 function renderAll(){
+  $("#hello").textContent = `${greeting()}, Giulia`;
   $("#helloSub").textContent = state.sub;
   renderAvatar(); renderRadar(); renderGame(); renderMap(); renderRef();
   $("#course").hidden = state.done < 7;
