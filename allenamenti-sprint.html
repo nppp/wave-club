@@ -156,7 +156,7 @@ Object.entries(groups).forEach(([city, evs])=>{
     html:`<span class="pin ${next?'next':''}" style="width:${size}px;height:${size}px">${n>1?n:''}</span>`});
   const rows = evs.map(([d,t,p,k,,,nx])=>`<div class="tip-row"><span class="tip-k ${nx?'next':''}">${nx?'In arrivo · ':''}${k} · ${d}</span><b>${t}</b><span>${p}</span></div>`).join("");
   L.marker([lat,lng], {icon, keyboard:true, title:city}).addTo(map)
-    .bindTooltip(`<div class="tip">${n>1?`<span class="tip-city">${city} · ${n} eventi</span>`:''}${rows}</div>`, {direction:"top", offset:[0,-size/2], opacity:1});
+    .bindTooltip(`<div class="tip">${n>1?`<span class="tip-city">${city} · ${n} eventi</span>`:''}${rows}</div>`, n>1 ? {direction:"right", offset:[size/2+4,0], opacity:1} : {direction:"top", offset:[0,-size/2], opacity:1});
   pts.push([lat,lng]);
 });
 map.fitBounds(pts, {padding:[40,40]});
