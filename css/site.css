@@ -293,3 +293,8 @@ dialog.reg::backdrop{background:rgba(2,8,23,.6);backdrop-filter:blur(3px)}
 .tip .tip-k{font-weight:700;color:var(--ink-2);font-size:.72rem}
 .tip .tip-k.next{color:var(--red)}
 @media (max-width:640px){.italy-map{height:420px}}
+.pin{display:grid;place-items:center;border-radius:50%;background:#0F172A;color:#fff;font-weight:700;font-size:.8rem;box-shadow:0 0 0 3px #fff,0 4px 10px rgba(2,8,23,.35)}
+.pin.next{background:var(--red)}
+.tip-row{display:grid;gap:1px;padding:6px 0;border-top:1px solid var(--line)}
+.tip-row:first-child,.tip-city + .tip-row{border-top:0;padding-top:0}
+.tip .tip-city{font-weight:800;color:var(--ink-2);font-size:.85rem;margin-bottom:4px}

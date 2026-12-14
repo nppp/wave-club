@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="css/site.css?v=5">
+<link rel="stylesheet" href="css/site.css?v=6">
 </head>
 <body data-page="allenamenti">
 
@@ -142,10 +142,21 @@ const EVENTS = [
 ];
 const map = L.map("italyMap", {scrollWheelZoom:false, zoomControl:true}).setView([44.6, 9.9], 7);
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:18, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+// eventi nella stessa città = un solo punto, con tutti gli eventi nel riquadro
+const groups = {};
+EVENTS.forEach(e=>{
+  const city = /Bologna/.test(e[2]) ? "Bologna" : /Genova/.test(e[2]) && !/Scoffera/.test(e[2]) ? "Genova" : e[1];
+  (groups[city] = groups[city] || []).push(e);
+});
 const pts = [];
-EVENTS.slice().reverse().forEach(([d,t,p,k,lat,lng,next])=>{
-  const m = L.circleMarker([lat,lng], {radius: next?11:8, color:"#fff", weight:2.5, fillColor: next?"#EF4444":"#0F172A", fillOpacity:1}).addTo(map);
-  m.bindTooltip(`<div class="tip"><span class="tip-k ${next?'next':''}">${next?'In arrivo · ':''}${k}</span><b>${t}</b><span>${d}</span><span>${p}</span></div>`, {direction:"top", offset:[0,-8], opacity:1});
+Object.entries(groups).forEach(([city, evs])=>{
+  const lat = evs.reduce((a,e)=>a+e[4],0)/evs.length, lng = evs.reduce((a,e)=>a+e[5],0)/evs.length;
+  const next = evs.some(e=>e[6]), n = evs.length, size = n>1 ? 30 : (next ? 22 : 16);
+  const icon = L.divIcon({className:"", iconSize:[size,size], iconAnchor:[size/2,size/2],
+    html:`<span class="pin ${next?'next':''}" style="width:${size}px;height:${size}px">${n>1?n:''}</span>`});
+  const rows = evs.map(([d,t,p,k,,,nx])=>`<div class="tip-row"><span class="tip-k ${nx?'next':''}">${nx?'In arrivo · ':''}${k} · ${d}</span><b>${t}</b><span>${p}</span></div>`).join("");
+  L.marker([lat,lng], {icon, keyboard:true, title:city}).addTo(map)
+    .bindTooltip(`<div class="tip">${n>1?`<span class="tip-city">${city} · ${n} eventi</span>`:''}${rows}</div>`, {direction:"top", offset:[0,-size/2], opacity:1});
   pts.push([lat,lng]);
 });
 map.fitBounds(pts, {padding:[40,40]});
