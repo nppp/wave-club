@@ -1281,7 +1281,7 @@ function carGo(i, smooth=true){
   $$("#carDots button").forEach((b,k)=>b.setAttribute("aria-current", k===carI));
 }
 function carAuto(){ clearInterval(carT); if(!reduce) carT = setInterval(()=>carGo(carI+1), 4500); }
-$("#car").innerHTML = PRODOTTI.map(p=>`<article class="prod"><div class="prod-art"><img src="img/shop/${p.img}" alt="${p.t}" loading="lazy"></div><h3>${p.t}</h3><p>${p.d}</p>
+$("#car").innerHTML = PRODOTTI.map(p=>`<article class="prod"><div class="prod-art"><img src="img/shop/${p.img}?v=4" alt="${p.t}" loading="lazy"></div><h3>${p.t}</h3><p>${p.d}</p>
   <a class="prod-link" href="${p.url}" ${p.presto?'data-toast="Il link di vendita arriva a breve"':'target="_blank" rel="noopener"'}>${p.cta} ↗</a></article>`).join("");
 $("#carDots").innerHTML = PRODOTTI.map((p,k)=>`<button type="button" aria-label="${p.t}"></button>`).join("");
 $$("#carDots button").forEach((b,k)=>b.onclick=()=>{ carGo(k); carAuto(); });
