@@ -266,14 +266,13 @@ section{scroll-margin-top:20px}
 .car-dots button[aria-current="true"]{background:var(--sun);width:22px;border-radius:999px}
 .car-arrows{display:flex;gap:6px}
 .car-arrows button{width:36px;height:36px;border-radius:50%;border:1px solid #E2E8F0;background:#fff;color:var(--sea);font-size:18px;cursor:pointer}
-.wu-row{background:var(--sea);color:#fff;border-radius:var(--r-md);padding:16px 18px;margin:4px 0 8px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center}
-.wu-body{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
-.wu-date{background:#fff;border-radius:10px;padding:8px 0;align-self:center}
-.wu-date small{display:block;line-height:1.25;color:var(--sea);font-size:.68rem}
-.wu-btn{background:var(--sun);color:#fff;font-weight:800;font-size:.95rem;padding:7px 16px;border-radius:999px;text-decoration:none;white-space:nowrap}
-.wu-btn:hover{background:#F87171}
-.wu-row p{margin:0;font-size:.9rem;color:#CBD5E1}
-.wu-link{color:var(--tide-soft);font-weight:600;font-size:.9rem}
+.wu-row{grid-template-columns:56px minmax(0,1fr) auto;background:#FEF2F2;border:1.5px solid #FCA5A5;border-radius:var(--r-md);padding:12px;margin:2px 0 6px;color:inherit;text-decoration:none;box-shadow:0 10px 24px -16px rgba(239,68,68,.7)}
+.wu-row:hover{border-color:var(--sun)}
+.wu-row + .ev{border-top:0}
+.wu-date{background:var(--sun)}
+.wu-date small{display:block;line-height:1.25;color:#fff;font-size:.66rem;font-weight:700}
+.wu-body h4{font-size:1.05rem;font-weight:800}
+.wu-btn{background:var(--sun);color:#fff;font-weight:700;font-size:.82rem;padding:7px 14px;border-radius:999px;white-space:nowrap}
 .join p{color:var(--muted);margin:6px 0 14px}
 .join form{display:grid;gap:10px}
 .join label{font-size:.85rem;font-weight:600;display:grid;gap:4px}
@@ -1244,13 +1243,11 @@ function renderEvents(tab){
     return;
   }
   const list = tab==="miei" ? EVENTS_COURSES : EVENTS_LIVE;
-  const wu = tab==="vicino" && !state.waveup ? `<div class="wu-row">
+  const wu = tab==="vicino" && !state.waveup ? `<a class="ev wu-row" href="#" data-toast="Qui si apre la pagina di iscrizione al Wave Up">
     <div class="date wu-date"><small>Data<br>in arrivo</small></div>
-    <div class="wu-body">
-      <a class="wu-btn" href="#" data-toast="Qui si apre la pagina di iscrizione al Wave Up">Wave Up</a>
-      <p>La giornata dal vivo con la community.</p>
-      <a class="wu-link" href="#" data-toast="Qui si apre la pagina di iscrizione al Wave Up">Iscriviti</a>
-    </div></div>` : '';
+    <div class="wu-body"><h4>Wave Up</h4>
+      <p><span class="tag">Evento live</span>La giornata dal vivo con la community</p></div>
+    <span class="wu-btn">Iscriviti</span></a>` : '';
   $("#evList").innerHTML = wu + list.map(e=>`<div class="ev">
     <div class="date"><b>${e.d}</b><small>${e.m}</small></div>
     <div><h4>${e.t}</h4><p><span class="tag">${e.tag}</span>${e.p}</p></div></div>`).join("");
