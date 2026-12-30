@@ -257,6 +257,8 @@ section{scroll-margin-top:20px}
 .prod-art svg{display:block;width:100%;height:100%}
 .prod h3{font-size:1.1rem;margin:12px 0 4px}
 .prod p{font-size:.9rem;color:var(--muted);margin:0}
+.prod-art img{display:block;width:100%;height:100%}
+.prod-link{display:inline-block;margin-top:8px;font-weight:700;font-size:.9rem;color:var(--tide);text-underline-offset:3px}
 .car-nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .car-dots{display:flex;gap:6px}
 .car-dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:#E2E8F0;cursor:pointer}
@@ -559,7 +561,7 @@ dialog.drawer{margin:0 0 0 auto;height:100vh;max-height:100vh;border-radius:var(
 
       <section class="shop" aria-labelledby="shopTitle">
         <h2 id="shopTitle">Dalla community</h2>
-        <p class="lead">Libri, giochi e carte per allenare le emozioni anche a casa.</p>
+        <p class="lead">Libri, quaderni, giochi e carte per allenare le emozioni anche a casa.</p>
         <div class="car" id="car" tabindex="0" aria-label="Prodotti di Value Makers"></div>
         <div class="car-nav">
           <div class="car-dots" id="carDots"></div>
@@ -1262,6 +1264,7 @@ $("#copyRef").onclick = () => { copy($("#refLink").value); toast("Link copiato")
 const WAVE = (y,c) => `<path d="M0 ${y} q40 -16 80 0 t80 0 t80 0 t80 0 V300 H0Z" fill="${c}"/>`;
 const PRODOTTI = [
   {t:"Usa i tuoi superpoteri", d:"Il libro di Simone Sistici sul metodo Wave e l’intelligenza emotiva.",
+   url:"https://www.amazon.it/s?k=usa+i+tuoi+superpoteri", cta:"Acquista su Amazon",
    art:`<svg viewBox="0 0 320 240" aria-hidden="true"><rect width="320" height="240" fill="#FCE7E2"/>
      <rect x="104" y="28" width="120" height="176" rx="6" fill="#0B1220" transform="rotate(-6 164 116)"/>
      <g transform="rotate(-6 164 116)"><rect x="108" y="32" width="112" height="168" rx="4" fill="#EF4444"/>
@@ -1270,26 +1273,28 @@ const PRODOTTI = [
      <path d="M112 160 q18 -12 36 0 t36 0 t36 0" stroke="#0B1220" stroke-width="5" fill="none" stroke-linecap="round"/>
      <path d="M112 176 q18 -12 36 0 t36 0 t36 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>
      <text x="164" y="192" text-anchor="middle" font-family="Inter,system-ui" font-size="8" fill="#fff">Simone Sistici</text></g></svg>`},
-  {t:"Il gioco in scatola", d:"Un gioco da tavolo per allenare le emozioni insieme, in famiglia o con gli amici.",
-   art:`<svg viewBox="0 0 320 240" aria-hidden="true"><rect width="320" height="240" fill="#E6EEF9"/>
-     <polygon points="70,110 170,70 260,105 160,148" fill="#EF4444"/><polygon points="70,110 160,148 160,200 70,160" fill="#B91C1C"/><polygon points="160,148 260,105 260,155 160,200" fill="#0B1220"/>
-     <path d="M100 112 q15 -8 30 0 t30 0 t30 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" transform="skewY(-8)"/>
-     <circle cx="238" cy="62" r="13" fill="#fff" stroke="#0B1220" stroke-width="3"/><circle cx="234" cy="58" r="2.2" fill="#0B1220"/><circle cx="242" cy="66" r="2.2" fill="#0B1220"/>
-     <circle cx="62" cy="62" r="10" fill="#F59E0B"/><rect x="56" y="70" width="12" height="16" rx="4" fill="#F59E0B"/></svg>`},
-  {t:"Il mazzo di carte", d:"Carte delle emozioni per fare domande, raccontarsi e ascoltare.",
-   art:`<svg viewBox="0 0 320 240" aria-hidden="true"><rect width="320" height="240" fill="#FDF1DC"/>
-     <rect x="96" y="56" width="82" height="118" rx="10" fill="#0B1220" transform="rotate(-14 137 115)"/>
-     <rect x="122" y="50" width="82" height="118" rx="10" fill="#fff" stroke="#E2E8F0" transform="rotate(-2 163 109)"/>
-     <rect x="148" y="52" width="82" height="118" rx="10" fill="#EF4444" transform="rotate(12 189 111)"/>
-     <g transform="rotate(12 189 111)"><path d="M189 128c-12-9-18-14-18-21a9 9 0 0 1 18-3a9 9 0 0 1 18 3c0 7-6 12-18 21z" fill="#fff"/></g>
-     <g transform="rotate(-2 163 109)"><circle cx="163" cy="104" r="16" fill="none" stroke="#0B1220" stroke-width="3"/><path d="M155 110q8 7 16 0" stroke="#0B1220" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg>`},
-  {t:"Il grande libro degli allenamenti", d:"Gli esercizi AllenaMenti raccolti in un libro, per allenarsi un po’ ogni giorno.",
+  {t:"Il grande Manuale degli AllenaMenti", d:"Gli esercizi AllenaMenti raccolti in un manuale, per allenare l’intelligenza emotiva.",
+   url:"https://www.amazon.it/dp/B0HXSLL25L", cta:"Acquista su Amazon",
    art:`<svg viewBox="0 0 320 240" aria-hidden="true"><rect width="320" height="240" fill="#E8F3EE"/>
      <path d="M70 70 q45 -14 90 6 v118 q-45 -20 -90 -6z" fill="#fff" stroke="#0B1220" stroke-width="3"/>
      <path d="M250 70 q-45 -14 -90 6 v118 q45 -20 90 -6z" fill="#fff" stroke="#0B1220" stroke-width="3"/>
      <path d="M84 98 q30 -8 62 4 M84 116 q30 -8 62 4 M84 134 q30 -8 62 4" stroke="#CBD5E1" stroke-width="4" fill="none" stroke-linecap="round"/>
      <polygon points="205,92 214,110 234,112 219,125 223,145 205,135 187,145 191,125 176,112 196,110" fill="#EF4444"/>
-     <text x="160" y="52" text-anchor="middle" font-family="Inter,system-ui" font-size="14" font-weight="800" fill="#0B1220">ALLENAMENTI</text></svg>`},
+     <text x="160" y="52" text-anchor="middle" font-family="Inter,system-ui" font-size="14" font-weight="800" fill="#0B1220">IL GRANDE MANUALE</text></svg>`},
+  {t:"Il Quaderno degli Allenamenti", d:"Il quaderno per scrivere, fare gli esercizi e seguire i tuoi progressi.",
+   url:"https://www.amazon.it/dp/B0HXWKL638", cta:"Acquista su Amazon",
+   art:`<svg viewBox="0 0 320 240" aria-hidden="true"><rect width="320" height="240" fill="#EEF0FB"/>
+     <rect x="104" y="34" width="120" height="170" rx="8" fill="#0B1220" transform="rotate(5 164 119)"/>
+     <g transform="rotate(5 164 119)"><rect x="108" y="38" width="112" height="162" rx="6" fill="#fff"/>
+     <g fill="#0B1220">${[0,1,2,3,4,5,6].map(k=>`<circle cx="114" cy="${54+k*22}" r="3.5"/>`).join("")}</g>
+     <path d="M128 70 h76 M128 92 h76 M128 114 h60 M128 136 h76 M128 158 h48" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round"/>
+     <path d="M182 152 l30 -30 l8 8 l-30 30 l-11 3z" fill="#EF4444"/></g></svg>`},
+  {t:"AllenaMenti – Il gioco da tavolo", d:"Il gioco da tavolo per allenare le emozioni insieme, in famiglia o con gli amici.",
+   url:"#", cta:"Acquista", presto:true,
+   art:`<img src="img/shop/gioco-da-tavolo.jpg" alt="La scatola del gioco da tavolo AllenaMenti" style="object-fit:contain;background:#EDB083">`},
+  {t:"AllenaMenti – Le carte", d:"Il mazzo di carte AllenaMenti: domande e sfide per raccontarsi e ascoltare.",
+   url:"#", cta:"Acquista", presto:true,
+   art:`<img src="img/shop/carte.jpg" alt="Il mazzo di carte AllenaMenti" style="object-fit:contain;background:#EFAF80">`},
 ];
 let carI = Math.floor(Math.random()*PRODOTTI.length), carT;
 function carGo(i, smooth=true){
@@ -1298,7 +1303,8 @@ function carGo(i, smooth=true){
   $$("#carDots button").forEach((b,k)=>b.setAttribute("aria-current", k===carI));
 }
 function carAuto(){ clearInterval(carT); if(!reduce) carT = setInterval(()=>carGo(carI+1), 4500); }
-$("#car").innerHTML = PRODOTTI.map(p=>`<article class="prod"><div class="prod-art">${p.art}</div><h3>${p.t}</h3><p>${p.d}</p></article>`).join("");
+$("#car").innerHTML = PRODOTTI.map(p=>`<article class="prod"><div class="prod-art">${p.art}</div><h3>${p.t}</h3><p>${p.d}</p>
+  <a class="prod-link" href="${p.url}" ${p.presto?'data-toast="Il link di vendita arriva a breve"':'target="_blank" rel="noopener"'}>${p.cta} ↗</a></article>`).join("");
 $("#carDots").innerHTML = PRODOTTI.map((p,k)=>`<button type="button" aria-label="${p.t}"></button>`).join("");
 $$("#carDots button").forEach((b,k)=>b.onclick=()=>{ carGo(k); carAuto(); });
 $("#carPrev").onclick=()=>{ carGo(carI-1); carAuto(); };
