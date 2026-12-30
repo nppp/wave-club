@@ -266,11 +266,11 @@ section{scroll-margin-top:20px}
 .car-dots button[aria-current="true"]{background:var(--sun);width:22px;border-radius:999px}
 .car-arrows{display:flex;gap:6px}
 .car-arrows button{width:36px;height:36px;border-radius:50%;border:1px solid #E2E8F0;background:#fff;color:var(--sea);font-size:18px;cursor:pointer}
-.wu-row{background:var(--sea);color:#fff;border-radius:var(--r-md);padding:14px 16px;margin:4px 0 8px;display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:center}
-.wu-row .date{background:var(--sun);color:#fff;border-radius:10px;text-align:center;padding:6px 0;font-size:.72rem;font-weight:700;line-height:1.2}
-.wu-row h4{margin:0;font-size:1rem}
-.wu-row p{margin:2px 0 0;font-size:.85rem;color:#CBD5E1}
-.wu-row a{color:var(--tide-soft);font-weight:600;font-size:.85rem}
+.wu-row{background:var(--sea);color:#fff;border-radius:var(--r-md);padding:16px 18px;margin:4px 0 8px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.wu-btn{background:var(--sun);color:#fff;font-weight:800;font-size:.95rem;padding:7px 16px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.wu-btn:hover{background:#F87171}
+.wu-row p{margin:0;font-size:.9rem;color:#CBD5E1}
+.wu-link{color:var(--tide-soft);font-weight:600;font-size:.9rem}
 .join p{color:var(--muted);margin:6px 0 14px}
 .join form{display:grid;gap:10px}
 .join label{font-size:.85rem;font-weight:600;display:grid;gap:4px}
@@ -1241,9 +1241,10 @@ function renderEvents(tab){
     return;
   }
   const list = tab==="miei" ? EVENTS_COURSES : EVENTS_LIVE;
-  const wu = tab==="vicino" && !state.waveup ? `<div class="wu-row"><div class="date">WAVE<br>UP</div>
-    <div><h4>Wave Up</h4><p>La giornata dal vivo con la community. Prossima data in arrivo.</p>
-    <a href="#" data-toast="Qui si apre la pagina del Wave Up per iscriverti">Iscriviti</a></div></div>` : '';
+  const wu = tab==="vicino" && !state.waveup ? `<div class="wu-row">
+    <a class="wu-btn" href="#" data-toast="Qui si apre la pagina di iscrizione al Wave Up">Wave Up</a>
+    <p>La giornata dal vivo con la community. Prossima data in arrivo.</p>
+    <a class="wu-link" href="#" data-toast="Qui si apre la pagina di iscrizione al Wave Up">Iscriviti</a></div>` : '';
   $("#evList").innerHTML = wu + list.map(e=>`<div class="ev">
     <div class="date"><b>${e.d}</b><small>${e.m}</small></div>
     <div><h4>${e.t}</h4><p><span class="tag">${e.tag}</span>${e.p}</p></div></div>`).join("");
