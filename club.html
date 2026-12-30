@@ -156,7 +156,7 @@ section{scroll-margin-top:20px}
 .course .btn-ghost{color:#fff}
 .course .btn-ghost:hover{background:rgba(255,255,255,.12)}
 
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:start}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:stretch}
 
 /* ---------- Book ---------- */
 .book-ov{position:fixed;inset:0;z-index:40;background:radial-gradient(ellipse at center,#162033 0%,#050A14 75%);display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px}
@@ -233,7 +233,8 @@ section{scroll-margin-top:20px}
 .all-link{display:inline-block;margin-top:10px;font-weight:600;color:var(--tide);text-underline-offset:3px}
 
 /* Referral */
-.refer{background:var(--sea);color:#fff;border-radius:var(--r-lg);padding:24px}
+.refer{background:var(--sea);color:#fff;border-radius:var(--r-lg);padding:24px;display:flex;flex-direction:column}
+.refer .all-link{margin-top:auto;padding-top:10px;align-self:flex-start}
 .refer p.lead{color:#CBD5E1;margin:6px 0 14px}
 .copy-row{display:flex;background:#070D18;border-radius:999px;padding:4px;gap:6px}
 .copy-row input{flex:1;min-width:0;background:transparent;border:0;color:#E2E8F0;padding:0 12px;font:inherit;font-size:.88rem}
