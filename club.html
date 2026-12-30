@@ -1240,7 +1240,7 @@ function renderEvents(tab){
   const list = tab==="miei" ? EVENTS_COURSES : EVENTS_LIVE;
   const wu = tab==="vicino" && !state.waveup ? `<div class="wu-row"><div class="date">WAVE<br>UP</div>
     <div><h4>Wave Up</h4><p>La giornata dal vivo con la community. Prossima data in arrivo.</p>
-    <a href="#" data-toast="Qui si apre la pagina del Wave Up, con la prossima data">Scopri il Wave Up</a></div></div>` : '';
+    <a href="#" data-toast="Qui si apre la pagina del Wave Up per iscriverti">Iscriviti</a></div></div>` : '';
   $("#evList").innerHTML = wu + list.map(e=>`<div class="ev">
     <div class="date"><b>${e.d}</b><small>${e.m}</small></div>
     <div><h4>${e.t}</h4><p><span class="tag">${e.tag}</span>${e.p}</p></div></div>`).join("");
