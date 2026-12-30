@@ -33,7 +33,7 @@ button{font:inherit;cursor:pointer}
 .demo{background:#050A14;color:#CBD5E1;font-size:.85rem}
 .demo .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-top:8px;padding-bottom:8px}
 .demo strong{color:var(--sun);font-weight:600}
-.demo-seg{display:inline-flex;background:#111A2B;border-radius:999px;padding:3px}
+.demo-seg{display:inline-flex;flex-wrap:wrap;gap:2px;background:#111A2B;border-radius:18px;padding:3px;max-width:100%}
 .demo-seg button{border:0;background:transparent;color:#CBD5E1;padding:5px 12px;border-radius:999px;font-size:.82rem}
 .demo-seg button[aria-pressed="true"]{background:var(--sun);color:var(--ink);font-weight:600}
 .demo-link{background:none;border:0;color:#CBD5E1;text-decoration:underline;text-underline-offset:3px;font-size:.82rem;padding:4px}
@@ -339,6 +339,80 @@ dialog.drawer{margin:0 0 0 auto;height:100vh;max-height:100vh;border-radius:var(
   .me-btn .nm{display:none}
   .hero{padding-bottom:100px}
 }
+
+/* ---------- Box esercizi sbloccati (sotto la Wave Analisi) ---------- */
+.unlock{background:var(--white);border-radius:var(--r-lg);padding:26px 28px}
+.unlock[hidden]{display:none}
+.unlock .kicker{font-weight:700;color:var(--sun);font-size:.9rem}
+.unlock h2{font-size:1.6rem;margin:4px 0 6px;letter-spacing:-.01em}
+.unlock .lead{color:var(--muted);margin:0 0 18px;max-width:70ch}
+.ex-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ex{border-radius:var(--r-md);overflow:hidden;background:var(--sea);color:#fff;display:flex;flex-direction:column}
+.ex-img{position:relative;aspect-ratio:16/8;background:#162033}
+.ex-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ex-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.ex-why{font-size:.82rem;font-weight:600;color:var(--tide-soft)}
+.ex h3{font-size:1.25rem}
+.ex .comp{font-size:.92rem;color:#CBD5E1}
+.ex-foot{margin-top:auto;padding-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ex.locked{background:#F8FAFC;color:var(--ink);border:2px dashed #CBD5E1;justify-content:center;align-items:flex-start;padding:22px}
+.ex.locked h3{color:var(--ink)}
+.ex.locked p{color:var(--muted);margin:6px 0 14px}
+.badge-done{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.9rem;background:rgba(255,255,255,.16);padding:7px 12px;border-radius:999px}
+@media (max-width:720px){.ex-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- Mappa a livelli ---------- */
+.mappa-box{overflow:hidden;border-radius:14px;background:#F1F5F9}
+.mappa-box.zoom{overflow:auto}
+.stage{position:relative;aspect-ratio:882/614}
+.stage img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+.stage img.luogo{pointer-events:none;animation:appare .8s ease-out both}
+@keyframes appare{from{opacity:0}to{opacity:1}}
+.pin{position:absolute;z-index:2}
+.med{position:absolute;left:0;top:0;transform:translate(-50%,-50%);border-radius:50%;padding:0;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 6px rgba(11,18,32,.3);transition:transform .15s}
+.med:hover,.med:focus-visible{transform:translate(-50%,-50%) scale(1.12)}
+.nome{position:absolute;left:0;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 1px 4px rgba(11,18,32,.18);pointer-events:none}
+.tu{position:absolute;left:0;background:var(--sun);color:#fff;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;transform:translate(-50%,-100%);animation:tu 1.6s ease-in-out infinite;box-shadow:0 2px 6px rgba(11,18,32,.25)}
+@keyframes tu{50%{transform:translate(-50%,calc(-100% - 4px))}}
+.fum{position:absolute;left:0;width:240px;background:var(--sea);color:#fff;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.45;box-shadow:0 8px 24px rgba(11,18,32,.35);z-index:6}
+.fum b,.sotto b{display:block;margin-bottom:4px;font-size:14px}
+.fum a,.sotto a{display:block;width:fit-content;margin-top:10px;background:var(--sun);color:#fff;font-weight:700;padding:6px 12px;border-radius:8px;text-decoration:none}
+.sotto{margin-top:12px;background:var(--sea);color:#fff;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.45}
+.mappa-sub{color:var(--muted);font-size:.95rem;margin:2px 0 14px}
+.zoom-ctl{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted)}
+.zoom-ctl button{width:40px;height:40px;border-radius:10px;border:1px solid #E2E8F0;background:#fff;color:var(--sea);font-size:18px;cursor:pointer}
+.zoom-ctl button:disabled{opacity:.4;cursor:default}
+
+/* ---------- Eroe in viaggio ---------- */
+.eroe{background:var(--sea);color:#fff;border-radius:var(--r-lg);padding:28px 32px 30px;position:relative}
+.eroe h2{color:#fff;font-size:1.65rem}
+.eroe .intro{margin:12px 0 0;font-size:15px;line-height:1.7;color:#CBD5E1}
+.perc-wrap{overflow-x:auto;margin-top:8px}
+.perc{position:relative;min-width:640px;max-width:780px;margin:0 auto}
+.perc svg{display:block;width:100%;height:auto}
+.nodo{cursor:pointer;outline:none}
+.nodo:focus-visible .bordo{stroke:#fff;stroke-width:4}
+.onda{animation:onda 3s linear infinite}
+@keyframes onda{to{transform:translateX(-40px)}}
+.cta{display:flex;justify-content:center;margin-top:4px}
+.cta a{background:var(--sun);color:#fff;font-weight:700;font-size:15px;padding:12px 26px;border-radius:8px;text-decoration:none}
+.tip{position:absolute;width:250px;background:#fff;color:var(--sea);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.45;box-shadow:0 10px 28px rgba(0,0,0,.35);z-index:5;pointer-events:none}
+.tip b{display:block;font-size:14px;margin-bottom:3px}
+.tip .stato{display:block;margin-top:8px;color:#DC2626;font-weight:600}
+
+/* ---------- Inviti: traguardi ---------- */
+.traguardi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;gap:4px;margin:20px 0 6px}
+.trag{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
+.trag i{display:block;border-radius:50%;border:2px dashed #475569;background:transparent}
+.trag.got i{border:0;background:radial-gradient(circle at 35% 30%,#FCA5A5,#EF4444 60%,#B91C1C)}
+.trag b{font-size:.68rem;line-height:1.15;color:#E2E8F0;font-weight:600}
+.trag span{font-size:.66rem;color:#94A3B8}
+.refer .value{font-size:.95rem;color:#CBD5E1;margin-top:14px}
+.refer .count{font-size:.9rem;color:#E2E8F0;margin-top:8px}
+.join details summary{cursor:pointer;list-style:none;display:inline-flex}
+.join details summary::-webkit-details-marker{display:none}
+.join details[open] summary{margin-bottom:14px}
+
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
@@ -352,10 +426,12 @@ dialog.drawer{margin:0 0 0 auto;height:100vh;max-height:100vh;border-radius:var(
   <div class="wrap">
     <span><strong>Prototipo</strong> · simula l'utente:</span>
     <div class="demo-seg" role="group" aria-label="Stato utente">
-      <button data-state="0">Primo accesso</button>
-      <button data-state="1">Dopo la Wave Analisi</button>
-      <button data-state="2">Dopo 8 settimane</button>
-      <button data-state="3">Percorso completato</button>
+      <button data-state="0">Appena iscritta</button>
+      <button data-state="1">Wave Analisi fatta, 1 amico su 3</button>
+      <button data-state="2">3 amici hanno risposto</button>
+      <button data-state="3">Wave Up senza il corso</button>
+      <button data-state="4">Corso acquistato</button>
+      <button data-state="5">Value Maker</button>
     </div>
     <span>Pagina di benvenuto:</span>
     <button class="demo-link" data-welcome="sprint">da uno Sprint</button>
@@ -407,37 +483,38 @@ dialog.drawer{margin:0 0 0 auto;height:100vh;max-height:100vh;border-radius:var(
 
 <main class="wrap">
   <div class="col">
-    <section class="game" id="game" aria-labelledby="gameTitle"></section>
+    <section class="unlock" id="unlock" aria-labelledby="unlockTitle" hidden></section>
 
     <section class="journey" aria-labelledby="mapTitle">
-      <div class="sec-head">
+      <div class="sec-head" style="margin-bottom:0">
         <h2 id="mapTitle">La mappa dei tuoi superpoteri</h2>
       </div>
-      <div class="map-wrap"><div id="mapHost"></div></div>
+      <p class="mappa-sub" id="mappaSub"></p>
+      <div class="mappa-box" id="mbox"><div class="stage" id="stage"></div></div>
+      <div id="sottoMappa"></div>
       <div class="journey-foot">
-        <span id="journeyHint"></span>
-        <button class="btn btn-sea" id="openBook">Apri il tuo book</button>
+        <div class="zoom-ctl"><span>Ingrandisci per esplorare i dettagli</span>
+          <button type="button" id="zm" aria-label="Rimpicciolisci">−</button>
+          <button type="button" id="zp" aria-label="Ingrandisci">+</button>
+          <button type="button" id="zr" aria-label="Torna alla vista intera">↺</button>
+        </div>
+        <button class="btn btn-sun" id="openBook">Apri il tuo book</button>
       </div>
     </section>
 
-    <section class="course" id="course" hidden aria-labelledby="courseTitle">
-      <div>
-        <p class="kicker">Hai completato 7 giochi</p>
-        <h3 id="courseTitle">Impara a leggere le tue emozioni</h3>
-        <p>Il corso on-demand “Leggere le emozioni” riprende gli esercizi che hai già fatto e ti aiuta a riconoscere quello che senti nei momenti difficili, al lavoro e a casa.</p>
-      </div>
-      <div class="course-actions">
-        <a href="#" class="btn btn-sea" data-toast="Qui si apre la scheda del corso">Scopri il corso</a>
-        <a href="corsi-formazione.html#on-demand" class="btn btn-ghost">Esplora tutti i corsi</a>
-      </div>
+    <section class="eroe" aria-labelledby="t-perc" id="card-perc">
+      <h2 id="t-perc">Eroe in viaggio</h2>
+      <p class="intro">L’eroe in viaggio sei tu, che hai scelto di conoscere le tue emozioni e di allenarle, un passo alla volta.<br>Quattro livelli, per scoprirti e capire se questo viaggio fa per te.</p>
+      <div class="perc-wrap"><div class="perc" id="perc"></div></div>
+      <div class="cta" id="cta"></div>
     </section>
 
     <div class="trio">
       <section class="events" id="eventi" aria-labelledby="evTitle">
         <div class="sec-head"><h2 id="evTitle">Prossimi appuntamenti</h2></div>
         <div class="tabs" role="tablist">
-          <button role="tab" aria-selected="true" data-tab="live">Sprint e AllenaMenti</button>
-          <button role="tab" aria-selected="false" data-tab="corsi">Corsi ed eventi live</button>
+          <button role="tab" aria-selected="true" data-tab="vicino">Vicino a te</button>
+          <button role="tab" aria-selected="false" data-tab="miei">A cui sei iscritta</button>
         </div>
         <div id="evList"></div>
         <a class="all-link" href="https://www.valuemakers.it/calendario" target="_blank" rel="noopener">Vedi il calendario completo</a>
@@ -445,17 +522,21 @@ dialog.drawer{margin:0 0 0 auto;height:100vh;max-height:100vh;border-radius:var(
 
       <section class="refer" aria-labelledby="refTitle">
         <h2 id="refTitle">Invita i tuoi amici</h2>
-        <p class="lead">Chi si iscrive con il tuo link entra nel Wave Club. Tu sblocchi un premio a ogni traguardo.</p>
+        <p class="lead">Condividi il tuo link: chi si iscrive entra nel Wave Club e inizia il suo viaggio.</p>
         <div class="copy-row">
           <input id="refLink" value="valuemakers.it/club?invito=giulia-r7k" readonly aria-label="Il tuo link personale">
           <button class="btn btn-sun" id="copyRef">Copia link</button>
         </div>
-        <ol class="path" id="refPath"></ol>
+        <div class="traguardi" id="refPath"></div>
+        <p class="count" id="refCount"></p>
+        <p class="value">Ogni persona che porti fa crescere la community. E fa crescere anche te.</p>
+        <a class="all-link" href="#" data-toast="Qui si apre la pagina Come funziona, con la tabella di sconti e crediti">Come funziona</a>
       </section>
 
       <section class="join" aria-labelledby="joinTitle">
         <h2 id="joinTitle">Vuoi dare una mano alla community?</h2>
         <p>Aiutaci a organizzare Sprint e Allenamenti nella tua città. Lascia i tuoi dati e ti ricontattiamo.</p>
+        <details><summary class="btn btn-sea">Dai una mano</summary>
         <form id="joinForm">
           <label>Città <input name="citta" value="Milano" required></label>
           <label>Come vorresti aiutare
@@ -463,7 +544,7 @@ dialog.drawer{margin:0 0 0 auto;height:100vh;max-height:100vh;border-radius:var(
           </label>
           <label>Due righe su di te <textarea name="note" placeholder="Facoltativo"></textarea></label>
           <button class="btn btn-sea" type="submit">Invia candidatura</button>
-        </form>
+        </form></details>
       </section>
     </div>
   </div>
@@ -518,7 +599,7 @@ dialog.drawer{margin:0 0 0 auto;height:100vh;max-height:100vh;border-radius:var(
     <li><button data-toast="Qui vedi i corsi on-demand acquistati e li segui">I miei corsi <small id="profCourses">0 corsi</small></button></li>
     <li><button data-toast="Qui trovi lo storico degli acquisti e le ricevute">Acquisti <small>Storico</small></button></li>
     <li><button data-toast="Qui vedi i crediti guadagnati con gli inviti">Crediti referral <small id="profCredits">0 amici iscritti</small></button></li>
-    <li><button data-toast="Qui gestisci i consensi e le email settimanali">Privacy e comunicazioni <small>Email attive</small></button></li>
+    <li><button data-toast="Qui gestisci i consensi e le email">Privacy e comunicazioni <small>Email attive</small></button></li>
     <li><button onclick="location.href='index.html'">Esci <small>Torna al sito</small></button></li>
     <li><button class="danger" data-toast="Qui si avvia la cancellazione dell'account, con conferma">Elimina account</button></li>
   </ul>
@@ -538,8 +619,8 @@ const SELF_0   = [70,62,72,55,45,40,60,68,58,66];
 const OTHERS_0 = [74,66,64,60,52,58,72,64,66,70];
 const SELF_8   = [74,70,76,68,60,65,70,72,66,72];
 
-const LEVELS = [0,20,60,120,200]; // soglie di punti per i livelli 1-5
-// Punti: allenamento = 10, evento frequentato = 20, Wave Analisi = 20, amico valutatore = 10
+/* I 4 livelli: sono le stesse tappe di "Eroe in viaggio" */
+const LIVELLI = ["Iscrizione","Wave Analisi + 3 amici","Usa i tuoi superpoteri","Wave Up"];
 
 /* I 10 blocchi della matrice Wave, nell'ordine del corso.
    c = nome dell'area nel radar della Wave Analisi; n = nome nella matrice; col = fase (W, A, V, E) o D = Deep Mind */
@@ -611,23 +692,24 @@ const EVENTS_COURSES = [
   {d:"22",m:"GEN",tag:"Corso",t:"Il sonno è un tuo super potere",p:"Bologna · 10:00–17:00"},
 ];
 
-const REF = [
-  {n:1, prize:"Un allenamento extra sbloccato subito"},
-  {n:3, prize:"Ingresso gratuito a uno Sprint"},
-  {n:5, prize:"Sconto del 30% su un corso on-demand"},
-  {n:10,prize:"Una sessione di coaching individuale"},
-];
+const REF = [1,5,20,50,100]; // traguardi degli inviti (persone portate)
 
-/* Stati simulati */
+/* Stati simulati. sb = luoghi sbloccati, co = esercizi completati (numeri 1-10).
+   Con i dati del radar: voto più basso = 6 (Riconoscere emozioni);
+   distanza maggiore io/altri = ancora 6, quindi si prende la successiva = 7 (Empatia). */
 const STATES = [
-  {analysis:false, done:0, unlocked:1, events:0, friends:0, raters:0,
-   sub:"Benvenuta nel Wave Club. Qui ti alleni una volta a settimana e vedi crescere il tuo profilo emotivo.", daysNext:null},
-  {analysis:true,  done:1, unlocked:2, events:0, friends:0, raters:1,
-   sub:"Il tuo profilo emotivo è pronto. Ora prosegui il percorso con il blocco 2.", daysNext:4},
-  {analysis:true,  done:7, unlocked:8, events:2, friends:3, raters:3, compare:true,
-   sub:"Otto settimane di allenamento. Il tuo radar si è allargato: guarda dove sei cresciuta.", daysNext:3},
-  {analysis:true,  done:10, unlocked:10, events:3, friends:5, raters:4, compare:true, complete:true,
-   sub:"Hai completato tutti i 10 giochi. Hai allenato tutti i tuoi superpoteri.", daysNext:null},
+  {analysis:false, raters:0, corso:false, waveup:false, vm:false, sb:[], co:[], friends:0, miei:false,
+   sub:"Benvenuta nel Wave Club. Inizia dalla Wave Analisi: è gratis e sblocca i tuoi primi esercizi."},
+  {analysis:true, raters:1, corso:false, waveup:false, vm:false, sb:[6], co:[], friends:1, miei:false,
+   sub:"Il tuo profilo emotivo è pronto. Hai sbloccato il tuo primo esercizio."},
+  {analysis:true, raters:3, corso:false, waveup:false, vm:false, sb:[6,7], co:[6], friends:3, miei:true,
+   sub:"Tre amici ti hanno valutato: hai sbloccato il secondo esercizio."},
+  {analysis:true, raters:3, corso:false, waveup:true, vm:false, sb:[6,7], co:[6,7], friends:3, miei:true,
+   sub:"Sei stata al Wave Up: ora conosci la community dal vivo."},
+  {analysis:true, raters:3, corso:true, waveup:false, vm:false, sb:[1,2,3,4,5,6,7,8,9,10], co:[1,2,6,7], friends:5, miei:true,
+   sub:"Con il corso hai sbloccato tutta la mappa dei tuoi superpoteri."},
+  {analysis:true, raters:3, corso:true, waveup:true, vm:true, sb:[1,2,3,4,5,6,7,8,9,10], co:[1,2,3,4,5,6,7,8,9,10], friends:8, miei:true,
+   sub:"Sei una Value Maker: il tuo viaggio continua con le 10 giornate."},
 ];
 
 let S = 1;
@@ -638,13 +720,13 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function points(st){ return st.done*10 + st.events*20 + (st.analysis?20:0) + st.raters*10; }
-function levelOf(p){ let i=0; LEVELS.forEach((m,k)=>{ if(p>=m) i=k; }); return i; }
+/* Livello = ultima tappa raggiunta, come "Sei qui" in Eroe in viaggio (0-3) */
+function levelOf(st){ return st.waveup ? 3 : st.corso ? 2 : st.analysis ? 1 : 0; }
 
 /* ---------- Avatar: un'onda che cresce con il livello ---------- */
 function renderAvatar(){
-  const p = points(state), li = levelOf(p);
-  const fill = 0.28 + li*0.14;                    // livello dell'acqua
+  const li = levelOf(state);
+  const fill = 0.3 + li*0.17;                     // livello dell'acqua
   const amp = 4 + li*2.2;                          // altezza dell'onda
   const layers = 1 + Math.min(li,3);
   const y = 100 - fill*100;
@@ -665,13 +747,12 @@ function renderAvatar(){
     <circle cx="50" cy="50" r="49" fill="none" stroke="#2A3550" stroke-width="1"/>
   </svg>`;
   $("#avatar").setAttribute("aria-label", `Avatar a forma d'onda, livello ${li+1}`);
-  const next = LEVELS[li+1];
-  $("#levelName").textContent = `Livello ${li+1}`;
-  $("#levelMeta").textContent = `${p} punti onda`;
-  $("#levelFill").style.width = next!==undefined ? ((p-LEVELS[li])/(next-LEVELS[li])*100)+"%" : "100%";
-  $("#levelHint").textContent = next!==undefined
-    ? `Ancora ${next-p} punti per il livello ${li+2}. Crescono con gli allenamenti, gli eventi e le valutazioni degli amici.`
-    : "Hai raggiunto il livello massimo.";
+  $("#levelName").textContent = `Livello ${li+1} di 4`;
+  $("#levelMeta").textContent = LIVELLI[li];
+  $("#levelFill").style.width = ((li+1)/4*100)+"%";
+  $("#levelHint").textContent = li<3
+    ? `Prossimo livello: ${LIVELLI[li+1]}.`
+    : "Hai completato i quattro livelli del Wave Club. Da qui parte Value Makers.";
 }
 
 /* ---------- Radar ---------- */
@@ -702,29 +783,25 @@ function renderRadar(){
         ${[20,38,56].map(r=>`<polygon points="${[...Array(10)].map((_,i)=>{const a=-Math.PI/2+i*Math.PI/5;return (75+Math.cos(a)*r)+","+(65+Math.sin(a)*r)}).join(" ")}" fill="none" stroke="#FCA5A5" stroke-dasharray="3 4"/>`).join("")}
       </svg>
       <h3>Qui comparirà il tuo profilo emotivo</h3>
-      <p>Fai la Wave Analisi: in 10 minuti scopri come ti vedi tu e come ti vedono gli altri, sulle 10 aree del metodo Wave. È gratis.</p>
+      <p>Fai la Wave Analisi: in 10 minuti scopri come ti vedi tu e come ti vedono gli altri, sulle 10 aree del metodo Wave. È gratis e sblocca i tuoi primi esercizi.</p>
       <button class="btn btn-sun" id="startAnalysis">Fai la Wave Analisi</button>
     </div>`;
     $("#startAnalysis").onclick = openAnalysis;
     return;
   }
-  let series, legend, note;
-  if(state.compare){
-    series=[{v:SELF_0,c:"#94A3B8",o:.08,dash:true},{v:SELF_8,c:"#EF4444",o:.25}];
-    legend=`<span><i style="background:#94A3B8"></i>8 settimane fa</span><span><i style="background:#EF4444"></i>Oggi</span>`;
-    note=`Più cresciuta: <b>Riconoscere emozioni</b> (+25). Tra 4 settimane puoi rifare la Wave Analisi.`;
-  } else {
-    series=[{v:OTHERS_0,c:"#94A3B8",o:.12,dash:true},{v:SELF_0,c:"#EF4444",o:.25}];
-    legend=`<span><i style="background:#EF4444"></i>Come ti vedi tu</span><span><i style="background:#94A3B8"></i>Come ti vedono gli altri</span>`;
-    note=`Gli altri ti vedono più empatica di quanto pensi. Hai più margine su <b>Riconoscere emozioni</b>.`;
-  }
+  const series=[{v:OTHERS_0,c:"#94A3B8",o:.12,dash:true},{v:SELF_0,c:"#EF4444",o:.25}];
+  const legend=`<span><i style="background:#EF4444"></i>Come ti vedi tu</span><span><i style="background:#94A3B8"></i>Come ti vedono gli altri</span>`;
+  const r = state.raters;
+  const note = r<3
+    ? `<b>${r} ${r===1?"amico ti ha":"amici ti hanno"} valutato su 3.</b> Con 3 valutazioni sblocchi il secondo esercizio.`
+    : `<b>3 amici ti hanno valutato.</b> Gli altri ti vedono più empatica di quanto pensi.`;
   box.innerHTML = `<div class="radar-head"><h2>Il tuo profilo emotivo</h2><div class="legend">${legend}</div></div>
     ${radarSVG(series)}
     <div class="radar-actions">
-      <button class="btn btn-sun" id="askFriend">Chiedi a un amico di valutarti</button>
-      <span class="radar-note">${note}<br>${state.raters} ${state.raters===1?"amico ti ha":"amici ti hanno"} valutato.</span>
+      ${r<3?'<button class="btn btn-sun" id="askFriend">Invita un amico a valutarti</button>':''}
+      <span class="radar-note">${note}</span>
     </div>`;
-  $("#askFriend").onclick = () => { copy("valuemakers.it/valutami/giulia-r7k"); toast("Link per la valutazione copiato: mandalo a un amico"); };
+  const af=$("#askFriend"); if(af) af.onclick = () => { copy("valuemakers.it/valutami/giulia-r7k"); toast("Link per la valutazione copiato: mandalo a un amico"); };
 }
 
 /* ---------- Illustrazione: ragazza che gioca con le carte delle emozioni ---------- */
@@ -789,49 +866,47 @@ function unlockDate(i){ // data di apertura di un blocco ancora chiuso
   return d;
 }
 
-/* ---------- Gioco della settimana ---------- */
-function currentWeek(){ return Math.min(state.unlocked, WEEKS.length) - 1; }
 function hexPts(cx,cy,r){ return [...Array(6)].map((_,k)=>{const a=Math.PI/180*(60*k);return (cx+r*Math.cos(a)).toFixed(1)+","+(cy+r*Math.sin(a)).toFixed(1);}).join(" "); }
 
-function renderGame(){
-  const i = currentWeek(), w = WEEKS[i], done = state.done > i, ph = PHASES[w.col];
-  const next = i+1 < WEEKS.length ? `Il prossimo gioco si apre ${fmtDay(unlockDate(i+1))}` : "È l'ultimo blocco della tua onda";
-  const g = $("#game");
-  g.style.background = "#0B1220";
-  if(state.done >= WEEKS.length){
-    g.style.background = "#0B1220";
-    g.innerHTML = `<div class="game-text">
-        <span class="game-chip">Tutti i 10 giochi completati</span>
-        <h2 id="gameTitle">Sei arrivata in vetta</h2>
-        <p class="game-hook">Hai allenato tutti i tuoi superpoteri, dall'Isola del Futuro alla Vetta del Coraggio.</p>
-        <div class="game-foot"><a class="btn btn-play" href="corsi-formazione.html#coaching-school">Scopri la Coaching School</a><button class="btn btn-ghost" id="gameGo">Rileggi il tuo book</button></div>
-      </div>
-      <div class="game-art" style="--ph:#0B1220"><img src="${WEEKS[9].img}" alt="La Vetta del Coraggio"></div>`;
-    $("#gameGo").onclick = () => openBook(0);
-    return;
-  }
-  g.innerHTML = `
-    <div class="game-text">
-      <span class="game-chip">Il gioco della settimana · blocco ${i+1} di ${WEEKS.length}</span>
-      <h2 id="gameTitle">${w.ex}</h2>
-      <p class="game-hook">“${w.hook}”</p>
-      <p class="area-name">${w.n}</p>
-      <div class="game-foot">
-        ${done
-          ? `<span class="game-done">✓ Completato</span><button class="btn btn-ghost" id="gameGo">Rifai l'esercizio</button>`
-          : `<button class="btn btn-play" id="gameGo"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2 L16 9 L4 16Z" fill="currentColor"/></svg>Gioca ora</button>`}
-      </div>
-      <p class="game-note">${w.min} minuti · ${w.age} · +10 punti · ${next}</p>
-    </div>
-    <div class="game-art" style="--ph:#0B1220"><img src="${w.img}" alt="Immagine del gioco ${w.ex}"></div>`;
-  $("#gameGo").onclick = () => playGame(i);
+/* ---------- Box sotto la Wave Analisi: gli esercizi sbloccati ---------- */
+function exCard(n, why){
+  const w = WEEKS[n-1], done = state.co.includes(n);
+  return `<article class="ex">
+    <div class="ex-img"><img src="${w.img}" alt=""></div>
+    <div class="ex-body">
+      <span class="ex-why">${why}</span>
+      <h3>${w.ex}</h3>
+      <span class="comp">${w.n}</span>
+      <div class="ex-foot">${done
+        ? `<span class="badge-done">✓ Completato</span><button class="btn btn-ghost" data-play="${n}">Rifai l'esercizio</button>`
+        : `<button class="btn btn-sun" data-play="${n}">Inizia l'esercizio</button>`}</div>
+    </div></article>`;
+}
+function renderUnlock(){
+  const u = $("#unlock");
+  u.hidden = !state.analysis;
+  if(!state.analysis){ u.innerHTML=""; return; }
+  const c1 = exCard(6, "La competenza in cui ti dai il voto più basso");
+  const c2 = state.raters>=3
+    ? exCard(7, "Dove c'è più distanza tra come ti vedi e come ti vedono gli altri")
+    : `<article class="ex locked"><h3>Il secondo esercizio</h3>
+        <p>Si sblocca quando 3 amici ti hanno valutato nella Wave Analisi. Per ora ${state.raters} ${state.raters===1?"amico":"amici"} su 3.</p>
+        <button class="btn btn-sea" id="unlockInvite">Invita un amico a valutarti</button></article>`;
+  u.innerHTML = `<span class="kicker">${state.corso?"I tuoi esercizi consigliati":"Grande, hai fatto la Wave Analisi!"}</span>
+    <h2 id="unlockTitle">${state.raters>=3?"Hai sbloccato 2 esercizi sulle competenze su cui lavorare di più":"Hai sbloccato il tuo primo esercizio"}</h2>
+    <p class="lead">${state.corso
+      ? "Con il corso “Usa i tuoi superpoteri” hai sbloccato tutti gli esercizi della mappa. Questi due restano i più utili per te."
+      : "Sono scelti in base ai risultati della tua Wave Analisi. Li trovi anche nella mappa qui sotto; gli altri si sbloccano con il corso “Usa i tuoi superpoteri”."}</p>
+    <div class="ex-grid">${c1}${c2}</div>`;
+  u.querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>playGame(+b.dataset.play-1));
+  const ui=$("#unlockInvite"); if(ui) ui.onclick=()=>{ copy("valuemakers.it/valutami/giulia-r7k"); toast("Link per la valutazione copiato: mandalo a un amico"); };
 }
 
 function playGame(i){
   const w = WEEKS[i], body = $("#dlgTrainingBody"), url = `${VM}/allenamenti/esercizi/${w.slug}`;
   const drawIntro = () => {
     body.innerHTML = `<button class="dlg-close" data-close aria-label="Chiudi">×</button>
-      <span class="week-chip">Blocco ${i+1} · ${w.n}</span>
+      <span class="week-chip">${w.n}</span>
       <div class="player-art"><img src="${w.img}" alt=""></div>
       <h2>${w.ex}</h2>
       <p class="lead" style="font-style:italic;margin:6px 0 10px">“${w.hook}”</p>
@@ -845,13 +920,13 @@ function playGame(i){
     bindClose($("#dlgTraining"));
   };
   const drawWin = () => {
-    const first = state.done <= i;
-    if(first){ state.done = i+1; }
+    const first = !state.co.includes(i+1);
+    if(first){ state.co.push(i+1); }
     body.innerHTML = `<button class="dlg-close" data-close aria-label="Chiudi">×</button>
       <div class="win">
         <svg width="90" height="84" viewBox="0 0 120 110" aria-hidden="true"><polygon points="${hexPts(60,55,52)}" fill="${PHASES[w.col].color}"/><text x="60" y="70" text-anchor="middle" font-size="44" fill="#fff" font-family="system-ui">✓</text></svg>
         <h2>${first?'Gioco completato!':'Ben fatto, di nuovo!'}</h2>
-        <p class="lead">${first?`+10 punti onda. Il blocco <b>${w.n}</b> è completo e nel book c'è una nuova pagina.`:'Ripetere l\'esercizio aiuta a fissare l\'abitudine.'}</p>
+        <p class="lead">${first?`Sulla mappa ${w.ex} ha conquistato la sua stella.`:'Ripetere l\'esercizio aiuta a fissare l\'abitudine.'}</p>
         <button class="btn btn-sea" id="pBook">Leggi la pagina nel book</button>
       </div>`;
     $("#pBook").onclick = () => { $("#dlgTraining").close(); openBook(2+i); };
@@ -887,86 +962,150 @@ const MAP_SPOTS = [
   {zone:[760,225,105,115], m:[724,318]},  // 10 paracadute e frecce
 ];
 
-function renderMap(){
-  const host = $("#mapHost");
-  const n = WEEKS.length, cur = currentWeek(), done = state.done, unlocked = state.unlocked, complete = done >= n;
-  // si colorano i luoghi completati e quello in cui ti trovi adesso
-  const lit = MAP_SPOTS.map((_,i)=> complete || i < done || (i === cur && i < unlocked));
-  let mask = complete ? `<rect width="${MAP_W}" height="${MAP_H}" fill="#fff"/>`
-    : MAP_SPOTS.map((p,i)=> lit[i] ? `<ellipse cx="${p.zone[0]}" cy="${p.zone[1]}" rx="${p.zone[2]}" ry="${p.zone[3]}" fill="#fff"/>` : "").join("");
-  let g = `<defs>
-      <filter id="feather" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16"/></filter>
-      <mask id="litMask" maskUnits="userSpaceOnUse" x="0" y="0" width="${MAP_W}" height="${MAP_H}"><g filter="url(#feather)">${mask}</g></mask>
-      <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#0B1220" flood-opacity=".3"/></filter>
-    </defs>
-    <image href="img/mappa-grigia.png" width="${MAP_W}" height="${MAP_H}"/>
-    <image href="img/mappa-colori.png" width="${MAP_W}" height="${MAP_H}" mask="url(#litMask)"/>`;
-
-  MAP_SPOTS.forEach((p,i)=>{
-    const w = WEEKS[i], [x,y] = p.m, isDone = i < done, isOpen = i < unlocked, isCur = isOpen && !isDone && i === cur, locked = !isOpen;
-    g += `<g class="stop ${locked?'locked':''}" data-i="${i}" tabindex="0" role="button" aria-label="${w.ex}, ${w.n}: ${isDone?'completato, apri la pagina del book':isCur?'gioco di questa settimana':locked?'si scopre '+fmtDay(unlockDate(i)):'aperto'}">
-      <ellipse cx="${p.zone[0]}" cy="${p.zone[1]}" rx="${p.zone[2]*.8}" ry="${p.zone[3]*.8}" fill="transparent"/>`;
-    if(isCur && !reduce) g += `<circle class="pulse" cx="${x}" cy="${y}" r="22" fill="#EF4444"/>`;
-    if(isDone){
-      g += `<circle class="medal" cx="${x}" cy="${y}" r="15" fill="#EF4444" stroke="#fff" stroke-width="2.5" filter="url(#soft)"/>
-        <path d="M${x} ${y-8} l2.5 5.2 5.6 .8 -4.1 3.9 1 5.6 -5 -2.7 -5 2.7 1 -5.6 -4.1 -3.9 5.6 -.8z" fill="#fff"/>`;
-    } else if(isOpen){
-      g += `<circle class="medal" cx="${x}" cy="${y}" r="${isCur?18:15}" fill="#0B1220" stroke="#EF4444" stroke-width="3" filter="url(#soft)"/>
-        <text x="${x}" y="${y+5.5}" text-anchor="middle" font-family="Inter, system-ui" font-weight="800" font-size="16" fill="#fff">${i+1}</text>`;
-    } else {
-      g += `<circle class="medal" cx="${x}" cy="${y}" r="13" fill="#F1F5F9" stroke="#fff" stroke-width="2.5" filter="url(#soft)"/>
-        <rect x="${x-4.5}" y="${y-1.5}" width="9" height="7.5" rx="1.5" fill="#9AAEB0"/><path d="M${x-2.7} ${y-1.5} v-2.6 a2.7 2.7 0 0 1 5.4 0 v2.6" fill="none" stroke="#9AAEB0" stroke-width="1.6"/>`;
-    }
-    // etichetta: nome del gioco per i luoghi raggiunti, data per quelli da scoprire
-    const txt = locked ? (i===unlocked ? "si scopre "+fmtDay(unlockDate(i)).split(" ")[0] : "dal "+unlockDate(i).toLocaleDateString('it-IT',{day:'numeric',month:'short'})) : w.ex;
-    const tw = txt.length*5.9 + 16, ty = y + (isCur?24:20);
-    g += `<rect x="${x-tw/2}" y="${ty}" width="${tw}" height="18" rx="9" fill="${locked?'rgba(255,255,255,.85)':'#fff'}" filter="url(#soft)"/>
-      <text x="${x}" y="${ty+12.5}" text-anchor="middle" font-family="Inter, system-ui" font-size="10.5" font-weight="700" fill="${locked?'#6F8A8C':'#0B1220'}">${txt}</text>
-    </g>`;
-  });
-
-  if(!complete){
-    const [x,y] = MAP_SPOTS[cur].m, tx = x + 30, ty = y - 18;
-    g += `<g class="${reduce?'':'bob'}" pointer-events="none">
-      <path d="M${tx} ${ty+24} c-4 -6 -15 -12 -15 -22 a15 15 0 0 1 30 0 c0 10 -11 16 -15 22z" fill="#0B1220" filter="url(#soft)"/>
-      <clipPath id="pinc"><circle cx="${tx}" cy="${ty}" r="10"/></clipPath>
-      <circle cx="${tx}" cy="${ty}" r="10" fill="#070D18"/><rect x="${tx-11}" y="${ty+1}" width="22" height="11" fill="#FCA5A5" clip-path="url(#pinc)"/>
-      <circle cx="${tx}" cy="${ty}" r="10" fill="none" stroke="#EF4444" stroke-width="2"/>
-      <rect x="${tx-15}" y="${ty-34}" width="30" height="16" rx="8" fill="#EF4444"/><text x="${tx}" y="${ty-22.5}" text-anchor="middle" font-family="Inter, system-ui" font-size="10" font-weight="800" fill="#0B1220">Tu</text>
-    </g>`;
-  } else {
-    let conf = ""; const cols = ["#EF4444","#E8447A","#5B5FC7","#DC2626","#fff"];
-    for(let k=0;k<70;k++){ const cx=(k*137)%MAP_W, cy=(k*71)%MAP_H; conf += `<rect x="${cx}" y="${cy}" width="${5+(k%3)*2}" height="${3+(k%2)*2}" rx="1" fill="${cols[k%5]}" transform="rotate(${(k*47)%180} ${cx} ${cy})" ${reduce?'':`class="tw" style="animation-delay:${(k%9)*.2}s"`}/>`; }
-    g += `<g pointer-events="none">${conf}
-      <g filter="url(#soft)"><rect x="${MAP_W/2-150}" y="18" width="300" height="60" rx="30" fill="#0B1220"/>
-      <text x="${MAP_W/2}" y="44" text-anchor="middle" font-family="Inter, system-ui" font-size="20" font-weight="800" fill="#EF4444">Mappa completata!</text>
-      <text x="${MAP_W/2}" y="64" text-anchor="middle" font-family="Inter, system-ui" font-size="12.5" font-weight="600" fill="#fff">Hai allenato tutti e 10 i superpoteri</text></g></g>`;
-  }
-
-  host.innerHTML = `<svg id="map" viewBox="0 0 ${MAP_W} ${MAP_H}" role="group" aria-label="Mappa dei 10 giochi">${g}</svg>`;
-  $$("#map .stop").forEach(h=>{
-    const i=+h.dataset.i;
-    const go = () => {
-      if(i < state.done) openBook(2+i);
-      else if(i < state.unlocked) playGame(i);
-      else toast(`${WEEKS[i].ex} si scopre ${fmtDay(unlockDate(i))}`);
-    };
-    h.addEventListener("click", go);
-    h.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } });
-  });
-  // su telefono la mappa scorre di lato: la porto sul luogo attuale
-  const wrapEl = host.parentElement;
-  if(wrapEl.scrollWidth > wrapEl.clientWidth){
-    const px = MAP_SPOTS[complete?0:cur].m[0] / MAP_W * wrapEl.scrollWidth;
-    wrapEl.scrollLeft = Math.max(0, px - wrapEl.clientWidth/2);
-  }
-  $("#journeyHint").innerHTML = complete
-    ? "Hai completato tutta la mappa. Il prossimo passo può essere la Coaching School o il percorso ValueMaker."
-    : done===0 ? `Il primo luogo è già aperto. Il prossimo si scopre ${fmtDay(unlockDate(1))}.`
-    : `<b>${done} luoghi su ${n}</b> completati. ${unlocked<n?`Il prossimo si scopre ${fmtDay(unlockDate(unlocked))}.`:''}`;
+/* La mappa è fatta di livelli: base grigia + un'immagine per ogni luogo sbloccato (stessa misura).
+   Con tutti e 10 i luoghi sbloccati si mostra la mappa intera a colori. */
+const POS={1:[18.1,41],2:[10.8,61.6],3:[25.6,86],4:[37.4,59.6],5:[45.6,34.5],6:[63.7,34.5],7:[64.2,61.6],8:[54.2,87.6],9:[87.3,76.5],10:[82.1,51.8]};
+const ZOOM=[1,1.5,2,2.5];
+let zoom=0, aperto=null;
+const lockSvg=s=>`<svg width="${s?8:12}" height="${s?10:14}" viewBox="0 0 12 14" aria-hidden="true"><rect x="1" y="6" width="10" height="7.5" rx="1.6" fill="#94A3B8"/><path d="M3 6V4.2a3 3 0 0 1 6 0V6" fill="none" stroke="#94A3B8" stroke-width="1.8"/></svg>`;
+const starSvg=s=>`<svg width="${s?11:16}" height="${s?11:16}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#fff"/></svg>`;
+function testoChiuso(n){
+  return `<b>${WEEKS[n-1].ex}</b>${state.analysis
+    ? 'Questo luogo si colora con il corso “Usa i tuoi superpoteri”: sblocca tutti gli esercizi della mappa.'
+    : 'Fai la Wave Analisi: si colorano i primi luoghi, scelti per te in base ai tuoi risultati.'}
+    <a href="#" ${state.analysis?'data-toast="Qui si apre la pagina del corso Usa i tuoi superpoteri"':'data-analisi'}>${state.analysis?'Scopri il corso':'Fai la Wave Analisi'}</a>`;
 }
-let mapW = 0;
-window.addEventListener("resize", ()=>{ mapW=$("#mapHost").clientWidth; });
+function renderMap(){
+  const mbox=$("#mbox"), stage=$("#stage");
+  const sb=new Set(state.sb), co=new Set(state.co), tutta=sb.size>=10, k=sb.size;
+  const prossimo=[...state.sb].sort((a,b)=>a-b).find(n=>!co.has(n));
+  const stretta=mbox.clientWidth<560, compatta=stretta && zoom===0;
+  $("#mappaSub").textContent = !state.analysis
+    ? 'Fai la Wave Analisi: si colorano i primi luoghi, scelti in base ai tuoi risultati.'
+    : tutta ? 'Hai sbloccato tutta la mappa. Completa gli esercizi per conquistare tutte le stelle.'
+    : `Hai sbloccato ${k===1?'1 luogo':k+' luoghi'} su 10. Gli altri si colorano con il corso “Usa i tuoi superpoteri”.`;
+  mbox.classList.toggle('zoom', zoom>0);
+  stage.style.width = ZOOM[zoom]*100+'%';
+  let h = `<img src="img/mappa/${tutta?'mappa-colori':'mappa-grigia'}.webp" alt="" draggable="false">`;
+  if(!tutta) state.sb.forEach(n=> h += `<img class="luogo" src="img/mappa/luogo-${String(n).padStart(2,'0')}.webp" alt="" draggable="false">`);
+  for(let n=1;n<=10;n++){
+    const [x,y]=POS[n], chiuso=!sb.has(n), fatto=co.has(n), nome=WEEKS[n-1].ex;
+    const d=(chiuso?28:fatto?34:36)*(compatta?0.62:1);
+    const bg=chiuso?'#F8FAFC':fatto?'#EF4444':'#0B1220';
+    const bd=`${compatta?2:chiuso?2.5:3}px solid ${!chiuso&&!fatto?'#EF4444':'#fff'}`;
+    const dentro=chiuso?lockSvg(compatta):fatto?starSvg(compatta):`<span style="color:#fff;font-weight:800;font-size:${compatta?11:15}px">${n}</span>`;
+    const dove = y<45 ? `top:${d/2+10}px` : `bottom:${d/2+10}px`;
+    const tx = x<30?-12:x>70?-88:-50;
+    h += `<div class="pin" style="left:${x}%;top:${y}%;z-index:${aperto===n?5:2}">
+      ${n===prossimo?`<span class="tu" style="top:${-d/2-6}px;${compatta?'font-size:9px;padding:1px 6px':''}">Tu</span>`:''}
+      <button type="button" class="med" data-n="${n}" aria-label="${nome}: ${chiuso?'chiuso':fatto?'completato':'aperto'}" style="width:${d}px;height:${d}px;background:${bg};border:${bd}">${dentro}</button>
+      <span class="nome" style="top:${d/2+(compatta?3:6)}px;transform:translateX(${x<20?-18:x>80?-82:-50}%);${compatta?'font-size:9px;line-height:1.2;padding:2px 6px;white-space:normal;width:max-content;max-width:92px;text-align:center;border-radius:8px;':''}background:${chiuso?'rgba(255,255,255,.88)':'#fff'};color:${chiuso?'#94A3B8':'#0B1220'}">${nome}</span>
+      ${aperto===n && !stretta?`<div class="fum" role="dialog" style="${dove};transform:translateX(${tx}%)">${testoChiuso(n)}</div>`:''}
+    </div>`;
+  }
+  stage.innerHTML = h;
+  $("#sottoMappa").innerHTML = aperto && stretta ? `<div class="sotto" role="dialog">${testoChiuso(aperto)}</div>` : '';
+  $("#zm").disabled = zoom===0; $("#zr").disabled = zoom===0; $("#zp").disabled = zoom===ZOOM.length-1;
+  stage.querySelectorAll('.med').forEach(b=> b.addEventListener('click', e=>{
+    e.stopPropagation();
+    const n=+b.dataset.n;
+    if(sb.has(n)){ aperto=null; if(co.has(n)) openBook(1+n); else playGame(n-1); return; }
+    aperto = aperto!==n ? n : null;
+    renderMap();
+  }));
+  document.querySelectorAll('[data-analisi]').forEach(a=>a.onclick=e=>{ e.preventDefault(); aperto=null; renderMap(); openAnalysis(); });
+}
+document.addEventListener('click', e=>{ if(aperto && !e.target.closest('.fum,.sotto')){ aperto=null; renderMap(); } });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && aperto){ aperto=null; renderMap(); } });
+$("#zp").onclick=()=>{ zoom=Math.min(ZOOM.length-1,zoom+1); renderMap(); };
+$("#zm").onclick=()=>{ zoom=Math.max(0,zoom-1); renderMap(); };
+$("#zr").onclick=()=>{ zoom=0; renderMap(); };
+new ResizeObserver(()=>renderMap()).observe($("#mbox"));
+
+/* ---------- Eroe in viaggio ---------- */
+let vista='eroe';
+const EW=800, EH=250, ALTO=80, BASSO=140, ER=30, XS=[90,245,400,555,710];
+function tappeEroe(s){
+  const waFill = s.analysis ? 0.5 + Math.min(3,s.raters)/6 : 0;
+  return [
+    {n:'Iscrizione', sub:'Livello 1', fill:1, tip:'Sei nel Wave Club. Il prossimo passo consigliato è la Wave Analisi.', stato:'Fatto'},
+    {n:'Wave Analisi + 3 amici', sub:'Livello 2', cons:true, fill:waFill,
+     tip:'Scopri come ti vedi e come ti vedono gli altri. Con la tua analisi si sblocca il primo esercizio; quando 3 amici ti hanno valutato, il secondo.',
+     stato:!s.analysis?'Da fare':s.raters<3?`Ti ${s.raters===1?'ha':'hanno'} valutato ${s.raters} ${s.raters===1?'amico':'amici'} su 3`:'Fatto: 2 esercizi sbloccati'},
+    {n:'Usa i tuoi superpoteri', sub:'Livello 3', cons:true, fill:s.corso?1:0,
+     tip:'Il corso sul metodo Wave e le 10 competenze. Sblocca tutti gli esercizi della mappa e del book.', stato:s.corso?'Fatto':'Da fare'},
+    {n:'Wave Up', sub:'Livello 4', fill:s.waveup?1:0,
+     tip:'La giornata dal vivo con la community: vedi cosa facciamo e respiri l’energia di Value Makers.', stato:s.waveup?'Fatto':'Da fare'},
+    {n:'Value Makers', vm:true, fill:s.vm?1:0, apre:true,
+     tip:'Il percorso Value Maker: 10 giornate dal vivo, una per competenza. Clicca per vedere le tappe.', stato:s.vm?'Sei una Value Maker':'Si apre dopo il Wave Up'},
+  ];
+}
+function tappeVM(s){
+  return [
+    {n:'Eroe in viaggio', e:true, fill:1, torna:true, tip:'Torna alle prime tappe del viaggio.', stato:'Fatto'},
+    {n:'Value Makers', vm:true, fill:s.vm?1:0, tip:'10 giornate dal vivo, una per competenza.', stato:s.vm?'Fatto':'Si apre dopo il Wave Up'},
+    {n:'Supporter', sub:'5 Sprint', blu:true, fill:0, tip:'Partecipa a 5 Sprint come co-organizzatore.', stato:'Da fare'},
+    {n:'Expert', sub:'Corso online', blu:true, fill:0, tip:'Il corso online Expert Coach: le competenze per guidare gli altri.', stato:'Da fare'},
+    {n:'Ambassador', sub:'3 giornate', blu:true, fill:0, tip:'Il corso di 3 giornate. Con Supporter ed Expert diventi Wave Ambassador e organizzi i tuoi Sprint.', stato:'Da fare'},
+  ];
+}
+function prossimaAzione(s){
+  if(!s.analysis) return ['Fai la Wave Analisi','analisi'];
+  if(s.raters<3) return ['Invita i tuoi amici','invita'];
+  if(!s.corso && !s.waveup) return ['Scopri il corso','Qui si apre la pagina del corso Usa i tuoi superpoteri'];
+  if(!s.waveup) return ['Scopri il Wave Up','Qui si apre la pagina del Wave Up, con le prossime date'];
+  if(!s.vm) return ['Scopri Value Makers','Qui si apre la pagina del percorso Value Maker'];
+  return null;
+}
+function renderEroe(){
+  const T = vista==='eroe' ? tappeEroe(state) : tappeVM(state);
+  T.forEach((t,i)=>{ t.x=XS[i]; t.y=i%2?BASSO:ALTO; t.col = t.vm||t.blu ? '#38BDF8' : '#EF4444'; });
+  let qui=-1; T.forEach((t,i)=>{ if(t.fill>0 && !t.vm && !t.e) qui=i; });
+  if(vista==='vm') qui = T[1].fill>0 ? 1 : 0;
+  let g='';
+  for(let i=0;i<T.length-1;i++){
+    const a=T[i], b=T[i+1], m=(b.x-a.x)/2;
+    g += `<path d="M${a.x} ${a.y} C ${a.x+m} ${a.y}, ${b.x-m} ${b.y}, ${b.x} ${b.y}" fill="none" stroke="${b.vm||b.blu?'#38BDF8':'#EF4444'}" stroke-width="3" stroke-dasharray="4 6"/>`;
+  }
+  T.forEach((t,i)=>{
+    const lvl = t.y + ER - 2*ER*(0.12 + 0.36*t.fill);
+    const onda = t.fill>0 ? `<path class="onda" d="M${t.x-ER-40} ${lvl} q10 -7 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 V${t.y+ER+2} H${t.x-ER-40} Z" fill="${t.col}"/>` : '';
+    const inner = t.vm||t.e ? `<text x="${t.x}" y="${t.y+6}" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">${t.vm?'VM':'E'}</text>` : '';
+    const ring = i===qui ? `<circle cx="${t.x}" cy="${t.y}" r="${ER+5}" fill="none" stroke="#fff" stroke-width="2"/><text x="${t.x}" y="${t.y-ER-14}" text-anchor="middle" font-size="14" font-weight="500" fill="#fff">Sei qui</text>` : '';
+    const cons = t.cons ? `<rect x="${t.x-44}" y="${t.y+ER+50}" width="88" height="20" rx="10" fill="none" stroke="#EF4444" stroke-width="1.2"/><text x="${t.x}" y="${t.y+ER+64}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FCA5A5">Consigliato</text>` : '';
+    g += `<g class="nodo" data-i="${i}" tabindex="0" role="button" aria-label="${t.n}: ${t.stato}">${ring}
+      <clipPath id="ec${i}"><circle cx="${t.x}" cy="${t.y}" r="${ER-1}"/></clipPath>
+      <circle cx="${t.x}" cy="${t.y}" r="${ER}" fill="#0B1220"/><g clip-path="url(#ec${i})">${onda}</g>
+      <circle class="bordo" cx="${t.x}" cy="${t.y}" r="${ER}" fill="none" stroke="${t.col}" stroke-width="2.5"/>${inner}
+      <text x="${t.x}" y="${t.y+ER+22}" text-anchor="middle" font-size="16" font-weight="500" fill="#fff">${t.n}</text>
+      ${t.sub?`<text x="${t.x}" y="${t.y+ER+42}" text-anchor="middle" font-size="13.5" fill="#94A3B8">${t.sub}</text>`:''}${cons}</g>`;
+  });
+  const box=$("#perc");
+  box.innerHTML = `<svg viewBox="0 0 ${EW} ${EH}" role="img" aria-label="Le tappe del viaggio" font-family="Inter, system-ui, sans-serif">${g}</svg>`;
+  const az = vista==='eroe' ? prossimaAzione(state) : null;
+  $("#cta").innerHTML = az ? `<a href="#" id="ctaGo">${az[0]}</a>` : '';
+  if(az) $("#ctaGo").onclick = e=>{ e.preventDefault();
+    if(az[1]==='analisi') openAnalysis();
+    else if(az[1]==='invita'){ copy("valuemakers.it/valutami/giulia-r7k"); toast("Link per la valutazione copiato: mandalo a un amico"); }
+    else toast(az[1]); };
+  const card=$("#card-perc");
+  card.querySelector('.tip')?.remove();
+  card.insertAdjacentHTML('beforeend','<div class="tip" id="tip" hidden></div>');
+  const tip=$("#tip");
+  box.querySelectorAll('.nodo').forEach(n=>{
+    const t=T[+n.dataset.i];
+    const mostra=()=>{
+      tip.innerHTML=`<b>${t.n}</b>${t.tip}<span class="stato">${t.stato}</span>`;
+      tip.hidden=false;
+      const c=card.getBoundingClientRect(), r=n.querySelector('.bordo').getBoundingClientRect();
+      tip.style.left=Math.min(Math.max(r.left+r.width/2-c.left-125,12),c.width-262)+'px';
+      tip.style.top=(r.bottom-c.top+12)+'px';
+    };
+    n.addEventListener('mouseenter',mostra); n.addEventListener('focus',mostra);
+    n.addEventListener('mouseleave',()=>tip.hidden=true); n.addEventListener('blur',()=>tip.hidden=true);
+    n.addEventListener('click',()=>{ if(t.apre){vista='vm';renderEroe();} else if(t.torna){vista='eroe';renderEroe();} else mostra(); });
+  });
+}
 
 /* ---------- Book sfogliabile ----------
    Viste: 0 = copertina, 1 = indice, 2..11 = capitoli (uno per area) */
@@ -976,7 +1115,7 @@ function openBook(v){ bookView = v ?? 0; drawBook(0); $("#bookOv").classList.add
 function closeBook(){ $("#bookOv").classList.remove("open"); document.body.style.overflow=""; }
 function goBook(d){ const v = bookView + d; if(v<0 || v>BOOK_LAST) return; bookView = v; drawBook(d); }
 function drawBook(dir){
-  const sp = $("#spread"), done = state.done;
+  const sp = $("#spread"), done = state.sb.length, aperta = i => state.sb.includes(i+1);
   sp.classList.remove("flip-next","flip-prev"); void sp.offsetWidth;
   if(dir>0) sp.classList.add("flip-next"); if(dir<0) sp.classList.add("flip-prev");
   sp.classList.toggle("closed", bookView===0);
@@ -988,24 +1127,24 @@ function drawBook(dir){
           <h2>Il mio book dell'intelligenza emotiva</h2>
           <p>I 10 blocchi della matrice Wave.</p>
         </div>
-        <div class="owner">Il book di Giulia · ${done} pagine scritte su ${WEEKS.length}</div>
+        <div class="owner">Il book di Giulia · ${done} pagine sbloccate su ${WEEKS.length}</div>
         <svg class="cw" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 q50 -30 100 0 t100 0 t100 0 t100 0 V90 H0Z" fill="#162033"/><path d="M0 62 q50 -22 100 0 t100 0 t100 0 t100 0 V90 H0Z" fill="#DC2626"/></svg>
       </div></div>`;
   } else if(bookView === 1){
     sp.innerHTML = `<div class="page l">
         <h2 class="idx-title">Indice</h2>
-        <p class="idx-intro">Questo book si scrive un po' alla volta. Ogni settimana, completando il gioco, si aggiunge una pagina dedicata a uno dei dieci blocchi della matrice Wave.</p>
-        <p class="idx-intro" style="margin-top:14px">Le pagine ancora bianche aspettano i prossimi allenamenti.</p>
+        <p class="idx-intro">Questo book si apre insieme alla mappa. Con la Wave Analisi si sbloccano le pagine delle due competenze su cui lavorare di più.</p>
+        <p class="idx-intro" style="margin-top:14px">Le altre otto si sbloccano con il corso “Usa i tuoi superpoteri”.</p>
         <span class="folio">i</span>
       </div>
       <div class="page r">
-        <ul class="toc">${WEEKS.map((w,i)=>`<li><button data-go="${2+i}" ${i<done?'':'disabled'}><span class="no">${String(i+1).padStart(2,"0")}</span><span class="tt">${w.n}</span><small>${i<done?'p. '+(i*2+1):'settimana '+(i+1)}</small></button></li>`).join("")}</ul>
+        <ul class="toc">${WEEKS.map((w,i)=>`<li><button data-go="${2+i}" ${aperta(i)?'':'disabled'}><span class="no">${String(i+1).padStart(2,"0")}</span><span class="tt">${w.n}</span><small>${aperta(i)?'p. '+(i*2+1):'chiusa'}</small></button></li>`).join("")}</ul>
         <span class="folio">ii</span>
       </div>`;
     sp.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{ const v=+b.dataset.go, d=v-bookView; bookView=v; drawBook(d>0?1:-1); });
   } else {
     const i = bookView - 2, w = WEEKS[i];
-    if(i < done){
+    if(aperta(i)){
       const z = MAP_SPOTS[i].zone, vb = `${z[0]-z[2]} ${z[1]-z[3]} ${z[2]*2} ${z[3]*2}`;
       sp.innerHTML = `<div class="page l"><div class="ch-left">
           <svg class="ch-pic" viewBox="${vb}" aria-hidden="true"><image href="img/mappa-colori.png" width="${MAP_W}" height="${MAP_H}"/></svg>
@@ -1022,14 +1161,14 @@ function drawBook(dir){
         </div>`;
       sp.querySelector("[data-replay]").onclick = () => { closeBook(); playGame(i); };
     } else {
-      const isCur = i === currentWeek();
+      const isCur = false;
       sp.innerHTML = `<div class="page l"><div class="ch-locked">
           <svg width="70" height="64" viewBox="0 0 120 110" aria-hidden="true"><polygon points="${hexPts(60,55,50)}" fill="none" stroke="#B9C7C8" stroke-width="3" stroke-dasharray="6 6"/></svg>
           <span class="ch-num" style="color:#9AAEB0">Blocco ${String(i+1).padStart(2,"0")}</span>
           <h2 class="ch-area" style="color:#A9B8BA;margin:0">${w.n}</h2>
         </div><span class="folio">${i*2+1}</span></div>
         <div class="page r"><div class="ch-locked">
-          <p>${isCur ? "Questa pagina si scrive con il gioco di questa settimana." : `Questa pagina si scrive quando sblocchi il blocco ${i+1}.`}</p>
+          <p>${state.analysis ? "Questa pagina si sblocca con il corso “Usa i tuoi superpoteri”." : "Fai la Wave Analisi: si sbloccano le pagine delle competenze scelte per te."}</p>
           ${isCur ? `<button class="btn btn-sun" data-play="${i}">Gioca ora</button>` : ""}
         </div><span class="folio">${i*2+2}</span></div>`;
       const pb = sp.querySelector("[data-play]"); if(pb) pb.onclick = () => { closeBook(); playGame(i); };
@@ -1062,13 +1201,17 @@ function openAnalysis(){
     <p style="margin-top:10px;color:var(--muted)">Per niente · Poco · Abbastanza · Molto · Del tutto</p></div>
     <button class="btn btn-sun" id="finishAnalysis">Vedi il mio profilo</button>`;
   bindClose($("#dlgAnalysis"));
-  $("#finishAnalysis").onclick = () => { $("#dlgAnalysis").close(); setState(1); toast("Wave Analisi completata: +20 punti onda"); };
+  $("#finishAnalysis").onclick = () => { $("#dlgAnalysis").close(); setState(1); toast("Wave Analisi completata: hai sbloccato il tuo primo esercizio"); };
   $("#dlgAnalysis").showModal();
 }
 
 /* ---------- Eventi ---------- */
 function renderEvents(tab){
-  const list = tab==="corsi" ? EVENTS_COURSES : EVENTS_LIVE;
+  if(tab==="miei" && !state.miei){
+    $("#evList").innerHTML = `<p style="color:var(--muted);margin:6px 0 0">Non sei ancora iscritta a nessun evento. Guarda gli appuntamenti vicino a te.</p>`;
+    return;
+  }
+  const list = tab==="miei" ? EVENTS_COURSES : EVENTS_LIVE;
   $("#evList").innerHTML = list.map(e=>`<div class="ev">
     <div class="date"><b>${e.d}</b><small>${e.m}</small></div>
     <div><h4>${e.t}</h4><p><span class="tag">${e.tag}</span>${e.p}</p></div></div>`).join("");
@@ -1078,10 +1221,10 @@ $$(".tabs button").forEach(b=>b.onclick=()=>{ $$(".tabs button").forEach(x=>x.se
 /* ---------- Referral ---------- */
 function renderRef(){
   const f = state.friends;
-  $("#refPath").innerHTML = REF.map(r=>`<li class="${f>=r.n?"got":""}">
-    <span class="dot">${f>=r.n?"✓":r.n}</span>
-    <div><b>${r.n} ${r.n===1?"amico iscritto":"amici iscritti"}</b><span>${r.prize}${f>=r.n?" · ottenuto":""}</span></div></li>`).join("");
-  $("#profCredits").textContent = `${f} ${f===1?"amico iscritto":"amici iscritti"}`;
+  $("#refPath").innerHTML = REF.map((n,k)=>{ const sz=16+k*6; return `<div class="trag ${f>=n?"got":""}">
+    <i style="width:${sz}px;height:${sz}px"></i><b>Traguardo<br>${k+1}</b><span>${n} ${n===1?"persona":"persone"}</span></div>`; }).join("");
+  $("#refCount").textContent = `Hai portato ${f} ${f===1?"persona":"persone"} nella community.`;
+  $("#profCredits").textContent = `${f} ${f===1?"persona portata":"persone portate"}`;
 }
 $("#copyRef").onclick = () => { copy($("#refLink").value); toast("Link copiato"); };
 
@@ -1090,8 +1233,8 @@ $("#joinForm").onsubmit = e => { e.preventDefault(); e.target.reset(); toast("Ca
 
 /* ---------- Benvenuto ---------- */
 const WELCOME = {
-  sprint:{h:"Che bello rivederti, Giulia", p:"Ci siamo conosciuti allo Sprint di Bologna del 3 dicembre. Da oggi hai il tuo spazio nel Wave Club: un allenamento a settimana, il tuo profilo emotivo e i prossimi appuntamenti.", b:"Entra nel tuo Wave Club", s:null},
-  social:{h:"Grazie di esserti iscritta, Giulia", p:"Il Wave Club è il tuo spazio personale e gratuito: ti alleni una volta a settimana, vedi crescere il tuo profilo emotivo e trovi Sprint e corsi vicino a te.", b:"Entra nel tuo Wave Club", s:null},
+  sprint:{h:"Che bello rivederti, Giulia", p:"Ci siamo conosciuti allo Sprint di Bologna del 3 dicembre. Da oggi hai il tuo spazio nel Wave Club: parti dalla Wave Analisi e sblocca i tuoi primi esercizi.", b:"Entra nel tuo Wave Club", s:null},
+  social:{h:"Grazie di esserti iscritta, Giulia", p:"Il Wave Club è il tuo spazio personale e gratuito: fai la Wave Analisi, sblocca gli esercizi scelti per te e trova Sprint e AllenaMenti vicino a te.", b:"Entra nel tuo Wave Club", s:null},
   wave:{h:"Grazie di esserti iscritta, Giulia", p:"Ora facciamo la Wave Analisi: 10 minuti per scoprire come ti vedi tu e come ti vedono gli altri. Alla fine trovi i risultati nel tuo Wave Club.", b:"Inizia la Wave Analisi", s:"analysis"},
 };
 function openWelcome(k){
@@ -1113,10 +1256,10 @@ $("#openProfile").onclick = () => { bindClose($("#dlgProfile")); $("#dlgProfile"
 
 /* ---------- Chatbot (risposte preimpostate) ---------- */
 const QA = [
-  ["Quando arriva il prossimo gioco?", ()=>`Ogni lunedì si apre un nuovo blocco. Il prossimo si apre ${state.unlocked<WEEKS.length?fmtDay(unlockDate(state.unlocked)):"—"} e ti mandiamo una mail.`],
-  ["Come cresce il mio avatar?", ()=>"Guadagni punti onda con gli allenamenti (10), gli eventi a cui partecipi (20), la Wave Analisi (20) e ogni amico che ti valuta (10)."],
+  ["Come sblocco gli esercizi?", ()=>"Con la Wave Analisi sblocchi l'esercizio sulla competenza in cui ti dai il voto più basso. Quando 3 amici ti hanno valutato, quello dove c'è più distanza tra come ti vedi e come ti vedono. Tutti gli altri si sbloccano con il corso “Usa i tuoi superpoteri”."],
+  ["Cosa sono i 4 livelli?", ()=>"Sono le tappe del tuo viaggio: Iscrizione, Wave Analisi + 3 amici, Usa i tuoi superpoteri e Wave Up. Le due tappe in mezzo sono consigliate, ma al Wave Up puoi venire quando vuoi."],
   ["Quali sono i prossimi eventi?", ()=>"Il 22 gennaio c'è il corso “Il sonno è un tuo super potere” a Bologna, il 20 marzo lo Sprint alla Cervia Marathon e il 29 maggio AllenaMenti ai Giardini Margherita di Bologna."],
-  ["Quale corso fa per me?", ()=>"Dal tuo profilo, l'area con più margine è Riconoscere emozioni. Ti consiglio il corso on-demand “Leggere le emozioni”. Se vuoi un percorso lungo c'è il percorso ValueMaker."],
+  ["Cos'è il Wave Up?", ()=>"È la giornata dal vivo con la community: vedi cosa facciamo, conosci le persone e respiri l'energia di Value Makers."],
 ];
 function chatMsg(t,who){ const d=document.createElement("div"); d.className="msg "+who; d.textContent=t; $("#chatBody").appendChild(d); $("#chatBody").scrollTop=1e6; }
 function initChat(){
@@ -1146,15 +1289,13 @@ function greeting(){ const h=new Date().getHours(); return h<12?"Buongiorno":h<1
 function renderAll(){
   $("#hello").textContent = `${greeting()}, Giulia`;
   $("#helloSub").textContent = state.sub;
-  renderAvatar(); renderRadar(); renderGame(); renderMap(); renderRef();
-  $("#course").hidden = state.done < 7;
-  $("#profCourses").textContent = state.done>=7 ? "1 corso" : "0 corsi";
+  renderAvatar(); renderRadar(); renderUnlock(); aperto=null; renderMap(); vista='eroe'; renderEroe(); renderRef();
+  renderEvents(document.querySelector('.tabs [aria-selected="true"]').dataset.tab);
+  $("#profCourses").textContent = state.corso ? "1 corso" : "0 corsi";
   initChat();
 }
-renderEvents("live");
 const entry = new URLSearchParams(location.search).get("benvenuto");
 if(entry && WELCOME[entry]){ setState(0); openWelcome(entry); } else { setState(1); }
-mapW = $("#mapHost").clientWidth;
 </script>
 </body>
 </html>
