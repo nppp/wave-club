@@ -1060,8 +1060,8 @@ function tappeEroe(s){
      tip:'Il corso sul metodo Wave e le 10 competenze. Sblocca tutti gli esercizi della mappa e del book.', stato:s.corso?'Fatto':'Da fare'},
     {n:'Wave Up', sub:'Livello 4', fill:s.waveup?1:0,
      tip:'La giornata dal vivo con la community: vedi cosa facciamo e respiri l’energia di Value Makers.', stato:s.waveup?'Fatto':'Da fare'},
-    {n:'Value Makers', vm:true, fill:s.vm?1:0, apre:true,
-     tip:'Il percorso Value Maker: 10 giornate dal vivo, una per competenza. Clicca per vedere le tappe.', stato:s.vm?'Sei una Value Maker':'Si apre dopo il Wave Up'},
+    {n:'Value Makers', vm:true, fill:s.vm?1:0, apre:s.vm,
+     tip:'', stato:s.vm?'Clicca per vedere la seconda parte del percorso':'Il percorso si apre dopo il Wave Up'},
   ];
 }
 function tappeVM(s){
@@ -1121,7 +1121,7 @@ function renderEroe(){
   box.querySelectorAll('.nodo').forEach(n=>{
     const t=T[+n.dataset.i];
     const mostra=()=>{
-      tip.innerHTML=`<b>${t.n}</b>${t.tip}<span class="stato">${t.stato}</span>`;
+      tip.innerHTML=`<b>${t.n}</b>${t.tip}<span class="stato"${t.tip?'':' style="margin-top:0"'}>${t.stato}</span>`;
       tip.hidden=false;
       const c=card.getBoundingClientRect(), r=n.querySelector('.bordo').getBoundingClientRect();
       tip.style.left=Math.min(Math.max(r.left+r.width/2-c.left-125,12),c.width-262)+'px';
