@@ -119,6 +119,18 @@ $$(".carousel").forEach(c=>{
   const step = () => (track.querySelector(".slide")?.offsetWidth || 300) + 18;
   c.querySelector("[data-prev]")?.addEventListener("click", ()=>track.scrollBy({left:-step(), behavior:"smooth"}));
   c.querySelector("[data-next]")?.addEventListener("click", ()=>track.scrollBy({left: step(), behavior:"smooth"}));
+  // scorrimento automatico (si ferma col mouse sopra o col dito)
+  if (track.hasAttribute("data-auto") && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+    let pausa=false;
+    ["mouseenter","touchstart","focusin"].forEach(ev=>track.addEventListener(ev,()=>pausa=true,{passive:true}));
+    ["mouseleave","focusout"].forEach(ev=>track.addEventListener(ev,()=>pausa=false));
+    track.addEventListener("touchend",()=>setTimeout(()=>pausa=false,4000),{passive:true});
+    setInterval(()=>{
+      if (pausa || document.hidden) return;
+      const fine = track.scrollLeft + track.clientWidth >= track.scrollWidth - 8;
+      track.scrollTo({left: fine ? 0 : track.scrollLeft + step(), behavior:"smooth"});
+    }, 3500);
+  }
 });
 
 // filtri a schede (pagina corsi)
