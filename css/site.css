@@ -411,3 +411,6 @@ a.pillar:hover .ph img{transform:scale(1.04)}
 
 #chi-siamo .about{grid-template-columns:1.25fr 1fr}
 @media (max-width:900px){#chi-siamo .about{grid-template-columns:1fr}}
+
+.about-photo{align-self:stretch;border-radius:var(--r-lg);overflow:hidden;box-shadow:0 28px 50px -32px rgba(2,8,23,.55);min-height:320px}
+.about-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
