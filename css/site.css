@@ -396,5 +396,18 @@ dialog.reg::backdrop{background:rgba(2,8,23,.6);backdrop-filter:blur(3px)}
 a.pillar:hover .ph img{transform:scale(1.04)}
 .pillar .ph + .ic{margin-top:-44px;position:relative;background:#fff;box-shadow:0 8px 18px -10px rgba(2,8,23,.4)}
 
-.about-cta{margin-top:28px;padding:22px 24px;border-radius:var(--r-lg);background:var(--red-tint);display:flex;flex-direction:column;align-items:flex-start;gap:14px}
-.about-cta p{margin:0;font-weight:700;font-size:1.15rem;color:#020817}
+.about-cta{margin-top:28px;padding:20px 22px 20px 24px;border-radius:var(--r-lg);background:var(--red-tint);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.about-cta p{margin:0;font-size:1rem;line-height:1.45;color:#020817}
+.about-cta p b{font-size:1.15rem}
+.about-cta .btn{flex:none}
+@media (max-width:560px){.about-cta{flex-direction:column;align-items:flex-start}}
+.about-mosaic{align-self:stretch;display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:1fr 1fr;gap:14px;height:100%;min-height:460px}
+.about-mosaic img{width:100%;height:100%;object-fit:cover;display:block;border-radius:var(--r-lg);box-shadow:0 24px 44px -30px rgba(2,8,23,.55)}
+.about-mosaic .m1{grid-row:1 / span 2}
+@media (max-width:760px){.about-mosaic{min-height:360px}}
+.pillars-head{margin-top:88px;text-align:center}
+.pillars-head h2{margin:6px 0 0}
+.pillars-head + .pillars{margin-top:32px}
+
+#chi-siamo .about{grid-template-columns:1.25fr 1fr}
+@media (max-width:900px){#chi-siamo .about{grid-template-columns:1fr}}
