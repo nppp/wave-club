@@ -383,3 +383,15 @@ dialog.reg::backdrop{background:rgba(2,8,23,.6);backdrop-filter:blur(3px)}
 .od-dur{top:18px;right:18px;bottom:auto}
 .od-cover h3{padding-right:52px}
 .od-big{top:auto;bottom:-24px;right:40px;width:130px;height:130px}
+
+/* Home: foto del cerchio accanto al titolo */
+.hero-photo{position:absolute;top:0;right:0;bottom:0;width:56%;background:url(../img/home/hero-cerchio.jpg) center/cover no-repeat;opacity:.5;filter:saturate(.8);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.45) 25%,#000 55%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.45) 25%,#000 55%)}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,18,32,.55),transparent 40%)}
+@media (max-width:760px){.hero-photo{width:100%;opacity:.28;-webkit-mask-image:none;mask-image:none}}
+/* Home: foto nei tre box */
+.pillar{overflow:hidden}
+.pillar .ph{display:block;margin:-28px -28px 4px;aspect-ratio:4/3;overflow:hidden;background:#E2E8F0}
+.pillar .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+a.pillar:hover .ph img{transform:scale(1.04)}
+.pillar .ph + .ic{margin-top:-44px;position:relative;background:#fff;box-shadow:0 8px 18px -10px rgba(2,8,23,.4)}
